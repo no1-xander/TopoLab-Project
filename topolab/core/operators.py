@@ -1,6 +1,7 @@
 """Topological operators for finite topological spaces."""
 
-from itertools import combinations\nfrom collections.abc import Hashable
+from itertools import combinations
+from collections.abc import Hashable
 
 from .finite_spaces import FiniteSet, FiniteTopologicalSpace
 
