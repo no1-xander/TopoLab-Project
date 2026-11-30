@@ -46,7 +46,7 @@ Item {
                         text: "01 / UNDERLYING SET"
                         color: Palette.cyan
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
                     }
@@ -54,7 +54,7 @@ Item {
                     Text {
                         text: "Define the universe X"
                         color: Palette.textPrimary
-                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize)
+                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
                         font.weight: Font.DemiBold
                     }
 
@@ -65,7 +65,7 @@ Item {
                         placeholderText: "Example: a, b, c"
                         text: "a, b, c"
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(15)
+                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale)
                         color: Palette.textPrimary
                         selectByMouse: true
 
@@ -87,7 +87,7 @@ Item {
                     Text {
                         text: "Separate elements using commas. Example: a, b, c"
                         color: Palette.textSecondary
-                        font.pixelSize: Palette.scaled(11)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                     }
                 }
             }
@@ -105,7 +105,7 @@ Item {
                         text: "02 / TOPOLOGY FAMILY"
                         color: Palette.cyan
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
                     }
@@ -113,14 +113,14 @@ Item {
                     Text {
                         text: "Define the family of open sets τ"
                         color: Palette.textPrimary
-                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize)
+                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
                         font.weight: Font.DemiBold
                     }
 
                     Text {
                         text: "Enter one subset per line. Use ∅ for the empty set and X for the universe."
                         color: Palette.textSecondary
-                        font.pixelSize: Palette.scaled(12)
+                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -135,7 +135,7 @@ Item {
                         placeholderText: "∅\n{a}\n{a,b}\nX"
 
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(15)
+                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale)
                         color: Palette.textPrimary
                         selectByMouse: true
                         wrapMode: TextEdit.NoWrap
@@ -177,7 +177,7 @@ Item {
                             text: parent.text
                             color: Palette.parchment
                             font.family: Palette.uiFont
-                            font.pixelSize: Palette.scaled(13)
+                            font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
                             font.weight: Font.DemiBold
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
@@ -202,7 +202,7 @@ Item {
                                ? Palette.success
                                : Palette.warning
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(13)
+                        font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
                         font.weight: Font.DemiBold
                         wrapMode: Text.WordWrap
                     }
@@ -217,7 +217,7 @@ Item {
                               : ""
 
                         color: Palette.textSecondary
-                        font.pixelSize: Palette.scaled(12)
+                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                 }
@@ -236,7 +236,7 @@ Item {
                         text: "03 / TOPOLOGICAL OPERATORS"
                         color: Palette.cyan
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
                     }
@@ -244,7 +244,7 @@ Item {
                     Text {
                         text: "Explore a subset A"
                         color: Palette.textPrimary
-                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize)
+                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
                         font.weight: Font.DemiBold
                     }
 
@@ -255,7 +255,7 @@ Item {
                         placeholderText: "Example: {b}"
                         text: "{b}"
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(15)
+                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale)
                         color: Palette.textPrimary
                         selectByMouse: true
 
@@ -294,7 +294,7 @@ Item {
                             text: parent.text
                             color: Palette.parchment
                             font.family: Palette.uiFont
-                            font.pixelSize: Palette.scaled(13)
+                            font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
                             font.weight: Font.DemiBold
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
@@ -343,7 +343,7 @@ Item {
                                     Text {
                                         text: modelData.label
                                         color: Palette.cyan
-                                        font.pixelSize: Palette.scaled(9)
+                                        font.pixelSize: Palette.scaled(9, appearanceController.uiScale)
                                         font.weight: Font.Bold
                                     }
 
@@ -351,7 +351,7 @@ Item {
                                         text: modelData.value
                                         color: Palette.textPrimary
                                         font.family: Palette.displayFont
-                                        font.pixelSize: Palette.scaled(16)
+                                        font.pixelSize: Palette.scaled(16, appearanceController.uiScale)
                                         wrapMode: Text.WordWrap
                                     }
                                 }
@@ -373,7 +373,7 @@ Item {
 
                         color: Palette.textSecondary
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(12)
+                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
 
@@ -386,7 +386,7 @@ Item {
                               : analysisResult.message || ""
 
                         color: Palette.warning
-                        font.pixelSize: Palette.scaled(12)
+                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                 }
@@ -417,7 +417,7 @@ Item {
                         text: "04 / NEIGHBORHOOD LABORATORY"
                         color: Palette.cyan
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
                     }
@@ -425,7 +425,7 @@ Item {
                     Text {
                         text: "Explore the neighborhoods of a point"
                         color: Palette.textPrimary
-                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize)
+                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
                         font.weight: Font.DemiBold
                     }
 
@@ -437,7 +437,7 @@ Item {
                         placeholderText: "Example: b"
 
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(15)
+                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale)
                         color: Palette.textPrimary
                         selectByMouse: true
 
@@ -475,7 +475,7 @@ Item {
                             text: parent.text
                             color: Palette.parchment
                             font.family: Palette.uiFont
-                            font.pixelSize: Palette.scaled(13)
+                            font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }
@@ -499,7 +499,7 @@ Item {
 
                         color: Palette.success
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(13)
+                        font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
 
@@ -512,7 +512,7 @@ Item {
                               : ""
 
                         color: Palette.warning
-                        font.pixelSize: Palette.scaled(12)
+                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                 }
@@ -531,7 +531,7 @@ Item {
                         text: "05 / HAUSDORFF LABORATORY"
                         color: Palette.cyan
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
                     }
@@ -539,14 +539,14 @@ Item {
                     Text {
                         text: "Test the separation property"
                         color: Palette.textPrimary
-                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize)
+                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
                         font.weight: Font.DemiBold
                     }
 
                     Text {
                         text: "Check whether every pair of distinct points has disjoint open neighborhoods."
                         color: Palette.textSecondary
-                        font.pixelSize: Palette.scaled(12)
+                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -569,7 +569,7 @@ Item {
                             text: parent.text
                             color: Palette.parchment
                             font.family: Palette.uiFont
-                            font.pixelSize: Palette.scaled(13)
+                            font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }
@@ -599,7 +599,7 @@ Item {
                                : Palette.warning
 
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(13)
+                        font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
 
@@ -613,7 +613,7 @@ Item {
 
                         color: Palette.warning
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(12)
+                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                 }
