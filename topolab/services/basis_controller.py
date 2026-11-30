@@ -10,6 +10,7 @@ from topolab.core.bases import (
     generate_topology,
     finite_intersections,
     generate_topology_from_subbasis,
+    generate_topology_from_family,
 )
 
 
@@ -180,6 +181,27 @@ class BasisController(QObject):
             return {
                 "ok": False,
                 "finiteIntersections": [],
+                "generatedTopology": [],
+                "message": str(error),
+                "errors": [str(error)],
+            }
+
+    @Slot(str, str, result="QVariant")
+    def analyzeGeneratedFamily(self, universe_text, family_text):
+        """Generate the smallest finite topology containing an arbitrary family."""
+        try:
+            universe = self._parse_elements(universe_text)
+            family = self._parse_family(family_text, universe)
+            topology = generate_topology_from_family(universe, family)
+            return {
+                "ok": True,
+                "generatedTopology": self._format_family(topology),
+                "message": "The smallest topology containing the family has been generated.",
+                "errors": [],
+            }
+        except ValueError as error:
+            return {
+                "ok": False,
                 "generatedTopology": [],
                 "message": str(error),
                 "errors": [str(error)],
