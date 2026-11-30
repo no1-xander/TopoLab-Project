@@ -139,75 +139,75 @@ This register separates mathematical material already present in the repository,
 
 | Course item | Current status | Remaining work |
 |---|---|---|
-| Open covers and finite subcovers | Implemented (finite) | Add theorem-level infinite-family explanation |
-| Hausdorff condition | Implemented (finite) | Reuse Chapter 2 separation engine |
-| Compact = Hausdorff + finite-subcover property | Implemented (finite) | Keep distinct from open-cover compactness |
-| Examples distinguishing the two properties | Partial | Add R, infinite cofinite, infinite discrete, (0,1) demonstrations |
-| Finite-intersection property (Theorem 3.6) | Implemented (finite family only) | Add general theorem proof and infinite-family explanation |
-| Closed subspaces of compact spaces (Proposition 3.7) | Implemented (finite) | Add proof demonstration |
-| Compact subsets of Hausdorff spaces are closed (Theorem 3.8) | Partial | Add general proof and finite examples |
-| Compact subset iff closed in a compact space (Corollary 3.9) | Partial | Add both directions and assumptions |
-| Continuous images of compact sets (Proposition 3.10) | Planned | Depends on continuous-map engine; add theorem proof |
-| Finite unions of compact subsets (Proposition 3.10) | Partial | Add family-level theorem demonstration |
-| Nonempty intersections of compact subsets in Hausdorff spaces (Remark 3.11) | Planned | Add assumptions and proof |
-| Compactness preserved by homeomorphisms (Remark 3.11) | Planned | Add theorem demonstration |
+| Open covers and finite subcovers | Implemented (finite + general theorem) | Finite cover checks plus general compactness and open-cover proof explanations |
+| Hausdorff condition | Implemented (finite + general examples) | Includes general proofs that metric and discrete spaces are Hausdorff and an indiscrete space with at least two points is not |
+| Compact = Hausdorff + finite-subcover property | Implemented (definition + finite engine) | Compactness remains distinct from open-cover compactness, matching Definition 3.4 |
+| Examples distinguishing the two properties | Implemented (symbolic examples) | Includes R, infinite cofinite, infinite discrete, (0,1), and finite discrete spaces |
+| Finite-intersection property (Theorem 3.6) | Implemented (general proof + finite checker) | Complement proof is available; finite families are checked computationally |
+| Closed subspaces of compact spaces (Proposition 3.7) | Implemented (general proof + finite checker) | Proof and finite subspace engine are available |
+| Compact subsets of Hausdorff spaces are closed (Theorem 3.8) | Implemented (general proof + finite checker) | Finite checker requires a Hausdorff ambient space; general proof uses separating neighborhoods and a finite subcover |
+| Compact subset iff closed in a compact space (Corollary 3.9) | Implemented (general proof + finite checker) | Both directions and the compact/Hausdorff assumptions are explicit |
+| Continuous images of compact sets (Proposition 3.10) | Implemented (general proof + finite checker) | Checks continuity, image, open-cover compactness and the additional Hausdorff condition for compactness |
+| Finite unions of compact subsets (Proposition 3.10) | Implemented (general proof + finite checker) | General finite-subcover proof and finite Hausdorff checker are available |
+| Nonempty intersections of compact subsets in Hausdorff spaces (Remark 3.11) | Implemented (general proof + finite checker) | Hausdorff and nonempty-intersection assumptions are enforced |
+| Compactness preserved by homeomorphisms (Remark 3.11) | Implemented (general proof + finite checker) | Requires a verified finite homeomorphism |
 
 ### 3.2 Compact metric spaces
 
 | Course item | Current status | Remaining work |
 |---|---|---|
-| Sequential compactness (Definition 3.12) | Planned | Add finite sequence/subsequence engine and examples |
-| Total boundedness | Implemented (finite) | Add arbitrary metric-space theorem explanation |
-| Epsilon-nets | Implemented (finite) | Add proof/coverage display |
-| Theorem 3.13: compact iff sequentially compact iff every infinite subset has an accumulation point | Planned | Add full three-way proof walkthrough and assumption labels |
-| Compact metric spaces are bounded (Corollary 3.14) | Partial | Add theorem explanation and finite metric examples |
-| Bounded does not imply compact | Partial | Add infinite discrete metric counterexample |
-| Infinite discrete metric example (Example 3.15) | Planned | Add symbolic model; do not represent infinite set as a finite list |
+| Sequential compactness (Definition 3.12) | Implemented (general proof + finite metric checker) | Definition and finite pigeonhole argument are available |
+| Total boundedness | Implemented (general proof + finite checker) | Compactness-to-total-boundedness proof and finite ε-net support are available |
+| Epsilon-nets | Implemented (finite) | Finite metric engine constructs ε-nets and checks coverage |
+| Theorem 3.13: compact iff sequentially compact iff every infinite subset has an accumulation point | Implemented (general proof) | Full implication chain, finite-range case and Lebesgue-number argument are included |
+| Compact metric spaces are bounded (Corollary 3.14) | Implemented (general proof) | Derived from total boundedness using a finite 1-net |
+| Bounded does not imply compact | Implemented (symbolic counterexample) | Infinite discrete metric space is bounded but not totally bounded |
+| Infinite discrete metric example (Example 3.15) | Implemented (symbolic example) | Uses the distance rule and ε-ball behavior without enumerating an infinite set |
 
 ### 3.3 Finite products of compact metric spaces
 
 | Course item | Current status | Remaining work |
 |---|---|---|
-| Product metric d× = max(dX,dY) | Planned | Implement product metric for finite metric spaces |
-| Convergence in product metric | Planned | Add coordinatewise convergence demonstration |
-| Theorem 3.16: finite products are compact | Planned | Add subsequence-extraction proof |
-| Repeated finite products | Planned | Extend product construction to finitely many factors |
-| Closed boxes in R^m (Example 3.17) | Explanation/demo required | Add theorem-based Euclidean example |
+| Product metric d× = max(dX,dY) | Implemented (finite metric calculator + general statement) | Constructs the max metric on finite products |
+| Convergence in product metric | Implemented (general proof) | Includes the equivalence with coordinatewise convergence |
+| Theorem 3.16: finite products are compact | Implemented (general proof) | Successive subsequence extraction and induction for finitely many factors |
+| Repeated finite products | Implemented (general proof) | Finite-product result is extended by induction |
+| Closed boxes in R^m (Example 3.17) | Implemented (symbolic example) | Closed boxes are finite products of compact closed intervals |
 
 ### 3.4 Compact subsets of the real line
 
 | Course item | Current status | Remaining work |
 |---|---|---|
-| Closed intervals are compact (Proposition 3.19) | Planned | Add supremum proof walkthrough |
-| Heine–Borel (Theorem 3.18) | Planned | Add both directions and hypotheses |
-| Closed-and-bounded classification in R | Planned | Add the six source examples as worked classifications |
-| Why Heine–Borel is not valid for arbitrary metric spaces (Remark 3.21) | Planned | Add infinite discrete counterexample |
+| Closed intervals are compact (Proposition 3.19) | Implemented (general proof) | Includes the supremum-of-covered-initial-segments argument |
+| Heine–Borel (Theorem 3.18) | Implemented (general proof + classification) | Both directions and all six source classifications are included |
+| Closed-and-bounded classification in R | Implemented (six source examples) | Classifies [0,1], (0,1), [0,∞), Z, {1/n}, and {0}∪{1/n} |
+| Why Heine–Borel is not valid for arbitrary metric spaces (Remark 3.21) | Implemented (symbolic counterexample) | Infinite discrete metric space is bounded but not compact |
 
 ### 3.5 Continuous functions on compact spaces
 
 | Course item | Current status | Remaining work |
 |---|---|---|
-| Continuous image of compact space (Theorem 3.22) | Planned | Build on finite continuity and theorem proof |
-| Extreme value theorem (Corollary 3.23) | Planned | Add f(x)=x(1−x) on [0,1] example |
-| Continuous functions on compact spaces are bounded | Planned | Add proof explanation and examples |
-| Heine–Cantor (Theorem 3.24) | Planned | Add epsilon-delta proof walkthrough |
-| Compact-to-Hausdorff continuous bijection is a homeomorphism (Proposition 3.25) | Planned | Add theorem proof and assumption checker |
+| Continuous image of compact space (Theorem 3.22) | Implemented (general proof + finite checker) | Includes the extra Hausdorff condition for compactness of the image |
+| Extreme value theorem (Corollary 3.23) | Implemented (general proof + source example) | f(x)=x(1−x) has minimum 0 at 0 and 1, maximum 1/4 at 1/2 |
+| Continuous functions on compact spaces are bounded | Implemented (general proof) | Follows from compactness of the image in R and Heine–Borel |
+| Heine–Cantor (Theorem 3.24) | Implemented (general proof) | Contradiction proof uses two close sequences and sequential compactness |
+| Compact-to-Hausdorff continuous bijection is a homeomorphism (Proposition 3.25) | Implemented (general proof + finite checker) | Closed-map proof and finite homeomorphism checks are available |
 
 ### 3.6 Locally compact spaces
 
 | Course item | Current status | Remaining work |
 |---|---|---|
-| Local compactness (Definition 3.26) | Planned | Add compact-neighborhood definition and finite examples |
-| Compact neighborhoods | Planned | Add neighborhood witness representation |
-| Compact-closure formulation in Hausdorff spaces | Planned | Add equivalence explanation |
-| Examples R, R^m, discrete spaces, (0,1) | Planned | Add source-aligned symbolic examples |
-| Compact spaces are locally compact (Proposition 3.28) | Planned | Add proof demonstration |
-| Open and closed subspaces of locally compact Hausdorff spaces | Planned | Add theorem explanation with hypotheses |
-| Local compactness does not imply compactness | Planned | Add R and (0,1) counterexamples |
+| Local compactness (Definition 3.26) | Implemented (general definition + finite checker) | Finite checker finds compact-neighborhood witnesses at every point |
+| Compact neighborhoods | Implemented (finite witnesses + symbolic examples) | Witnesses record an open neighborhood inside a compact subspace |
+| Compact-closure formulation in Hausdorff spaces | Implemented (general proof) | Equivalence uses compact subsets being closed in Hausdorff spaces |
+| Examples R, R^m, discrete spaces, (0,1) | Implemented (symbolic examples) | Uses the compact neighborhoods specified in Example 3.27 |
+| Compact spaces are locally compact (Proposition 3.28) | Implemented (general proof) | The whole compact space is a compact neighborhood of each point |
+| Open and closed subspaces of locally compact Hausdorff spaces | Implemented (general proof) | Closed-subspace argument and the open-subspace neighborhood-shrinking argument are included |
+| Local compactness does not imply compactness | Implemented (symbolic examples) | R and (0,1) are locally compact but not compact |
 
 ### Chapter 3 exercise coverage
 
-- Chapter 3 §3.7 Exercises 1–10 are present in the supplied Chapter 3 PDF but not yet in the exercise bank.
+- Chapter 3 §3.7 Exercises 1–10 are added with study solutions and keyed quizzes under the CH3 filter.
 - Sheet N2 Exercises 1–4 are present in the exercise bank.
 - No separate Sheet N3 PDF was present among the files supplied for this audit. If the instructor issued a separate N3 sheet, it still needs to be added as a source.
 
@@ -217,9 +217,10 @@ This register separates mathematical material already present in the repository,
 
 1. **Finite continuous maps and homeomorphisms:** continuity criteria, continuity at a point, restrictions, inverse continuity. (Implemented in v0.8.0; verification pending.)
 2. **Chapter 1 completion:** finite set/map law engines, number-system reference, double-inclusion witnesses, product cardinality, nested empty-set distinctions, and the §1.18 piecewise-affine example are implemented. A reusable proof library now covers the set laws, map identities, composition implications, inverse/preimage distinction, and the piecewise interval example. Remaining work is QML integration and broader symbolic real-function examples.
-3. **Chapter 2 completion (v0.17.0):** the finite topology and metric engines, symbolic usual-real/cofinite models, general proof walkthroughs, generated-topology and closed-family service methods, and all five course exercises are implemented. UI/UX expansion beyond the existing exercise and mathematical controllers remains a later presentation milestone.
-4. **Chapter 3 theorem laboratory:** preservation theorems, sequential compactness, product metric/product compactness, Heine–Borel, extreme value theorem, Heine–Cantor, local compactness.
-5. **Exercise coverage:** Chapter 2 Exercises 15.1–15.5 are now included; add Chapter 3 §3.7 Exercises 1–10 and any separately supplied N3 sheet.
+3. **Chapter 2 completion (v0.17.0):** the finite topology and metric engines, symbolic usual-real/cofinite models, general proof walkthroughs, generated-topology and closed-family service methods, and all five course exercises are implemented.
+4. **Chapter 3 theorem laboratory (v0.18.0):** general proof walkthroughs cover the supplied compactness theorems; symbolic examples cover Heine–Borel and local compactness; finite checkers cover continuous images, finite intersections, homeomorphisms, product metrics and compact neighborhoods.
+
+5. **Exercise coverage:** Chapter 2 Exercises 15.1–15.5 and Chapter 3 §3.7 Exercises 1–10 are included. No separate Sheet N3 PDF was among the supplied sources; add it if the instructor issues one.
 6. **Integration and verification:** expose completed engine functions through services, run the complete regression suite, then connect to UI/UX after the engine is stable.
 
 **Completion rule:** a row is complete only when its mathematical behavior, assumptions, source-aligned explanation, tests, and required app integration are present. A finite example checker alone does not complete a general theorem. The v0.9.0 Chapter 1 engines are finite or piecewise-affine computational laboratories; they are not universal symbolic theorem provers.
