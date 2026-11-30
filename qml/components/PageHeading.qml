@@ -13,7 +13,7 @@ ColumnLayout {
         text: root.eyebrow.toUpperCase()
         color: Palette.cyan
         font.family: Palette.uiFont
-        font.pixelSize: 11
+        font.pixelSize: Palette.scaled(11)
         font.letterSpacing: 1.6
         font.weight: Font.DemiBold
         Layout.fillWidth: true
@@ -22,7 +22,7 @@ ColumnLayout {
         text: root.title
         color: Palette.textPrimary
         font.family: Palette.displayFont
-        font.pixelSize: Palette.titleSize
+        font.pixelSize: Palette.scaled(Palette.titleSize)
         font.weight: Font.Medium
         lineHeight: 1.12
         wrapMode: Text.WordWrap
@@ -32,7 +32,7 @@ ColumnLayout {
         text: root.description
         color: Palette.textSecondary
         font.family: Palette.uiFont
-        font.pixelSize: Palette.bodyLargeSize
+        font.pixelSize: Palette.scaled(Palette.bodyLargeSize)
         lineHeight: 1.18
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
