@@ -3,8 +3,8 @@
 **Audit snapshot:** 2026-11-30  
 **Repository:** `no1-xander/TopoLab-Project`  
 **Audited branch:** `main`  
-**Baseline release:** `0.18.0` (audit documentation and metadata correction recorded in `0.18.1`)  
-**Latest verified commit at audit start:** `822942585f537532735580d8bfcd59e3d2e43f4f`
+**Current release after corrective milestones:** `0.18.4`  
+**Latest verified commit at this update:** `68db713f200a36fd6cb982913cfc2050bc0b4d93`
 
 ## 1. Executive summary
 
@@ -12,11 +12,11 @@ TopoLab already contains a substantial mathematical foundation for the three sup
 
 The main remaining problem is not simply a lack of mathematics. It is the gap between **mathematics present in the Python core** and **mathematics that a student can actually reach through the running QML application**. In particular, Chapter 3 has a compactness core and proof library, but no dedicated compactness controller or compactness page is currently registered in the application.
 
-The static review also found one concrete correctness issue in the finite continuous-image compactness checker: it treats a non-Hausdorff codomain as sufficient reason to report that the image is not compact, instead of checking whether the image subspace itself is Hausdorff. A one-point image inside a non-Hausdorff space is a simple counterexample to that shortcut.
+The static review found and corrected a false negative in the finite continuous-image compactness checker: it had treated a non-Hausdorff codomain as sufficient reason to report that the image was not compact. It now checks Hausdorffness and compactness in the image's induced subspace topology. A regression test covers a one-point image inside a two-point indiscrete codomain.
 
 A second confirmed issue is metadata consistency: the package and project metadata identify the release as 0.18.0, while the Qt application reports 0.7.0. The Qt application metadata was corrected in 0.18.1 to source the package version. A separate hard-coded QML sidebar label was found during the follow-up review and is corrected in 0.18.4.
 
-**Overall assessment:** the mathematical engine is promising and broadly covers the supplied curriculum, but it is not yet ready to be described as fully completed or fully integrated. The next work should correct the identified mathematical issue, add a compactness service/API, connect Chapter 3 capabilities to QML, and complete local Windows runtime verification before UI/UX redesign.
+**Overall assessment:** the mathematical engine is promising and broadly covers the supplied curriculum, but it is not yet ready to be described as fully completed or fully integrated. The continuous-image correction, empty metric-space handling, and visible version-label correction are complete and CI-verified. The next work is to add a compactness service/API, connect Chapter 3 capabilities to QML, and complete local Windows runtime verification before UI/UX redesign.
 
 ## 2. Audit scope and source material
 
@@ -142,31 +142,31 @@ The supplied N1 and N2 PDFs are the source for their respective exercise entries
 **Severity:** High — integration gap  
 **Status:** Confirmed
 
-The compactness algorithms and theorem material exist in the core, but the current service package and `app.py` do not create or register a compactness controller. The QML navigation also has no dedicated compactness page.
+The compactness algorithms and theorem material exist in the core, but the current service package and `app.py` do not create or register a compactness controller. This remains the highest-priority application-integration gap. The QML navigation also has no dedicated compactness page.
 
 **Consequence:** students can access Chapter 3 exercise explanations and quizzes, but cannot yet use the compactness core as a first-class interactive laboratory through the main application.
 
 **Recommended correction:** add a focused `CompactnessController` that validates and adapts the existing core APIs, then add a Chapter 3 laboratory page. Keep proof explanations distinct from finite-instance calculations.
 
-### E-02 — Continuous-image checker can report a false negative for compactness
+### E-02 — Continuous-image checker could report a false negative for compactness
 
 **Severity:** High — mathematical correctness  
-**Status:** Confirmed by code inspection
+**Status:** Corrected in 0.18.2; regression test passed in CI
 
 In `continuous_image_compactness_check`, the `image_is_compact` result is currently forced to false whenever the entire codomain is not Hausdorff. The relevant course definition asks whether the **image subspace** is Hausdorff, not whether every point of the ambient codomain can be separated from every other point.
 
 For example, a one-point image inside a two-point indiscrete codomain has a one-point subspace topology. A one-point space is Hausdorff and compact, even though the whole codomain is not Hausdorff. The current conditional incorrectly reports that image as noncompact.
 
-**Recommended correction:** compute compactness of the image using `is_compact_subspace(codomain, selected_image)` directly. Keep the separate `target_is_hausdorff` field as information about the sufficient hypothesis in the theorem, not as a substitute for checking the image subspace. Add a regression test for a singleton image in an indiscrete target.
+**Correction:** the checker now computes `is_compact_subspace(codomain, selected_image)` directly. The separate `target_is_hausdorff` field remains a report about the ambient codomain. A regression test confirms that a singleton image is compact in its induced topology even when the two-point indiscrete codomain is not Hausdorff.
 
-### E-07 — Empty metric spaces are excluded from some compactness utilities
+### E-07 — Empty metric spaces were excluded from compactness utilities
 
-**Severity:** Low — mathematical edge case / input policy  
-**Status:** Confirmed; policy decision required
+**Severity:** Low — mathematical edge case  
+**Status:** Corrected in 0.18.3; regression tests passed in CI
 
 The general finite metric model can validate an empty underlying set vacuously, but `finite_metric_compactness_check` and `finite_product_metric` reject empty spaces. Under the usual definitions, the empty metric space is compact, and a product with an empty factor is empty and compact. The course's compactness definition does not state a nonempty-space restriction.
 
-**Recommended correction:** either support the empty case in these theorem/example utilities, or explicitly document a nonempty-input restriction as a pedagogical workspace policy and avoid presenting the functions as complete implementations of the unrestricted statements. Add tests for whichever policy is chosen.
+**Correction:** the course defines a metric by its axioms for a set X and does not impose a nonempty condition. The finite metric compactness checker now handles the empty metric space vacuously, and max-product construction accepts an empty factor, producing the empty metric space. Regression tests cover both cases.
 
 ### E-03 — Qt application version is stale
 
@@ -204,14 +204,14 @@ Finite topology and metric algorithms are useful for exact examples and countere
 
 ## 7. Verification baseline
 
-At the start of this audit:
+At the original audit baseline, 320 tests passed on commit `822942585f537532735580d8bfcd59e3d2e43f4f`. After the corrective milestones through release 0.18.4:
 
-- Repository release metadata: 0.18.0.
-- Latest commit: `822942585f537532735580d8bfcd59e3d2e43f4f`.
-- Latest GitHub Actions run: `46498227151`.
+- Latest verified commit: `68db713f200a36fd6cb982913cfc2050bc0b4d93`.
+- Latest GitHub Actions run: `46504222428`.
 - Workflow result: completed successfully.
-- Regression suite: 320 tests passed in the recorded project baseline.
+- Regression suite: **323 tests passed**.
 - Workflow environment: Ubuntu, Python 3.12, PySide6 and matplotlib runtime dependencies.
+- Windows desktop smoke test: still outstanding.
 
 This verifies the automated regression suite for that commit. It does not replace a Windows desktop smoke test or a mathematical review of every theorem explanation.
 
@@ -219,7 +219,7 @@ This verifies the automated regression suite for that commit. It does not replac
 
 The work should proceed in this order, before major UI/UX redesign:
 
-1. **Correct and test compactness edge cases.** Fix E-02, add regression tests, and inspect empty-family, empty-subspace, singleton, and non-Hausdorff examples.
+1. **Correct and test compactness edge cases.** E-02 and E-07 are corrected and CI-verified. Continue inspecting empty-family, empty-subspace, singleton, and non-Hausdorff examples.
 2. **Complete the compactness API.** Build a small controller around the existing core; do not duplicate mathematical logic in the UI layer.
 3. **Integrate Chapter 3 into QML.** Add a compactness workspace with clearly separated finite checkers, symbolic examples, and general proof walkthroughs.
 4. **Audit Chapter 1 and Chapter 2 edge cases.** Review parser boundaries, empty-set/family conventions, function domain/codomain assumptions, sequence representations, metric validation, and finite-size limits.
