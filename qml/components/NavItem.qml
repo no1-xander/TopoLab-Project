@@ -22,8 +22,9 @@ Item {
         anchors.fill: parent
         radius: Palette.radiusMedium
         color: root.active ? "#493026" : (mouseArea.containsMouse && root.enabled ? "#302019" : "transparent")
-        border.width: root.active ? 1 : 0
-        border.color: root.active ? "#80513D" : (mouseArea.containsMouse ? Palette.border : "transparent")
+        border.width: root.active || (mouseArea.containsMouse && root.enabled) || root.activeFocus ? 1 : 0
+        border.color: root.activeFocus ? Palette.cyan : root.active ? "#80513D" : (mouseArea.containsMouse ? Palette.terracottaBright : "transparent")
+        scale: mouseArea.pressed ? 0.985 : 1.0
 
         Rectangle {
             width: 3
@@ -64,6 +65,7 @@ Item {
 
         Behavior on color { ColorAnimation { duration: 150 } }
         Behavior on border.color { ColorAnimation { duration: 150 } }
+        Behavior on scale { NumberAnimation { duration: 90 } }
     }
 
     MouseArea {
