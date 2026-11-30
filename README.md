@@ -6,6 +6,8 @@ An interactive topology-learning laboratory built with Python, PySide6, and Qt Q
 
 **Version 0.18.1 — Engine audit and verification phase**
 
+The current technical review is documented in [docs/engine_audit.md](docs/engine_audit.md); course-by-course implementation status remains in [docs/course_coverage.md](docs/course_coverage.md).
+
 The Proof Laboratory is now an Exercise & Quiz Laboratory containing all 29 exercises from Sheet N1, Sheet N2, and Chapters 2–3, with part-by-part study explanations and an objectively keyed multiple-choice check for each exercise.
 
 The Set Toolkit, finite topological-space explorer, finite metric engine, finite topological-map engine, and Chapter 1 identity/interval engines are implemented in Python modules. The course coverage register is maintained in docs/course_coverage.md.
