@@ -253,7 +253,7 @@ Item {
                                     text: modelData
                                     color: Palette.textPrimary
                                     font.family: Palette.displayFont
-                                    font.pixelSize: Palette.scaled(15, appearanceController.uiScale)
+                                    font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale)
                                     wrapMode: Text.WordWrap
                                 }
                             }
