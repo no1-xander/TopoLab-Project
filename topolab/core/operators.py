@@ -1,6 +1,6 @@
 """Topological operators for finite topological spaces."""
 
-from itertools import combinations
+from itertools import combinations\nfrom collections.abc import Hashable
 
 from .finite_spaces import FiniteSet, FiniteTopologicalSpace
 
@@ -108,7 +108,7 @@ def _all_subsets(universe: FiniteSet):
 
 def neighborhoods(
     space: FiniteTopologicalSpace,
-    point: str
+    point: Hashable
 ) -> frozenset[FiniteSet]:
     """
     Return all neighborhoods of a point.
@@ -190,8 +190,8 @@ def isolated_points(
 
 def hausdorff_separation(
     space: FiniteTopologicalSpace,
-    first_point: str,
-    second_point: str
+    first_point: Hashable,
+    second_point: Hashable
 ) -> tuple[FiniteSet, FiniteSet] | None:
     """
     Find disjoint open neighborhoods of two distinct points.
