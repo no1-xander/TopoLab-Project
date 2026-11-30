@@ -110,6 +110,23 @@ def cardinality(elements: Iterable[T]) -> int:
     return len(frozenset(elements))
 
 
+def cartesian_product_cardinality(
+    first: Iterable[T], second: Iterable[U]
+) -> int:
+    """Return |A×B|=|A||B| without constructing the Cartesian product."""
+    return cardinality(first) * cardinality(second)
+
+
+def nested_empty_set(depth: int = 0) -> frozenset:
+    """Build ∅, {∅}, {{∅}}, ...; depth counts the number of enclosing braces."""
+    if not isinstance(depth, int) or isinstance(depth, bool) or depth < 0:
+        raise ValueError("Depth must be a non-negative integer.")
+    result = frozenset()
+    for _ in range(depth):
+        result = frozenset({result})
+    return result
+
+
 def _validate_finite_map(mapping: Mapping[T, U], domain: Iterable[T]) -> frozenset[T]:
     """Validate that a dictionary-like map is defined on exactly the domain."""
     expected = frozenset(domain)
@@ -198,8 +215,10 @@ def inverse_bijection(
 
 __all__ = [
     "FiniteMap", "FiniteSet", "are_disjoint", "are_equal", "as_frozenset",
-    "cardinality", "cartesian_product", "complement", "compose",
+    "cardinality", "cartesian_product", "cartesian_product_cardinality",
+    "complement", "compose",
     "difference", "image", "intersection", "intersection_all",
     "inverse_bijection", "is_bijective", "is_injective", "is_subset",
+    "nested_empty_set",
     "is_surjective", "power_set", "preimage", "union", "union_all",
 ]
