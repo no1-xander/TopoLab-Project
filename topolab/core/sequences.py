@@ -10,12 +10,11 @@ from __future__ import annotations
 
 from collections.abc import Hashable, Iterable, Mapping
 from dataclasses import dataclass
-from itertools import combinations
 from typing import Generic, TypeVar
 
 from .finite_spaces import FiniteTopologicalSpace
 from .operators import hausdorff_separation, is_hausdorff, neighborhoods
-from .sets import image, intersection_all
+from .sets import intersection_all
 from .functions import is_continuous
 
 T = TypeVar("T", bound=Hashable)
@@ -222,12 +221,15 @@ def sequential_continuity_check(
     codomain: FiniteTopologicalSpace,
     mapping: Mapping[T, U],
 ) -> SequentialContinuityCheck:
-    """Verify Theorem 6.5 through all possible recurring-value sets.
+    """Verify Theorem 6.5 using minimal neighborhoods in finite spaces.
 
-    For finite X, every sequence has a nonempty finite set of values occurring
-    infinitely often. A periodic sequence cycling through that set has the
-    same convergence behavior. This makes the finite check exhaustive for
-    convergence, rather than a sample of a few chosen sequences.
+    Every finite topology is first-countable. Moreover, the intersection of
+    all neighborhoods of a point is itself an open neighborhood (there are
+    only finitely many distinct open sets). If continuity fails at x, some
+    point y in this minimal neighborhood is mapped outside the minimal
+    neighborhood of f(x). The constant sequence y,y,... then converges to x,
+    while its image does not converge to f(x). Thus the finite checker has an
+    exact sequence witness without enumerating arbitrary infinite sequences.
     """
     _require_valid_nonempty_space(domain)
     _require_valid_nonempty_space(codomain)
@@ -242,19 +244,14 @@ def sequential_continuity_check(
         target_kernel = intersection_all(
             neighborhoods(codomain, target_point), codomain.universe
         )
-        source_points = tuple(source_kernel)
-        for size in range(1, len(source_points) + 1):
-            for cycle_values in combinations(source_points, size):
-                cycle = tuple(sorted(cycle_values, key=repr))
-                image_values = image(mapping, cycle)
-                if not image_values.issubset(target_kernel):
-                    witness = EventuallyPeriodicSequence((), cycle)
-                    target_neighborhood = target_kernel
-                    return SequentialContinuityCheck(
-                        first_countable, continuous, False,
-                        (not first_countable) or (continuous is False),
-                        point, witness, target_neighborhood,
-                    )
+        for recurring_point in sorted(source_kernel, key=repr):
+            if mapping[recurring_point] not in target_kernel:
+                witness = EventuallyPeriodicSequence((), (recurring_point,))
+                return SequentialContinuityCheck(
+                    first_countable, continuous, False,
+                    (not first_countable) or (continuous is False),
+                    point, witness, target_kernel,
+                )
 
     return SequentialContinuityCheck(
         first_countable, continuous, True,
