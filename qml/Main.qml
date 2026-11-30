@@ -120,7 +120,7 @@ ApplicationWindow {
                     NavItem { Layout.fillWidth: true; label: "Set toolkit"; glyph: "∪"; active: window.activePage === 2; onActivated: window.activePage = 2 }
                     NavItem { Layout.fillWidth: true; label: "Exercise & quiz"; glyph: "∴"; active: window.activePage === 3; onActivated: window.activePage = 3 }
                     NavItem { Layout.fillWidth: true; label: "Metric laboratory"; glyph: "⊙"; active: window.activePage === 4; onActivated: window.activePage = 4 }
-                    NavItem { Layout.fillWidth: true; label: "Compactness laboratory"; glyph: "◉"; active: window.activePage === 6; onActivated: window.activePage = 6 }\n                    NavItem { Layout.fillWidth: true; label: "Compactness laboratory"; glyph: "◉"; active: window.activePage === 6; onActivated: window.activePage = 6 }
+                    NavItem { Layout.fillWidth: true; label: "Compactness laboratory"; glyph: "◉"; active: window.activePage === 6; onActivated: window.activePage = 6 }
 
                     Item { Layout.fillHeight: true }
 
