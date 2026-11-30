@@ -97,7 +97,8 @@ ApplicationWindow {
             Rectangle {
                 id: sidebar
                 Layout.preferredWidth: window.width < 1180 ? 220 : 252
-                Layout.minimumWidth: window.width < 1180 ? 220 : 252
+                Layout.minimumWidth: 216
+                Layout.maximumWidth: 252
                 Layout.fillHeight: true
                 color: Palette.sidebar
                 border.width: 0
@@ -121,8 +122,8 @@ ApplicationWindow {
                         }
                         ColumnLayout {
                             spacing: 1
-                            Text { text: "TopoLab"; color: Palette.textPrimary; font.pixelSize: Palette.scaled(21, appearanceController.uiScale); font.weight: Font.DemiBold; font.letterSpacing: 0.2 }
-                            Text { text: "INTERACTIVE TOPOLOGY LAB"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 1.1 }
+                            Text { Layout.fillWidth: true; text: "TopoLab"; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.scaled(22, appearanceController.uiScale); font.weight: Font.DemiBold; font.letterSpacing: 0.2; elide: Text.ElideRight }
+                            Text { Layout.fillWidth: true; text: "INTERACTIVE TOPOLOGY LAB"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.letterSpacing: 0.8; elide: Text.ElideRight }
                         }
                     }
 
@@ -229,13 +230,15 @@ ApplicationWindow {
                                 text: window.pageTitles[window.activePage]
                                 color: Palette.textPrimary
                                 font.family: Palette.displayFont
-                                font.pixelSize: Palette.scaled(20, appearanceController.uiScale)
+                                font.pixelSize: Palette.scaled(22, appearanceController.uiScale)
                                 font.weight: Font.DemiBold
+                                elide: Text.ElideRight
                             }
                             Text {
                                 text: window.pageSubtitles[window.activePage]
                                 color: Palette.textSecondary
-                                font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                                font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                                elide: Text.ElideRight
                             }
                         }
 
@@ -243,7 +246,11 @@ ApplicationWindow {
 
                         Button {
                             Layout.preferredWidth: 36
+                            Layout.minimumWidth: 36
+                            Layout.maximumWidth: 36
                             Layout.preferredHeight: 36
+                            Layout.minimumHeight: 36
+                            Layout.maximumHeight: 36
                             enabled: window.canGoBack
                             onClicked: window.goBack()
                             ToolTip.visible: hovered
@@ -290,7 +297,11 @@ ApplicationWindow {
                         Button {
                             id: textScaleButton
                             Layout.preferredWidth: 42
+                            Layout.minimumWidth: 42
+                            Layout.maximumWidth: 42
                             Layout.preferredHeight: 36
+                            Layout.minimumHeight: 36
+                            Layout.maximumHeight: 36
                             text: "Aa"
                             ToolTip.visible: hovered
                             ToolTip.text: "Adjust interface text size"
@@ -314,7 +325,11 @@ ApplicationWindow {
 
                         Button {
                             Layout.preferredWidth: 174
+                            Layout.minimumWidth: 154
+                            Layout.maximumWidth: 174
                             Layout.preferredHeight: 40
+                            Layout.minimumHeight: 40
+                            Layout.maximumHeight: 40
                             onClicked: appInfoDialog.open()
                             background: Rectangle {
                                 radius: Palette.radiusMedium
@@ -418,7 +433,7 @@ ApplicationWindow {
             Slider {
                 Layout.fillWidth: true
                 from: 0.85
-                to: 1.35
+                to: 1.15
                 stepSize: 0.05
                 value: window.uiScale
                 onMoved: appearanceController.setUiScale(value)
