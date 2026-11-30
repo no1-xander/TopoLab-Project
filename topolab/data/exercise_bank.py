@@ -190,8 +190,7 @@ EXERCISES = [
         "parts":["Prove every sequence in X×Y has a convergent subsequence in d×.","Deduce that (X×Y,d×) is compact."],
         "solutions":["From a sequence (xn,yn), compactness of X gives a subsequence whose first coordinates converge. From that subsequence, compactness of Y gives a further subsequence whose second coordinates converge. The first coordinates still converge along the further subsequence. The maximum of the two coordinate distances therefore tends to zero.","The product metric is a metric. The preceding argument proves sequential compactness; by the compactness criterion for metric spaces (Theorem 3.13 in Chapter 3), sequential compactness implies compactness."]
         ,"quiz":{"question":"Why does the second subsequence selection preserve convergence of the first coordinate?","options":["Every subsequence of a convergent sequence converges to the same limit","Compactness forces all points to be equal","The max metric ignores the first coordinate","The second coordinate determines the first"],"answer":0,"explanation":"A subsequence of a convergent sequence retains the same limit, so the further subsequence converges in both coordinates."}
-    }
-    ,
+    },
     {
         "id": "ch2-15-1", "sheet": "CH2", "number": "15.1",
         "title": "Finite topological space",
@@ -279,5 +278,5 @@ def get_exercises(sheet: str = "ALL") -> list[dict]:
     """Return defensive copies of exercises for the requested sheet."""
     import copy
     if sheet not in {"ALL", "N1", "N2", "CH2"}:
-        raise ValueError("Sheet must be ALL, N1, or N2.")
+        raise ValueError("Sheet must be ALL, N1, N2, or CH2.")
     return copy.deepcopy([e for e in EXERCISES if sheet == "ALL" or e["sheet"] == sheet])
