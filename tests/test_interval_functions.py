@@ -55,6 +55,13 @@ class IntervalArithmeticTests(unittest.TestCase):
             affine_preimage(Interval(8, 9, True, True), 0, 7, source)
         )
 
+    def test_affine_helpers_reject_nonfinite_parameters(self):
+        source = Interval(0, 1, True, True)
+        with self.assertRaises(ValueError):
+            affine_image(source, float("inf"), 0)
+        with self.assertRaises(ValueError):
+            affine_preimage(source, 1, float("nan"), source)
+
     def test_preimage_solves_inequality_and_respects_branch_domain(self):
         result = affine_preimage(
             Interval(-1, 2, True, True), 3, -1,
