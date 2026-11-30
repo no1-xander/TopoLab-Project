@@ -9,6 +9,7 @@ All notable TopoLab changes are recorded here. Versions follow major.minor.patch
 - Added a reusable finite-space topology map to Space Explorer. It lays out labelled points on a grid, supports switching among the selected subset, interior, closure, boundary, open sets, and their closed complements, and includes a legend.
 - Added a local SVG icon collection and a reusable QML `Icon` component; navigation and action buttons now use bundled icons rather than Unicode glyphs.
 - Added shared spacing and corner-radius tokens to the QML palette.
+- Selected Qt Quick's Basic control style to avoid platform-native Windows control rendering and provide a consistent base for custom styling.
 - Added UI and visualization design notes.
 
 ### Mathematical scope
