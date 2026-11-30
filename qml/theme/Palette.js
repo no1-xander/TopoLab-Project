@@ -28,15 +28,21 @@ var uiFont = "Plus Jakarta Sans"
 var displayFont = "Newsreader"
 
 // Shared type scale in QML pixels. The user can adjust it from the toolbar.
-function scaled(value, scale) { return Math.max(8, Math.round(value * scale)) }
+// A restrained optical boost improves readability at the default 100% setting.
+// The controller caps user scaling at 115% so fixed workspace geometry remains stable.
+function scaled(value, scale) {
+    var boost = value >= 24 ? 3 : (value >= 18 ? 2 : (value >= 11 ? 1 : 0.5))
+    var safeScale = Math.min(1.15, Math.max(0.85, scale))
+    return Math.max(9, Math.round((value + boost) * safeScale))
+}
 
-var labelSize = 10
-var bodySize = 13
-var bodyLargeSize = 15
-var titleSize = 32
-var formulaSize = 23
-var sectionTitleSize = 18
-var helperSize = 12
+var labelSize = 11
+var bodySize = 14
+var bodyLargeSize = 16
+var titleSize = 35
+var formulaSize = 25
+var sectionTitleSize = 20
+var helperSize = 13
 
 // Shared spacing and shape tokens for consistent, responsive QML layouts.
 var space1 = 4
