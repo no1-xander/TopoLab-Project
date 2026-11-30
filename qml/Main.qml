@@ -14,7 +14,7 @@ ApplicationWindow {
     minimumHeight: 700
     title: "TopoLab — Interactive Topology Laboratory"
     color: Palette.canvas
-    property string creatorName: "Rex-t Mods"
+    property string creatorName: "Salah Eddine Bouragba"
     property string appDescription: "An interactive laboratory for learning and exploring topology."
     property real uiScale: appearanceController.uiScale
 
