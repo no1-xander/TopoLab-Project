@@ -25,7 +25,7 @@ Item {
 
         ColumnLayout {
             width: parent.width
-            spacing: 18
+            spacing: Palette.pageGap
 
             PageHeading {
                 Layout.fillWidth: true
