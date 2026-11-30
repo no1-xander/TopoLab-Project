@@ -22,7 +22,7 @@ Item {
 
         ColumnLayout {
             width: scrollView.availableWidth
-            spacing: 18
+            spacing: Palette.pageGap
 
             PageHeading {
                 Layout.fillWidth: true
@@ -34,7 +34,7 @@ Item {
             // Underlying set
             PanelCard {
                 Layout.fillWidth: true
-                padding: 18
+                padding: Palette.cardPadding
 
                 ColumnLayout {
                     Layout.fillWidth: true
@@ -52,7 +52,7 @@ Item {
                     Text {
                         text: "Define the universe X"
                         color: Palette.textPrimary
-                        font.pixelSize: 17
+                        font.pixelSize: Palette.sectionTitleSize
                         font.weight: Font.DemiBold
                     }
 
@@ -101,7 +101,7 @@ Item {
             // Basis laboratory
             PanelCard {
                 Layout.fillWidth: true
-                padding: 18
+                padding: Palette.cardPadding
 
                 ColumnLayout {
                     Layout.fillWidth: true
@@ -119,7 +119,7 @@ Item {
                     Text {
                         text: "Test a family of subsets"
                         color: Palette.textPrimary
-                        font.pixelSize: 17
+                        font.pixelSize: Palette.sectionTitleSize
                         font.weight: Font.DemiBold
                     }
 
@@ -281,7 +281,7 @@ Item {
             // Subbasis laboratory
             PanelCard {
                 Layout.fillWidth: true
-                padding: 18
+                padding: Palette.cardPadding
 
                 ColumnLayout {
                     Layout.fillWidth: true
@@ -299,7 +299,7 @@ Item {
                     Text {
                         text: "Generate a topology from a subbasis"
                         color: Palette.textPrimary
-                        font.pixelSize: 17
+                        font.pixelSize: Palette.sectionTitleSize
                         font.weight: Font.DemiBold
                     }
 
