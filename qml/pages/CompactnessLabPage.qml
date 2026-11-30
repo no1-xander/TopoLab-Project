@@ -1,0 +1,184 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import "../theme/Palette.js" as Palette
+import "../components"
+
+Item {
+    id: root
+    property var spaceResult: ({})
+    property var subsetResult: ({})
+    property var fipResult: ({})
+
+    function analyzeSpace() {
+        spaceResult = compactnessController.analyzeSpace(universeField.text, topologyField.text)
+        subsetResult = ({})
+        fipResult = ({})
+    }
+    function analyzeSubset() {
+        subsetResult = compactnessController.analyzeSubset(universeField.text, topologyField.text, subsetField.text)
+        spaceResult = ({})
+        fipResult = ({})
+    }
+    function analyzeFIP() {
+        fipResult = compactnessController.analyzeFIP(universeField.text, topologyField.text, familyField.text)
+        spaceResult = ({})
+        subsetResult = ({})
+    }
+
+    ScrollView {
+        anchors.fill: parent
+        clip: true
+        contentWidth: availableWidth
+        ScrollBar.vertical.policy: ScrollBar.AsNeeded
+
+        ColumnLayout {
+            width: parent.width
+            spacing: 18
+
+            PageHeading {
+                Layout.fillWidth: true
+                eyebrow: "CHAPTER 03 / COMPACT SPACES"
+                title: "Compactness laboratory"
+                description: "Investigate compactness in finite topological spaces, construct induced subspaces, and test the finite-intersection property."
+            }
+
+            PanelCard {
+                Layout.fillWidth: true
+                padding: 20
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 11
+                    Text { text: "01 / DEFINE THE TOPOLOGICAL SPACE"; color: Palette.cyan; font.family: Palette.uiFont; font.pixelSize: 11; font.weight: Font.Bold; font.letterSpacing: 1.1 }
+                    Text { text: "Underlying set X"; color: Palette.textPrimary; font.pixelSize: 14; font.weight: Font.DemiBold }
+                    TextField {
+                        id: universeField
+                        Layout.fillWidth: true
+                        text: "a, b"
+                        placeholderText: "a, b, c"
+                        selectByMouse: true
+                    }
+                    Text { text: "Topology τ — enter one open set per line. Use ∅ for the empty set and X for the whole space."; color: Palette.textSecondary; font.pixelSize: 12; wrapMode: Text.WordWrap; Layout.fillWidth: true }
+                    TextArea {
+                        id: topologyField
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 145
+                        text: "∅\n{a}\n{b}\nX"
+                        selectByMouse: true
+                        color: Palette.textPrimary
+                        font.family: "Consolas"
+                        background: Rectangle { color: Palette.sidebar; radius: 9; border.color: topologyField.activeFocus ? Palette.cyan : Palette.border; border.width: 1 }
+                    }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        Button { text: "Analyze compactness"; highlighted: true; onClicked: root.analyzeSpace() }
+                        Button {
+                            text: "Load indiscrete example"
+                            onClicked: { universeField.text = "a, b"; topologyField.text = "∅\nX"; root.analyzeSpace() }
+                        }
+                        Button {
+                            text: "Load discrete example"
+                            onClicked: { universeField.text = "a, b"; topologyField.text = "∅\n{a}\n{b}\nX"; root.analyzeSpace() }
+                        }
+                    }
+                }
+            }
+
+            PanelCard {
+                Layout.fillWidth: true
+                padding: 20
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 9
+                    Text { text: "02 / SPACE CLASSIFICATION"; color: Palette.cyan; font.pixelSize: 11; font.weight: Font.Bold; font.letterSpacing: 1.1 }
+                    Text { Layout.fillWidth: true; text: root.spaceResult.message || "Analyze a valid finite topology to see the result."; color: root.spaceResult.ok ? Palette.success : Palette.textSecondary; font.pixelSize: 13; wrapMode: Text.WordWrap }
+                    Text { Layout.fillWidth: true; visible: root.spaceResult.ok === false; text: (root.spaceResult.errors || []).join("\n"); color: Palette.warning; font.pixelSize: 12; wrapMode: Text.WordWrap }
+                    GridLayout {
+                        Layout.fillWidth: true
+                        columns: width > 600 ? 3 : 1
+                        rowSpacing: 8
+                        Repeater {
+                            model: [
+                                { label: "Hausdorff", key: "isHausdorff" },
+                                { label: "Open-cover compact", key: "isOpenCoverCompact" },
+                                { label: "Compact (course definition)", key: "isCompact" }
+                            ]
+                            delegate: Rectangle {
+                                required property var modelData
+                                Layout.fillWidth: true
+                                implicitHeight: 58
+                                radius: 9
+                                color: Palette.sidebar
+                                border.color: Palette.border
+                                Column {
+                                    anchors.fill: parent
+                                    anchors.margins: 9
+                                    spacing: 4
+                                    Text { text: modelData.label; color: Palette.textSecondary; font.pixelSize: 10 }
+                                    Text { text: root.spaceResult.ok ? (root.spaceResult[modelData.key] ? "YES" : "NO") : "—"; color: root.spaceResult.ok ? (root.spaceResult[modelData.key] ? Palette.success : Palette.warning) : Palette.textSecondary; font.pixelSize: 15; font.weight: Font.Bold }
+                                }
+                            }
+                        }
+                    }
+                    Text { Layout.fillWidth: true; visible: root.spaceResult.ok; text: root.spaceResult.scopeNote || ""; color: Palette.textSecondary; font.pixelSize: 11; wrapMode: Text.WordWrap }
+                }
+            }
+
+            PanelCard {
+                Layout.fillWidth: true
+                padding: 20
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 10
+                    Text { text: "03 / SUBSPACE COMPACTNESS"; color: Palette.cyan; font.pixelSize: 11; font.weight: Font.Bold; font.letterSpacing: 1.1 }
+                    Text { text: "Subset A"; color: Palette.textPrimary; font.pixelSize: 13 }
+                    TextField { id: subsetField; Layout.fillWidth: true; text: "{a}"; placeholderText: "{a, b}"; selectByMouse: true }
+                    Button { text: "Analyze induced subspace"; highlighted: true; onClicked: root.analyzeSubset() }
+                    Text { Layout.fillWidth: true; text: root.subsetResult.message || "Enter A ⊆ X and analyze its induced topology."; color: root.subsetResult.ok ? Palette.success : Palette.textSecondary; font.pixelSize: 12; wrapMode: Text.WordWrap }
+                    Text { Layout.fillWidth: true; visible: root.subsetResult.ok === false; text: (root.subsetResult.errors || []).join("\n"); color: Palette.warning; font.pixelSize: 12; wrapMode: Text.WordWrap }
+                    Text { visible: root.subsetResult.ok; text: "Induced topology τ_A"; color: Palette.textSecondary; font.pixelSize: 11; font.weight: Font.Bold }
+                    Repeater {
+                        model: root.subsetResult.inducedTopology || []
+                        delegate: Text { required property string modelData; text: modelData; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: 14 }
+                    }
+                    Text { Layout.fillWidth: true; visible: root.subsetResult.ok; text: "Closed in X: " + (root.subsetResult.isClosed ? "YES" : "NO") + "     Compact as a subspace: " + (root.subsetResult.isCompact ? "YES" : "NO"); color: Palette.textPrimary; font.pixelSize: 12 }
+                    Text { Layout.fillWidth: true; visible: root.subsetResult.ok; text: "Compact-subset-is-closed theorem applies: " + (root.subsetResult.compactClosedTheoremApplies ? "YES (ambient X is Hausdorff)" : "NO (ambient X is not Hausdorff)"); color: Palette.textSecondary; font.pixelSize: 11; wrapMode: Text.WordWrap }
+                }
+            }
+
+            PanelCard {
+                Layout.fillWidth: true
+                padding: 20
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 10
+                    Text { text: "04 / FINITE-INTERSECTION PROPERTY"; color: Palette.cyan; font.pixelSize: 11; font.weight: Font.Bold; font.letterSpacing: 1.1 }
+                    Text { text: "Enter a finite family of closed subsets, one per line."; color: Palette.textSecondary; font.pixelSize: 12; wrapMode: Text.WordWrap }
+                    TextArea {
+                        id: familyField
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 110
+                        text: "{a, b}\n{a, c}\n{a}"
+                        selectByMouse: true
+                        color: Palette.textPrimary
+                        font.family: "Consolas"
+                        background: Rectangle { color: Palette.sidebar; radius: 9; border.color: familyField.activeFocus ? Palette.cyan : Palette.border; border.width: 1 }
+                    }
+                    Button { text: "Check FIP"; highlighted: true; onClicked: root.analyzeFIP() }
+                    Text { Layout.fillWidth: true; text: root.fipResult.message || "The checker verifies closedness and all nonempty finite intersections in your entered family."; color: root.fipResult.ok ? (root.fipResult.hasFIP ? Palette.success : Palette.warning) : Palette.textSecondary; font.pixelSize: 12; wrapMode: Text.WordWrap }
+                    Text { Layout.fillWidth: true; visible: root.fipResult.ok; text: "Total intersection: " + root.fipResult.totalIntersection + "     Nonempty: " + (root.fipResult.totalIntersectionNonempty ? "YES" : "NO") + "     Checks: " + root.fipResult.finiteIntersectionChecks; color: Palette.textPrimary; font.pixelSize: 12; wrapMode: Text.WordWrap }
+                    Text { Layout.fillWidth: true; visible: root.fipResult.ok === false || (root.fipResult.errors || []).length > 0; text: (root.fipResult.errors || []).join("\n"); color: Palette.warning; font.pixelSize: 12; wrapMode: Text.WordWrap }
+                    Text { Layout.fillWidth: true; visible: root.fipResult.ok; text: root.fipResult.scopeNote || ""; color: Palette.textSecondary; font.pixelSize: 11; wrapMode: Text.WordWrap }
+                }
+            }
+
+            Text {
+                Layout.fillWidth: true
+                text: "Mathematical scope: this page computes explicit finite examples. General results such as Heine–Borel, Heine–Cantor, and compactness of arbitrary infinite spaces belong to the proof library and cannot be established by finite enumeration."
+                color: Palette.textSecondary
+                font.pixelSize: 11
+                wrapMode: Text.WordWrap
+            }
+        }
+    }
+}
