@@ -39,7 +39,7 @@ Item {
 
             PanelCard {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 204
+                Layout.preferredHeight: root.width > 720 ? 204 : 238
                 padding: 24
                 surfaceColor: Palette.panelSoft
                 outlineColor: "#76503F"
@@ -85,7 +85,9 @@ Item {
                     }
 
                     Rectangle {
-                        Layout.preferredWidth: 164
+                        Layout.preferredWidth: root.width > 720 ? 164 : 0
+                        Layout.minimumWidth: 0
+                        Layout.maximumWidth: root.width > 720 ? 164 : 0
                         Layout.preferredHeight: 148
                         radius: 22
                         color: "#2D1B15"
@@ -152,7 +154,7 @@ Item {
                         id: actionCard
                         required property var modelData
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 116
+                        Layout.preferredHeight: root.width >= 570 ? 116 : 132
                         radius: Palette.radiusLarge
                         color: actionMouse.containsMouse ? Palette.panelRaised : Palette.panel
                         border.color: actionMouse.containsMouse ? "#8A5A45" : Palette.border
