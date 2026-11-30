@@ -22,21 +22,21 @@ This register separates mathematical material already present in the repository,
 | Number systems N, N*, Z, Q, R, C and inclusions | Implemented (reference/core) | Course-aligned reference and classifier cover exact integers/rationals and carefully labelled approximate real/complex inputs; add the teaching panel |
 | Subsets and inclusion | Implemented (finite) | Add element-by-element proof demonstration |
 | Power set and 2^n cardinality | Implemented (finite) | Add cardinality explanation and size guard |
-| Equality by double inclusion | Implemented (finite checker) | Checks both inclusions separately and returns witnesses for either failed direction; add the proof walkthrough |
+| Equality by double inclusion | Implemented (finite + proof template) | Checks both inclusions with witnesses and includes a general two-direction proof walkthrough; QML integration remains |
 | Universal set and relative complement | Implemented (finite) | Add explicit ambient-universe teaching examples |
 | Union, intersection, difference, disjointness | Implemented (finite) | Add family operations and guided examples |
 | Arbitrary unions/intersections of families | Partial | Add indexed-family demonstrations and empty-family conventions |
-| Set algebra identities | Implemented (finite) | All 17 identities from §§1.10–1.11 have exact finite checkers with left/right difference witnesses; add proof walkthroughs and UI integration |
-| De Morgan's laws and complement identities | Implemented (finite) | Both De Morgan laws and complement identities are checked relative to an explicit universe; add proof walkthroughs and UI integration |
+| Set algebra identities | Implemented (finite + proof templates) | All 17 identities have finite checkers and elementwise proof walkthroughs; QML integration remains |
+| De Morgan's laws and complement identities | Implemented (finite + proof templates) | Both laws and complement identities have finite checks and membership-based proof walkthroughs; QML integration remains |
 | Cartesian products and ordered pairs | Implemented (finite) | Product construction, order-sensitive examples, and the formula |A×B|=|A||B| are supported in core |
 | Function definition, domain, codomain, range | Implemented (finite core) | Map-law checker validates an explicit total map X → Y; add a dedicated teaching view |
 | Images and preimages | Implemented (finite) | Add domain/codomain-aware examples |
-| Image/preimage identities and inclusions (§1.15) | Implemented (finite) | All 11 binary, indexed-family and inclusion laws have checkers; finite families only in computation |
+| Image/preimage identities and inclusions (§1.15) | Implemented (finite + proof templates) | All 11 laws have finite checkers and definition-based proof walkthroughs; computation accepts finite families |
 | Injective, surjective, bijective maps | Implemented (finite) | Consolidate codomain-aware validation and examples |
-| Inverse function versus preimage of a set | Implemented in core | Existing inverse-bijection and preimage operations are documented and tested as distinct constructions; add a side-by-side teaching view |
-| Composition and its injectivity/surjectivity implications | Implemented (finite) | Compatible total maps can be composed and all four implications from §1.17 are checked; add proof walkthroughs |
-| Images of intervals and preimages of intervals | Implemented (piecewise-affine scope) | Endpoint-aware affine image/preimage calculations support branchwise inequality solving; general nonlinear symbolic solving remains planned |
-| Piecewise functions (§1.18) | Implemented (source example) | The exact course function h(x)=x+2 for x<0 and 3x−1 for x≥0 is modelled with branch-domain validation, evaluation, images and preimages |
+| Inverse function versus preimage of a set | Implemented in core + proof library | The inverse-bijection/preimage distinction has an explicit walkthrough; add a side-by-side teaching view |
+| Composition and its injectivity/surjectivity implications | Implemented (finite + proof templates) | All four implications are checked and have step-by-step proofs; QML integration remains |
+| Images of intervals and preimages of intervals | Implemented (piecewise-affine scope) | Endpoint-aware affine calculations and a branchwise inequality walkthrough support the source example; general nonlinear symbolic solving remains planned |
+| Piecewise functions (§1.18) | Implemented (source example + proof walkthrough) | The exact course function is modelled, evaluated, and solved branch by branch for interval preimages |
 
 ## Chapter 2 — Topological Spaces
 
@@ -217,7 +217,7 @@ This register separates mathematical material already present in the repository,
 ## Implementation milestones
 
 1. **Finite continuous maps and homeomorphisms:** continuity criteria, continuity at a point, restrictions, inverse continuity. (Implemented in v0.8.0; verification pending.)
-2. **Chapter 1 completion:** finite set/map law engines, the number-system reference, double-inclusion witnesses, product cardinality, nested empty-set distinctions, and the §1.18 piecewise-affine example are implemented; remaining work is proof walkthroughs, teaching views, and broader real-function examples.
+2. **Chapter 1 completion:** finite set/map law engines, number-system reference, double-inclusion witnesses, product cardinality, nested empty-set distinctions, and the §1.18 piecewise-affine example are implemented. A reusable proof library now covers the set laws, map identities, composition implications, inverse/preimage distinction, and the piecewise interval example. Remaining work is QML integration and broader symbolic real-function examples.
 3. **Chapter 2 completion:** sequence engine, local bases/first-countability, product topologies, separability, uniform continuity, metric equivalence examples, controller integration.
 4. **Chapter 3 theorem laboratory:** preservation theorems, sequential compactness, product metric/product compactness, Heine–Borel, extreme value theorem, Heine–Cantor, local compactness.
 5. **Exercise coverage:** add Chapter 2 Exercises 15.1–15.5 and Chapter 3 §3.7 Exercises 1–10, plus any separately supplied N3 sheet.
