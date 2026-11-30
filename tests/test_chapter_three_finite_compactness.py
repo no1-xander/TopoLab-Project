@@ -31,6 +31,16 @@ class CompactnessPreservationTests(unittest.TestCase):
         self.assertFalse(result.target_is_hausdorff)
         self.assertFalse(result.image_is_compact)
 
+    def test_image_subspace_can_be_compact_in_non_hausdorff_codomain(self):
+        target = FiniteTopologicalSpace({0, 1}, [set(), {0, 1}])
+        result = continuous_image_compactness_check(
+            self.discrete, target, {"a": 0, "b": 1, "c": 1}, {"a"}
+        )
+        self.assertFalse(result.target_is_hausdorff)
+        self.assertEqual(result.image, {0})
+        self.assertTrue(result.image_open_cover_compact)
+        self.assertTrue(result.image_is_compact)
+
     def test_continuous_image_is_compact_when_target_is_hausdorff(self):
         target = FiniteTopologicalSpace(
             {0, 1}, [set(), {0}, {1}, {0, 1}]
