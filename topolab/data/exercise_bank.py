@@ -272,11 +272,93 @@ EXERCISES = [
         ]
     }
 
+    ,
+    {
+        "id": "ch3-3-7-1", "sheet": "CH3", "number": "3.7.1",
+        "title": "Finite-intersection characterization",
+        "topic": "Open-cover compactness and the finite-intersection property",
+        "statement": "Prove the finite-intersection characterization of the open-cover compactness property for a subset K⊆X.",
+        "parts": ["Prove that every open cover of K has a finite subcover iff every family of relatively closed subsets of K with the finite-intersection property has nonempty total intersection."],
+        "solutions": ["Work in the subspace K. If a closed family has empty total intersection, its open complements cover K; a finite subcover would give an empty finite intersection, contradicting FIP. Conversely, if an open cover has no finite subcover, the closed complements have the finite-intersection property but empty total intersection. This is exactly the complement argument in Theorem 3.6."]
+    },
+    {
+        "id": "ch3-3-7-2", "sheet": "CH3", "number": "3.7.2",
+        "title": "An open cover of (0,1)",
+        "topic": "Open covers and noncompactness",
+        "statement": "Give an open cover of (0,1) with no finite subcover.",
+        "parts": ["Use the family {(1/n,1): n≥2} and prove that it covers (0,1) but has no finite subcover."],
+        "solutions": ["Every x∈(0,1) belongs to some (1/n,1): choose n large enough that 1/n<x. A finite subfamily has a largest index N, and its union is (1/N,1), which misses points of (0,1/N]. Thus no finite subfamily covers (0,1)."]
+    },
+    {
+        "id": "ch3-3-7-3", "sheet": "CH3", "number": "3.7.3",
+        "title": "Compact subsets of Hausdorff spaces",
+        "topic": "Hausdorff separation and compactness",
+        "statement": "Prove that an open-cover compact subset of a Hausdorff space is closed.",
+        "parts": ["Let X be Hausdorff and K⊆X have the open-cover finite-subcover property. Prove K is closed."],
+        "solutions": ["Fix x∈X\\K. For each y∈K choose disjoint open neighborhoods V_y of y and W_y of x. The V_y cover K, so finitely many V_y1,…,V_ym cover K. The finite intersection W=W_y1∩…∩W_ym is an open neighborhood of x disjoint from K. Thus every point outside K has an open neighborhood in X\\K, so K is closed."]
+    },
+    {
+        "id": "ch3-3-7-4", "sheet": "CH3", "number": "3.7.4",
+        "title": "Compactness in the real line",
+        "topic": "Heine–Borel and closed bounded subsets of R",
+        "statement": "Decide compactness in R for [2,5], (2,5], [2,∞), Z, and {0}∪{1/n:n≥1}.",
+        "parts": ["Classify each set as compact or noncompact, justifying the answer with Heine–Borel."],
+        "solutions": ["[2,5] is closed and bounded, hence compact. (2,5] is bounded but not closed because 2 is a limit point not in the set, so it is not compact. [2,∞) is closed but unbounded, so it is not compact. Z is closed and unbounded, so it is not compact. {0}∪{1/n:n≥1} is closed and bounded, hence compact."]
+    },
+    {
+        "id": "ch3-3-7-5", "sheet": "CH3", "number": "3.7.5",
+        "title": "Compact metric spaces are totally bounded",
+        "topic": "Total boundedness and epsilon-nets",
+        "statement": "Prove that every compact metric space is totally bounded.",
+        "parts": ["For an arbitrary ε>0, construct a finite ε-net."],
+        "solutions": ["Fix ε>0. The family of all open balls {B(x,ε):x∈X} covers X. Compactness gives a finite subcover B(x₁,ε),…,B(xₘ,ε). The centers {x₁,…,xₘ} form a finite ε-net, so X is totally bounded."]
+    },
+    {
+        "id": "ch3-3-7-6", "sheet": "CH3", "number": "3.7.6",
+        "title": "Bounded but not compact",
+        "topic": "Discrete metric and total boundedness",
+        "statement": "Give a bounded metric space that is not compact, and explain why it is not totally bounded.",
+        "parts": ["Use an infinite set with the discrete metric and justify boundedness and failure of total boundedness."],
+        "solutions": ["Let D be infinite and define d(x,y)=0 if x=y and 1 otherwise. Its diameter is at most 1, so it is bounded. For 0<ε<1 every open ε-ball is a singleton. No finite collection of singleton balls covers infinite D, so D is not totally bounded and therefore not compact."]
+    },
+    {
+        "id": "ch3-3-7-7", "sheet": "CH3", "number": "3.7.7",
+        "title": "Products of compact metric spaces",
+        "topic": "Max product metric and subsequence extraction",
+        "statement": "Prove compactness of X×Y for compact metric spaces X and Y by subsequence extraction.",
+        "parts": ["Use d×((x₁,y₁),(x₂,y₂))=max{dX(x₁,x₂),dY(y₁,y₂)} and prove every sequence has a convergent subsequence."],
+        "solutions": ["Given ((x_n,y_n)), compactness of X gives a subsequence whose first coordinates converge to x. From it, compactness of Y gives a further subsequence whose second coordinates converge to y. The first coordinates still converge to x along this further subsequence. The maximum of the two coordinate distances tends to zero, so the product subsequence converges in d×. Thus X×Y is sequentially compact and hence compact by Theorem 3.13."]
+    },
+    {
+        "id": "ch3-3-7-8", "sheet": "CH3", "number": "3.7.8",
+        "title": "Extreme values on [0,1]",
+        "topic": "Extreme value theorem",
+        "statement": "Let f:[0,1]→R be f(x)=x(1−x).",
+        "parts": ["Find min f and max f, and identify where each is attained."],
+        "solutions": ["We have f(x)=x−x², a concave quadratic with vertex at x=1/2. The maximum is f(1/2)=1/4. At the endpoints f(0)=f(1)=0, which is the minimum. Thus min f=0 is attained at x=0 and x=1, and max f=1/4 is attained at x=1/2."]
+    },
+    {
+        "id": "ch3-3-7-9", "sheet": "CH3", "number": "3.7.9",
+        "title": "Heine–Cantor theorem",
+        "topic": "Uniform continuity on compact metric spaces",
+        "statement": "Prove that every continuous map from a compact metric space is uniformly continuous.",
+        "parts": ["Prove the Heine–Cantor theorem for f:X→Y, where X is compact metric and Y is metric."],
+        "solutions": ["Assume uniform continuity fails. Then some ε₀>0 and sequences x_n,y_n satisfy dX(x_n,y_n)<1/n while dY(f(x_n),f(y_n))≥ε₀. Compactness gives a subsequence x_nk→x. Since dX(x_nk,y_nk)→0, also y_nk→x. Continuity implies both image subsequences converge to f(x), so their mutual distances tend to zero, contradicting the lower bound ε₀. Hence f is uniformly continuous."]
+    },
+    {
+        "id": "ch3-3-7-10", "sheet": "CH3", "number": "3.7.10",
+        "title": "Local compactness of (0,1)",
+        "topic": "Compact neighborhoods and local compactness",
+        "statement": "Show that (0,1) is locally compact but not compact.",
+        "parts": ["For each x∈(0,1), find a compact neighborhood contained in (0,1), then show (0,1) is not compact."],
+        "solutions": ["Choose r with 0<r<min{x,1−x}. Then x∈(x−r,x+r)⊆[x−r,x+r]⊆(0,1). The closed interval [x−r,x+r] is compact by Proposition 3.19, so it is a compact neighborhood of x. Thus (0,1) is locally compact. It is not compact because it is not closed in R; equivalently, the open cover {(1/n,1):n≥2} has no finite subcover."]
+    }
+
 ]
 
 def get_exercises(sheet: str = "ALL") -> list[dict]:
     """Return defensive copies of exercises for the requested sheet."""
     import copy
-    if sheet not in {"ALL", "N1", "N2", "CH2"}:
-        raise ValueError("Sheet must be ALL, N1, N2, or CH2.")
+    if sheet not in {"ALL", "N1", "N2", "CH2", "CH3"}:
+        raise ValueError("Sheet must be ALL, N1, N2, CH2, or CH3.")
     return copy.deepcopy([e for e in EXERCISES if sheet == "ALL" or e["sheet"] == sheet])
