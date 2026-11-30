@@ -6,8 +6,8 @@ class FiniteExampleTests(unittest.TestCase):
         r = check_finite_topology_example("a,b,c,d", "∅;X;a;d;a,d", "a,b,c")
         self.assertTrue(r["valid"])
         self.assertEqual(r["interior"], "{a}")
-        self.assertEqual(r["closure"], "{a, b, c, d}")
-        self.assertEqual(r["boundary"], "{b, c, d}")
+        self.assertEqual(r["closure"], "{a, b, c}")
+        self.assertEqual(r["boundary"], "{b, c}")
         self.assertFalse(r["hausdorff"])
 
     def test_missing_empty_set_rejected(self):
@@ -16,7 +16,9 @@ class FiniteExampleTests(unittest.TestCase):
         self.assertIn("empty set", " ".join(r["errors"]).lower())
 
     def test_non_topology_rejected(self):
-        self.assertFalse(check_finite_topology_example("a,b", "∅;X;a")["isTopology"])
+        self.assertFalse(check_finite_topology_example(
+            "a,b,c", "∅;X;a;b"
+        )["isTopology"])
 
     def test_subset_outside_universe_rejected(self):
         self.assertFalse(check_finite_topology_example("a,b", "∅;X", "c")["valid"])
