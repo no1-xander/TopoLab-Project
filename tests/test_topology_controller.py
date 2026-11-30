@@ -51,9 +51,6 @@ class TestTopologyController(unittest.TestCase):
         self.assertFalse(result["ok"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
     def test_closed_family_operations(self):
         result = self.controller.analyzeClosedFamily(
             "a, b, c",
@@ -66,3 +63,7 @@ if __name__ == "__main__":
         self.assertEqual(result["union"], "{b, c}")
         self.assertTrue(result["intersectionClosed"])
         self.assertTrue(result["unionClosed"])
+
+
+if __name__ == "__main__":
+    unittest.main()
