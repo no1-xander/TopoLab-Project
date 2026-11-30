@@ -1,22 +1,23 @@
 import QtQuick
+import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
 
 Item {
     id: root
 
     property string label: "Navigation item"
-    property string glyph: "•"
+    property string iconName: "shapes"
+    property string glyph: ""
     property bool active: false
     signal activated()
 
     implicitWidth: 224
-    implicitHeight: 49
+    implicitHeight: 47
     opacity: enabled ? 1.0 : 0.48
 
     Rectangle {
-        id: surface
         anchors.fill: parent
-        radius: 12
+        radius: Palette.radiusMedium
         color: root.active ? "#493026" : (mouseArea.containsMouse && root.enabled ? "#302019" : "transparent")
         border.width: root.active ? 1 : 0
         border.color: root.active ? "#80513D" : "transparent"
@@ -32,32 +33,30 @@ Item {
             visible: root.active
         }
 
-        Row {
+        RowLayout {
             anchors.fill: parent
             anchors.leftMargin: 15
             anchors.rightMargin: 12
             spacing: 13
 
-            Text {
-                width: 24
-                anchors.verticalCenter: parent.verticalCenter
-                text: root.glyph
-                color: root.active ? Palette.cyan : Palette.textSecondary
-                font.family: Palette.uiFont
-                font.pixelSize: 20
-                horizontalAlignment: Text.AlignHCenter
+            Icon {
+                Layout.preferredWidth: 22
+                Layout.preferredHeight: 22
+                name: root.iconName
+                iconSize: 21
+                iconOpacity: root.active ? 1.0 : 0.72
             }
 
             Text {
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.fillWidth: true
                 text: root.label
                 color: root.active ? Palette.textPrimary : Palette.textSecondary
                 font.family: Palette.uiFont
-                font.pixelSize: 14
+                font.pixelSize: 13
                 font.weight: root.active ? Font.DemiBold : Font.Medium
+                verticalAlignment: Text.AlignVCenter
+                elide: Text.ElideRight
             }
-
-            Item { width: 1; height: 1 }
         }
 
         Behavior on color { ColorAnimation { duration: 150 } }
