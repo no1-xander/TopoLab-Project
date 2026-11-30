@@ -131,6 +131,7 @@ _PROOFS = (
         (
             "If X is compact, continuity of h implies h(X)=Y is compact.",
             "If Y is compact, continuity of h⁻¹ implies h⁻¹(Y)=X is compact.",
+            "These two implications prove compactness equivalence for X and Y.",
         ),
         "Compactness is preserved in both directions by a homeomorphism.",
     ),
