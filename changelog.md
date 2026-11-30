@@ -1,5 +1,17 @@
 # TopoLab — Version History
 
+## v0.7.0 — Finite compactness engine
+
+### Added
+- `topolab/core/compactness.py`: finite open-cover checks, open-cover compactness, Hausdorff-plus-open-cover compactness, finite-intersection-property checks, induced subspaces, compact subspaces, and guarded finite-union / compact-subset-closed checks.
+- A dedicated compactness test module covering the distinction between open-cover compactness and compactness, finite FIP, subspaces, and Hausdorff hypotheses.
+
+### Mathematical scope
+- Implements finite-space calculations only. The open-cover finite-subcover property of a finite underlying set follows by selecting one cover member per point.
+- It does not claim to decide arbitrary infinite open-cover problems.
+
+
+
 ## v0.6.0 — Per-part quizzes, saved drafts, and finite examples
 
 ### Added
