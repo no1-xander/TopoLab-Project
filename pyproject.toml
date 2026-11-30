@@ -1,7 +1,8 @@
 [project]
 name = "topolab"
-version = "0.23.0"
+version = "0.23.1"
 description = "An interactive laboratory for introductory topology"
+authors = [{ name = "Salah Eddine Bouragba" }]
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["PySide6>=6.8,<7.0", "matplotlib>=3.10,<4.0"]
