@@ -350,7 +350,7 @@ Item {
 
                     Flow {
                         Layout.fillWidth: true
-                        spacing: 6
+                        spacing: 12
 
                         Repeater {
                             model: root.layerOptions
@@ -358,11 +358,19 @@ Item {
                                 id: layerToggle
                                 required property int index
                                 required property var modelData
-                                width: Math.min(250, visibilityColumn.width - 8)
-                                height: 34
+                                width: Math.min(250, visibilityColumn.width - 12)
+                                height: 38
+                                hoverEnabled: true
                                 checked: modelData.visible
                                 spacing: 7
                                 onToggled: root.setLayerVisible(index, checked)
+                                background: Rectangle {
+                                    radius: 8
+                                    color: layerToggle.down ? Palette.panelSoft : layerToggle.hovered ? "#493026" : "transparent"
+                                    border.width: layerToggle.hovered || layerToggle.activeFocus ? 1 : 0
+                                    border.color: layerToggle.activeFocus ? Palette.cyan : Palette.border
+                                    Behavior on color { ColorAnimation { duration: 120 } }
+                                }
 
                                 indicator: Rectangle {
                                     implicitWidth: 17
@@ -389,7 +397,7 @@ Item {
                                     text: modelData.label
                                     color: layerToggle.checked ? Palette.textPrimary : Palette.textSecondary
                                     font.family: Palette.uiFont
-                                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                                     verticalAlignment: Text.AlignVCenter
                                     elide: Text.ElideRight
                                 }
