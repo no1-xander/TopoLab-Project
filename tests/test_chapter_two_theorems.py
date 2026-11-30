@@ -1,7 +1,7 @@
 import unittest
 
 from topolab.core.bases import generate_topology_from_family
-from topolab.core.chapter_two_theorems import (available_chapter_two_facts, check_closed_family_operations, finite_real_set_accumulation_example, get_chapter_two_fact, open_interval_accumulation_example)
+from topolab.core.chapter_two_theorems import (available_chapter_two_facts, check_closed_family_operations, discrete_metric_ball_description, discrete_metric_distance, finite_real_set_accumulation_example, get_chapter_two_fact, open_interval_accumulation_example)
 from topolab.core.finite_spaces import FiniteTopologicalSpace
 
 class ClosedFamilyTheoremTests(unittest.TestCase):
@@ -46,7 +46,7 @@ class RealTopologyExamplesTests(unittest.TestCase):
 class GeneralProofLibraryTests(unittest.TestCase):
     def test_general_facts_are_complete(self):
         facts = available_chapter_two_facts()
-        self.assertGreaterEqual(len(facts), 5)
+        self.assertGreaterEqual(len(facts), 8)
         self.assertEqual(len({fact.identifier for fact in facts}), len(facts))
         for fact in facts:
             self.assertTrue(fact.statement and fact.assumptions and fact.conclusion)
@@ -55,6 +55,19 @@ class GeneralProofLibraryTests(unittest.TestCase):
         fact = get_chapter_two_fact('rational_density_reals')
         self.assertIn('countable dense subset', fact.conclusion)
         self.assertTrue(any('epsilon' in step or 'ε' in step for step in fact.proof_steps))
+    def test_product_continuity_and_uniformity_facts_exist(self):
+        identifiers = {fact.identifier for fact in available_chapter_two_facts()}
+        self.assertIn('product_topology_basis', identifiers)
+        self.assertIn('continuity_open_closed_preimages', identifiers)
+        self.assertIn('uniform_continuity_quantifiers', identifiers)
+
+    def test_discrete_metric_ball_rule(self):
+        self.assertEqual(discrete_metric_distance(True), 0)
+        self.assertEqual(discrete_metric_distance(False), 1)
+        self.assertEqual(discrete_metric_ball_description(1).ball_description, '{x}')
+        self.assertEqual(discrete_metric_ball_description(1.5).ball_description, 'X')
+        with self.assertRaises(ValueError): discrete_metric_ball_description(0)
+
     def test_unknown_fact_rejected(self):
         with self.assertRaises(KeyError): get_chapter_two_fact('missing')
 
