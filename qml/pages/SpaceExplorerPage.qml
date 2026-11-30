@@ -430,26 +430,77 @@ Item {
                             radius: 11
                             color: Palette.sidebar
                             border.color: Palette.border
-                            implicitHeight: closedSetsText.implicitHeight + 26
+                            implicitHeight: Math.max(76, closedSetsFlow.implicitHeight + 54)
+
                             ColumnLayout {
                                 anchors.fill: parent
                                 anchors.margins: 12
-                                spacing: 6
-                                Text {
-                                    text: "CLOSED SETS IN τ"
-                                    color: Palette.cyan
-                                    font.family: Palette.uiFont
-                                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
-                                    font.weight: Font.Bold
-                                }
-                                Text {
-                                    id: closedSetsText
+                                spacing: 9
+
+                                RowLayout {
                                     Layout.fillWidth: true
-                                    text: (root.analysisResult.closedSets || []).join("     ·     ") || "No closed sets returned."
-                                    color: Palette.textPrimary
-                                    font.family: Palette.displayFont
-                                    font.pixelSize: Palette.scaled(14, appearanceController.uiScale)
-                                    wrapMode: Text.WordWrap
+                                    spacing: 8
+
+                                    Text {
+                                        text: "CLOSED SETS IN τ"
+                                        color: Palette.cyan
+                                        font.family: Palette.uiFont
+                                        font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                                        font.weight: Font.Bold
+                                        font.letterSpacing: 0.5
+                                    }
+
+                                    Item { Layout.fillWidth: true }
+
+                                    Text {
+                                        text: (root.analysisResult.closedSets || []).length + " sets"
+                                        color: Palette.textSecondary
+                                        font.family: Palette.uiFont
+                                        font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                                    }
+                                }
+
+                                Flow {
+                                    id: closedSetsFlow
+                                    Layout.fillWidth: true
+                                    spacing: 8
+                                    flow: Flow.LeftToRight
+                                    implicitHeight: childrenRect.height
+
+                                    Repeater {
+                                        model: root.analysisResult.closedSets || []
+
+                                        delegate: Rectangle {
+                                            required property var modelData
+                                            property string setLabel: String(modelData)
+
+                                            radius: 8
+                                            color: Palette.panelRaised
+                                            border.color: Palette.border
+                                            border.width: 1
+                                            implicitWidth: setChipText.implicitWidth + 22
+                                            implicitHeight: 36
+
+                                            Text {
+                                                id: setChipText
+                                                anchors.centerIn: parent
+                                                text: parent.setLabel === "∅"
+                                                      ? "∅   Empty set"
+                                                      : parent.setLabel
+                                                color: Palette.textPrimary
+                                                font.family: Palette.displayFont
+                                                font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                                            }
+                                        }
+                                    }
+
+                                    Text {
+                                        visible: (root.analysisResult.closedSets || []).length === 0
+                                        text: "No closed sets were returned."
+                                        color: Palette.textSecondary
+                                        font.family: Palette.uiFont
+                                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                                    }
                                 }
                             }
                         }
