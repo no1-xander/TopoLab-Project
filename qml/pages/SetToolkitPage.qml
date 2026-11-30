@@ -49,7 +49,7 @@ Item {
                         text: "OPERATION"
                         color: Palette.cyan
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
                     }
@@ -92,7 +92,7 @@ Item {
                                 text: "SET A"
                                 color: Palette.textSecondary
                                 font.family: Palette.uiFont
-                                font.pixelSize: Palette.scaled(11)
+                                font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                                 font.weight: Font.DemiBold
                             }
                             TextField {
@@ -112,7 +112,7 @@ Item {
                                 text: "SET B"
                                 color: Palette.textSecondary
                                 font.family: Palette.uiFont
-                                font.pixelSize: Palette.scaled(11)
+                                font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                                 font.weight: Font.DemiBold
                             }
                             TextField {
@@ -131,7 +131,7 @@ Item {
                                 text: "UNIVERSE E"
                                 color: Palette.textSecondary
                                 font.family: Palette.uiFont
-                                font.pixelSize: Palette.scaled(11)
+                                font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                                 font.weight: Font.DemiBold
                             }
                             TextField {
@@ -177,7 +177,7 @@ Item {
                             text: "RESULT"
                             color: Palette.cyan
                             font.family: Palette.uiFont
-                            font.pixelSize: Palette.scaled(11)
+                            font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                             font.weight: Font.Bold
                             font.letterSpacing: 1.2
                         }
@@ -193,7 +193,7 @@ Item {
                                 text: root.resultData.ok ? "CALCULATED" : "READY"
                                 color: root.resultData.ok ? Palette.success : Palette.textSecondary
                                 font.family: Palette.uiFont
-                                font.pixelSize: Palette.scaled(9)
+                                font.pixelSize: Palette.scaled(9, appearanceController.uiScale)
                                 font.weight: Font.Bold
                             }
                         }
@@ -203,7 +203,7 @@ Item {
                         text: root.resultData.message || ""
                         color: root.resultData.ok ? Palette.success : Palette.warning
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(13)
+                        font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                     TextArea {
@@ -215,7 +215,7 @@ Item {
                         text: root.resultData.result || "Your result will appear here."
                         color: Palette.textPrimary
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(14)
+                        font.pixelSize: Palette.scaled(14, appearanceController.uiScale)
                         background: Rectangle {
                             color: Palette.sidebar
                             radius: 10
@@ -229,7 +229,7 @@ Item {
                         text: root.resultData.explanation || ""
                         color: Palette.textSecondary
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(12)
+                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                 }
@@ -243,7 +243,7 @@ Item {
                     text: "Scope note: this workspace currently computes finite sets whose elements are simple labels. It does not enumerate infinite sets, intervals, or symbolic expressions. The power-set and Cartesian-product views include size limits to keep the interface responsive."
                     color: Palette.parchmentMuted
                     font.family: Palette.uiFont
-                    font.pixelSize: Palette.scaled(12)
+                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                     wrapMode: Text.WordWrap
                 }
             }
