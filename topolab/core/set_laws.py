@@ -102,4 +102,31 @@ def check_set_law(
     )
 
 
-__all__ = ["SetLawCheck", "available_set_laws", "check_set_law"]
+@dataclass(frozen=True)
+class DoubleInclusionCheck:
+    """The two directions and their exact finite counterexample witnesses."""
+
+    A_subset_B: bool
+    B_subset_A: bool
+    equal: bool
+    A_without_B: frozenset
+    B_without_A: frozenset
+
+
+def check_double_inclusion(A: Iterable[T], B: Iterable[T]) -> DoubleInclusionCheck:
+    """Check A=B by separately checking A⊆B and B⊆A."""
+    first, second = frozenset(A), frozenset(B)
+    first_only, second_only = first - second, second - first
+    return DoubleInclusionCheck(
+        A_subset_B=not first_only,
+        B_subset_A=not second_only,
+        equal=not first_only and not second_only,
+        A_without_B=first_only,
+        B_without_A=second_only,
+    )
+
+
+__all__ = [
+    "DoubleInclusionCheck", "SetLawCheck", "available_set_laws",
+    "check_double_inclusion", "check_set_law",
+]
