@@ -2,7 +2,7 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
-## 0.18.1 — 2026-11-30
+## 0.18.2 — 2026-11-30
 
 ### Added
 - Initial Engine Audit report comparing the supplied course PDFs, mathematical core, exercise bank, tests, services, and QML integration.
@@ -19,6 +19,14 @@ All notable TopoLab changes are recorded here. Versions follow major.minor.patch
 
 ### Verification scope
 - Documentation and application-version metadata milestone. The mathematical checker correction and Chapter 3 integration remain separate follow-up milestones.
+
+### Fixed
+- Continuous-image compactness checks now test the image with its induced subspace topology. A Hausdorff image subspace can be compact even when the ambient codomain is non-Hausdorff; added a regression test for a singleton image.
+
+### Verification scope
+- Regression coverage added; CI verification is pending.
+
+## 0.18.1 — 2026-11-30
 
 ## 0.18.0 — 2026-11-30
 
