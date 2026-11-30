@@ -1,6 +1,6 @@
 [project]
 name = "topolab"
-version = "0.10.0"
+version = "0.11.0"
 description = "An interactive laboratory for introductory topology"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -23,6 +23,7 @@ files = [
     "topolab/core/set_laws.py",
     "topolab/core/number_systems.py",
     "topolab/core/chapter_one_proofs.py",
+    "topolab/core/sequences.py",
     "topolab/core/map_laws.py",
     "topolab/core/interval_functions.py",
     "qml/Main.qml",
