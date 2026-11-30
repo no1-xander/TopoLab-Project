@@ -70,11 +70,11 @@ This register separates mathematical material already present in the repository,
 | Arbitrary intersections of closed sets | Partial | Add family-level verification and theorem proof |
 | Finite unions of closed sets | Partial | Add family-level verification and theorem proof |
 | Adherent points and closure | Implemented (finite) | Add neighborhood-based proof explanation |
-| Boundary ∂A = cl(A) minus int(A) | Implemented (finite) | Add equivalent boundary characterizations |
+| Boundary ∂A = cl(A) minus int(A) | Implemented (finite + proof walkthrough) | Definition is implemented; equivalent form ∂A=cl(A)∩cl(X\\A) is checked and proved |
 | Accumulation points | Implemented (finite) | Add examples in finite and usual real spaces |
 | Theorem cl(A) = A ∪ A' | Partial | Add proof walkthrough and identity checker |
 | Isolated points | Implemented (finite) | Add subspace-singleton equivalence explanation |
-| Interior/closure complement identities from N1 Ex. 7 | Partial | Add verification and proof demonstrations |
+| Interior/closure complement identities from N1 Ex. 7 | Implemented (finite + proof walkthrough) | Both identities are checked on finite spaces and have definition-based proof walkthroughs |
 
 ### 2.4 Induced topology and product topology
 
@@ -218,7 +218,7 @@ This register separates mathematical material already present in the repository,
 
 1. **Finite continuous maps and homeomorphisms:** continuity criteria, continuity at a point, restrictions, inverse continuity. (Implemented in v0.8.0; verification pending.)
 2. **Chapter 1 completion:** finite set/map law engines, number-system reference, double-inclusion witnesses, product cardinality, nested empty-set distinctions, and the §1.18 piecewise-affine example are implemented. A reusable proof library now covers the set laws, map identities, composition implications, inverse/preimage distinction, and the piecewise interval example. Remaining work is QML integration and broader symbolic real-function examples.
-3. **Chapter 2 completion:** finite sequence/convergence, local-base/first-countability, Hausdorff limit uniqueness, sequential continuity, topology comparison, product topology, and symbolic cofinite/usual-real models are implemented, with proof walkthroughs for Theorems 5.3 and 6.5. Remaining work includes separability, uniform continuity, metric equivalence examples, and controller integration.
+3. **Chapter 2 completion:** finite sequence/convergence, local-base/first-countability, Hausdorff limit uniqueness, sequential continuity, topology comparison, product topology, symbolic cofinite/usual-real models, and closure/boundary identities are implemented with proof walkthroughs. Remaining work includes separability, uniform continuity, metric equivalence examples, closed-set family theorems, and controller integration.
 4. **Chapter 3 theorem laboratory:** preservation theorems, sequential compactness, product metric/product compactness, Heine–Borel, extreme value theorem, Heine–Cantor, local compactness.
 5. **Exercise coverage:** add Chapter 2 Exercises 15.1–15.5 and Chapter 3 §3.7 Exercises 1–10, plus any separately supplied N3 sheet.
 6. **Integration and verification:** expose completed engine functions through services, run the complete regression suite, then connect to UI/UX after the engine is stable.
