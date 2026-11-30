@@ -193,9 +193,12 @@ def continuous_image_compactness_check(
         raise ValueError("The selected compact subset must lie in the domain.")
     selected_image = image(mapping, selected)
     target_hausdorff = is_hausdorff(codomain)
+    # Compactness is tested in the image's subspace topology. A non-Hausdorff
+    # ambient codomain can still contain a Hausdorff image subspace (for
+    # example, every singleton subspace is Hausdorff).
+    image_is_compact = is_compact_subspace(codomain, selected_image)
     return ContinuousImageCompactnessCheck(
-        True, selected_image, True, target_hausdorff,
-        is_compact_subspace(codomain, selected_image) if target_hausdorff else False,
+        True, selected_image, True, target_hausdorff, image_is_compact,
     )
 
 
