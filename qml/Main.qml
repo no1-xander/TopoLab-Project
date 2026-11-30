@@ -109,7 +109,7 @@ ApplicationWindow {
                     anchors.rightMargin: 18
                     anchors.topMargin: 21
                     anchors.bottomMargin: 16
-                    spacing: 0
+                    spacing: 7
 
                     RowLayout {
                         Layout.fillWidth: true
