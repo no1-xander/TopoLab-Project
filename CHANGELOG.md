@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.21.0 — 2026-11-30
+
+### Changed
+- Removed the inactive workspace search field and adjacent help icon from the top bar.
+- Added an Application info dialog with the creator credit, application description, version, and technology stack.
+- Refined the top bar, compact-window margins, shared typography scale, page-heading rhythm, card padding, and spacing tokens for a more coherent visual hierarchy.
+- Kept the mathematical engines and calculations unchanged.
+
+### Verification
+- QML changes are committed but require a Windows source launch and visual review. No standalone executable rebuild is included in this milestone.
+
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
 ## 0.20.0 — 2026-11-30
