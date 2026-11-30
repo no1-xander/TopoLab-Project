@@ -99,7 +99,7 @@ class CofiniteTopologyRule:
 
     @staticmethod
     def is_open(subset_is_empty: bool, complement_is_finite: bool) -> bool:
-        """U is open iff U=∅ or X\U is finite."""
+        """U is open iff U=∅ or the complement of U in X is finite."""
         return subset_is_empty or complement_is_finite
 
 
