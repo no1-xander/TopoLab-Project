@@ -158,7 +158,7 @@ Item {
                         id: familyField
                         Layout.fillWidth: true
                         Layout.preferredHeight: 110
-                        text: "{a, b}\n{a, c}\n{a}"
+                        text: "{a}\n{a, b}"
                         selectByMouse: true
                         color: Palette.textPrimary
                         font.family: "Consolas"
