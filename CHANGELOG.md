@@ -2,6 +2,15 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
+## 0.12.0 — 2026-11-30
+
+### Added
+- Chapter 2 proof walkthroughs for convergence by neighborhoods, first-countability of finite spaces, uniqueness of limits in Hausdorff spaces (Theorem 5.3), the indiscrete multiple-limit example, and sequential continuity (Theorem 6.5).
+- Theorem 6.5 reverse-direction proof using a nested countable local basis.
+
+### Verification
+- The preceding sequence-engine snapshot passed 221 automated tests; this release adds six proof-library tests.
+
 ## 0.11.0 — 2026-11-30
 
 ### Added
