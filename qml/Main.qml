@@ -247,7 +247,7 @@ ApplicationWindow {
 
                         Item { Layout.fillWidth: true }
 
-                        Button {
+                        HoverButton {
                             Layout.preferredWidth: 36
                             Layout.minimumWidth: 36
                             Layout.maximumWidth: 36
@@ -274,7 +274,7 @@ ApplicationWindow {
                             }
                         }
 
-                        Button {
+                        HoverButton {
                             Layout.preferredWidth: 36
                             Layout.preferredHeight: 36
                             enabled: window.canGoForward
@@ -297,7 +297,7 @@ ApplicationWindow {
                             }
                         }
 
-                        Button {
+                        HoverButton {
                             id: textScaleButton
                             Layout.preferredWidth: 42
                             Layout.minimumWidth: 42
@@ -326,7 +326,7 @@ ApplicationWindow {
                             }
                         }
 
-                        Button {
+                        HoverButton {
                             Layout.preferredWidth: 174
                             Layout.minimumWidth: 154
                             Layout.maximumWidth: 174
@@ -510,7 +510,7 @@ ApplicationWindow {
                     font.family: Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                 }
-                Button {
+                HoverButton {
                     text: "Reset"
                     onClicked: appearanceController.setUiScale(1.0)
                     background: Rectangle {
@@ -645,7 +645,7 @@ ApplicationWindow {
             alignment: Qt.AlignRight
             onAccepted: appInfoDialog.accept()
             background: Rectangle { color: "transparent" }
-            delegate: Button {
+            delegate: HoverButton {
                 background: Rectangle {
                     radius: 8
                     color: Palette.terracotta
