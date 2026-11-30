@@ -124,9 +124,9 @@ This register separates mathematical material already present in the repository,
 | Distance tables | Implemented (finite) | Existing finite interface |
 | Open and closed balls | Implemented (finite) | Add symbolic real/Euclidean examples |
 | Metric topology | Implemented (finite) | Add basis explanation and examples |
-| Uniform continuity (Definition 8.7) | Planned | Implement finite metric-map check and epsilon-delta teaching examples |
-| Separable spaces and countable dense subsets (Definition 8.9) | Planned | Add finite dense-set checker and symbolic Q dense in R example |
-| d1 and d∞ equivalence on R^n (Exercise 15.5) | Planned | Add inequalities, topology equivalence and convergence proof |
+| Uniform continuity (Definition 8.7, Example 8.8) | Implemented (finite) | Global ε–δ witness checker matches the course finite example; arbitrary infinite metric spaces remain a proof/demo topic |
+| Separable spaces and countable dense subsets (Definition 8.9) | Implemented (finite + discrete criterion) | Finds a smallest dense subset in finite spaces and records the criterion that a discrete space is separable iff its underlying set is countable; add Q dense in R example |
+| d₁ and d∞ equivalence on Rⁿ (Exercise 15.5) | Implemented (symbolic theorem + vector calculator) | Checks concrete inequalities and provides the general ball-inclusion, same-topology, and same-convergent-sequences proof |
 
 ### Chapter 2 exercise coverage
 
