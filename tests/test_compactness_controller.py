@@ -51,7 +51,7 @@ def test_fip_controller_reports_intersection_and_check_count():
 
 def test_fip_controller_rejects_nonclosed_members():
     result = CompactnessController().analyzeFIP("a,b", INDISCRETE, "{a}")
-    assert result["ok"]
+    assert not result["ok"]
     assert not result["allMembersClosed"]
     assert result["errors"]
 
