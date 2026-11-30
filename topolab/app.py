@@ -52,7 +52,7 @@ def main() -> int:
     app.setApplicationVersion(__version__)
     load_application_fonts()
     ui_font = QFont("Plus Jakarta Sans")
-    ui_font.setPointSize(10)
+    ui_font.setPointSize(10.5)
     app.setFont(ui_font)
     engine = QQmlApplicationEngine()
     math_renderer = MathRenderer()
