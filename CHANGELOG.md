@@ -2,7 +2,7 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
-## 0.8.0 — 2026-11-30 (milestone branch)
+## 0.8.0 — 2026-11-30
 
 ### Added
 - Finite topological-map continuity checking by inverse images of open sets.
@@ -16,4 +16,4 @@ All notable TopoLab changes are recorded here. Versions follow major.minor.patch
 ### Scope and verification
 - The new algorithms apply to explicitly represented finite topological spaces.
 - They do not decide continuity or homeomorphism for arbitrary infinite spaces.
-- Tests were added but have not yet been run in the project environment. Run the full unittest discovery command before merging this milestone.
+- Tests were added but have not yet been run in the project environment. Run `python -m unittest discover -s tests -v` to verify the release.
