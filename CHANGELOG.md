@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.23.0 — 2026-12-01
+
+### Improved
+- Replaced the topology map's detached membership dots with soft, colored outline shapes around the actual member labels. Each outline encloses only a single element that belongs to the set, so the diagram remains honest for arbitrary finite set families and does not imply false geometric membership.
+- Reorganized Space Explorer results into clearly labelled set cards, rendered mathematical notation with the existing STIX-based MathText renderer, and added plain-language explanations for interior, closure, boundary, complement, accumulation points, and isolated points.
+- Clarified the empty-set convention: ∅ contains no elements, remains part of topology validation, and is intentionally omitted from the finite-element map.
+- Improved neighborhood output with numbered, larger display text.
+
+### Verification
+- Static QML/source review only. A Windows launch and visual review are still required; no executable rebuild is included.
+
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
 ## 0.22.4 — 2026-12-01
