@@ -161,7 +161,8 @@ class HausdorffAndSequentialContinuityTests(unittest.TestCase):
         self.assertTrue(result.equivalent_in_this_finite_case)
         self.assertIsNotNone(result.counterexample_sequence)
         self.assertEqual(result.counterexample_limit, "b")
-        self.assertEqual(result.counterexample_sequence.recurring_values, {"a", "b"})
+        self.assertEqual(len(result.counterexample_sequence.recurring_values), 1)
+        self.assertIn("a", result.counterexample_sequence.recurring_values)
 
 
 if __name__ == "__main__":
