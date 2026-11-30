@@ -18,6 +18,44 @@ ApplicationWindow {
     property string appDescription: "An interactive laboratory for learning and exploring topology."
 
     property int activePage: 0
+    property var backHistory: []
+    property var forwardHistory: []
+    readonly property bool canGoBack: backHistory.length > 0
+    readonly property bool canGoForward: forwardHistory.length > 0
+
+    function navigateTo(pageIndex) {
+        if (pageIndex < 0 || pageIndex >= pageFiles.length || pageIndex === activePage)
+            return
+        var back = backHistory.slice(0)
+        back.push(activePage)
+        backHistory = back.slice(-40)
+        forwardHistory = []
+        activePage = pageIndex
+    }
+
+    function goBack() {
+        if (!canGoBack)
+            return
+        var back = backHistory.slice(0)
+        var previous = back.pop()
+        var forward = forwardHistory.slice(0)
+        forward.push(activePage)
+        backHistory = back
+        forwardHistory = forward.slice(-40)
+        activePage = previous
+    }
+
+    function goForward() {
+        if (!canGoForward)
+            return
+        var forward = forwardHistory.slice(0)
+        var next = forward.pop()
+        var back = backHistory.slice(0)
+        back.push(activePage)
+        backHistory = back.slice(-40)
+        forwardHistory = forward
+        activePage = next
+    }
     property var pageTitles: [
         "Overview",
         "Space explorer",
@@ -105,7 +143,7 @@ ApplicationWindow {
                         Layout.bottomMargin: 9
                     }
 
-                    NavItem { Layout.fillWidth: true; label: "Overview"; iconName: "home"; active: window.activePage === 0; onActivated: window.activePage = 0 }
+                    NavItem { Layout.fillWidth: true; label: "Overview"; iconName: "home"; active: window.activePage === 0; onActivated: window.navigateTo(0) }
 
                     Text {
                         text: "MATHEMATICAL TOOLS"
@@ -118,12 +156,12 @@ ApplicationWindow {
                         Layout.bottomMargin: 9
                     }
 
-                    NavItem { Layout.fillWidth: true; label: "Space explorer"; iconName: "network"; active: window.activePage === 1; onActivated: window.activePage = 1 }
-                    NavItem { Layout.fillWidth: true; label: "Basis laboratory"; iconName: "grid"; active: window.activePage === 5; onActivated: window.activePage = 5 }
-                    NavItem { Layout.fillWidth: true; label: "Set toolkit"; iconName: "layers"; active: window.activePage === 2; onActivated: window.activePage = 2 }
-                    NavItem { Layout.fillWidth: true; label: "Exercise & quiz"; iconName: "book-open"; active: window.activePage === 3; onActivated: window.activePage = 3 }
-                    NavItem { Layout.fillWidth: true; label: "Metric laboratory"; iconName: "ruler"; active: window.activePage === 4; onActivated: window.activePage = 4 }
-                    NavItem { Layout.fillWidth: true; label: "Compactness laboratory"; iconName: "compass"; active: window.activePage === 6; onActivated: window.activePage = 6 }
+                    NavItem { Layout.fillWidth: true; label: "Space explorer"; iconName: "network"; active: window.activePage === 1; onActivated: window.navigateTo(1) }
+                    NavItem { Layout.fillWidth: true; label: "Basis laboratory"; iconName: "grid"; active: window.activePage === 5; onActivated: window.navigateTo(5) }
+                    NavItem { Layout.fillWidth: true; label: "Set toolkit"; iconName: "layers"; active: window.activePage === 2; onActivated: window.navigateTo(2) }
+                    NavItem { Layout.fillWidth: true; label: "Exercise & quiz"; iconName: "book-open"; active: window.activePage === 3; onActivated: window.navigateTo(3) }
+                    NavItem { Layout.fillWidth: true; label: "Metric laboratory"; iconName: "ruler"; active: window.activePage === 4; onActivated: window.navigateTo(4) }
+                    NavItem { Layout.fillWidth: true; label: "Compactness laboratory"; iconName: "compass"; active: window.activePage === 6; onActivated: window.navigateTo(6) }
 
                     Item { Layout.fillHeight: true }
 
@@ -203,6 +241,52 @@ ApplicationWindow {
                         Item { Layout.fillWidth: true }
 
                         Button {
+                            Layout.preferredWidth: 36
+                            Layout.preferredHeight: 36
+                            enabled: window.canGoBack
+                            onClicked: window.goBack()
+                            ToolTip.visible: hovered
+                            ToolTip.text: "Go back (Alt+Left / Mouse 4)"
+                            background: Rectangle {
+                                radius: 10
+                                color: parent.down ? Palette.panelSoft : (parent.hovered && parent.enabled ? Palette.panelRaised : "transparent")
+                                border.color: parent.hovered && parent.enabled ? Palette.terracottaBright : Palette.border
+                                border.width: 1
+                                opacity: parent.enabled ? 1 : 0.42
+                            }
+                            contentItem: Text {
+                                text: "‹"
+                                color: Palette.textPrimary
+                                font.pixelSize: 27
+                                horizontalAlignment: Text.AlignHCenter
+                                verticalAlignment: Text.AlignVCenter
+                            }
+                        }
+
+                        Button {
+                            Layout.preferredWidth: 36
+                            Layout.preferredHeight: 36
+                            enabled: window.canGoForward
+                            onClicked: window.goForward()
+                            ToolTip.visible: hovered
+                            ToolTip.text: "Go forward (Alt+Right / Mouse 5)"
+                            background: Rectangle {
+                                radius: 10
+                                color: parent.down ? Palette.panelSoft : (parent.hovered && parent.enabled ? Palette.panelRaised : "transparent")
+                                border.color: parent.hovered && parent.enabled ? Palette.terracottaBright : Palette.border
+                                border.width: 1
+                                opacity: parent.enabled ? 1 : 0.42
+                            }
+                            contentItem: Text {
+                                text: "›"
+                                color: Palette.textPrimary
+                                font.pixelSize: 27
+                                horizontalAlignment: Text.AlignHCenter
+                                verticalAlignment: Text.AlignVCenter
+                            }
+                        }
+
+                        Button {
                             Layout.preferredWidth: 174
                             Layout.preferredHeight: 40
                             onClicked: appInfoDialog.open()
@@ -249,7 +333,7 @@ ApplicationWindow {
                     ignoreUnknownSignals: true
                     function onNavigateRequested(pageIndex) {
                         if (pageIndex >= 0 && pageIndex < window.pageFiles.length)
-                            window.activePage = pageIndex
+                            window.navigateTo(pageIndex)
                     }
                 }
 
@@ -270,6 +354,15 @@ ApplicationWindow {
                 }
             }
         }
+    }
+
+    Shortcut { sequence: "Alt+Left"; onActivated: window.goBack() }
+    Shortcut { sequence: "Alt+Right"; onActivated: window.goForward() }
+
+    Connections {
+        target: navigationController
+        function onBackRequested() { window.goBack() }
+        function onForwardRequested() { window.goForward() }
     }
 
     Dialog {
