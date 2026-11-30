@@ -24,7 +24,7 @@ Item {
 
         ColumnLayout {
             width: scrollView.availableWidth
-            spacing: 18
+            spacing: Palette.pageGap
 
             PageHeading {
                 Layout.fillWidth: true
@@ -36,7 +36,7 @@ Item {
             // Underlying set
             PanelCard {
                 Layout.fillWidth: true
-                padding: 18
+                padding: Palette.cardPadding
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -54,7 +54,7 @@ Item {
                     Text {
                         text: "Define the universe X"
                         color: Palette.textPrimary
-                        font.pixelSize: 17
+                        font.pixelSize: Palette.sectionTitleSize
                         font.weight: Font.DemiBold
                     }
 
@@ -95,7 +95,7 @@ Item {
             // Proposed topology
             PanelCard {
                 Layout.fillWidth: true
-                padding: 18
+                padding: Palette.cardPadding
 
                 ColumnLayout {
                     Layout.fillWidth: true
@@ -113,7 +113,7 @@ Item {
                     Text {
                         text: "Define the family of open sets τ"
                         color: Palette.textPrimary
-                        font.pixelSize: 17
+                        font.pixelSize: Palette.sectionTitleSize
                         font.weight: Font.DemiBold
                     }
 
@@ -226,7 +226,7 @@ Item {
             // Subset analysis
             PanelCard {
                 Layout.fillWidth: true
-                padding: 18
+                padding: Palette.cardPadding
 
                 ColumnLayout {
                     Layout.fillWidth: true
@@ -244,7 +244,7 @@ Item {
                     Text {
                         text: "Explore a subset A"
                         color: Palette.textPrimary
-                        font.pixelSize: 17
+                        font.pixelSize: Palette.sectionTitleSize
                         font.weight: Font.DemiBold
                     }
 
@@ -407,7 +407,7 @@ Item {
             // Neighborhood laboratory
             PanelCard {
                 Layout.fillWidth: true
-                padding: 18
+                padding: Palette.cardPadding
 
                 ColumnLayout {
                     Layout.fillWidth: true
@@ -425,7 +425,7 @@ Item {
                     Text {
                         text: "Explore the neighborhoods of a point"
                         color: Palette.textPrimary
-                        font.pixelSize: 17
+                        font.pixelSize: Palette.sectionTitleSize
                         font.weight: Font.DemiBold
                     }
 
@@ -521,7 +521,7 @@ Item {
 
             PanelCard {
                 Layout.fillWidth: true
-                padding: 18
+                padding: Palette.cardPadding
 
                 ColumnLayout {
                     Layout.fillWidth: true
@@ -539,7 +539,7 @@ Item {
                     Text {
                         text: "Test the separation property"
                         color: Palette.textPrimary
-                        font.pixelSize: 17
+                        font.pixelSize: Palette.sectionTitleSize
                         font.weight: Font.DemiBold
                     }
 
