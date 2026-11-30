@@ -119,6 +119,20 @@ _PROOFS = (
          "The complement identity gives X\\int(A)=cl(X\\A).",
          "Therefore cl(A)\\int(A)=cl(A)∩cl(X\\A)."),
         "Hence the boundary is the intersection of the closures of A and its complement."
+    ),
+    TopologyProofWalkthrough(
+        "l1_linf_metric_equivalence", "Exercise 15.5",
+        "Equivalence of d₁ and d∞ on Rⁿ",
+        "d∞(x,y) ≤ d₁(x,y) ≤ n·d∞(x,y); the metrics induce the same topology and the same convergent sequences.",
+        ("x,y∈Rⁿ.", "n≥1."),
+        "Compare the largest coordinate difference with the sum of all coordinate differences, then compare their metric balls.",
+        ("For every coordinate i, |xᵢ−yᵢ|≤Σⱼ|xⱼ−yⱼ|. Taking the maximum over i gives d∞(x,y)≤d₁(x,y).",
+         "Each of the n coordinate differences is at most their maximum. Adding them gives d₁(x,y)≤n·d∞(x,y).",
+         "If d∞(x,y)<r/n, then d₁(x,y)≤n·d∞(x,y)<r; hence B∞(x,r/n)⊆B₁(x,r).",
+         "If d₁(x,y)<r, then d∞(x,y)≤d₁(x,y)<r; hence B₁(x,r)⊆B∞(x,r).",
+         "These inclusions show that the two metrics generate exactly the same open sets.",
+         "If a sequence converges in d₁, the inequality d∞≤d₁ gives convergence in d∞. If it converges in d∞, the inequality d₁≤n·d∞ gives convergence in d₁."),
+        "The two metrics induce the same topology on Rⁿ, and a sequence converges for one exactly when it converges for the other."
     )
 )
 
