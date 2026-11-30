@@ -104,9 +104,14 @@ Item {
         if (index < 0 || index >= layerOptions.length)
             return
         var updated = layerOptions.slice(0)
-        var layer = Object.assign({}, updated[index])
-        layer.visible = isVisible
-        updated[index] = layer
+        var existing = updated[index]
+        updated[index] = {
+            label: existing.label,
+            members: existing.members,
+            kind: existing.kind,
+            color: existing.color,
+            visible: isVisible
+        }
         layerOptions = updated
         diagramCanvas.requestPaint()
     }
@@ -266,7 +271,7 @@ Item {
                 }
 
                 Text {
-                    text: root.layerOptions.length + " visible-set options"
+                    text: root.layerOptions.length + " set layers"
                     color: Palette.textSecondary
                     font.family: Palette.uiFont
                     font.pixelSize: 10
