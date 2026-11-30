@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
-import Qt.labs.settings
 import "theme/Palette.js" as Palette
 import "components"
 
@@ -17,19 +16,7 @@ ApplicationWindow {
     color: Palette.canvas
     property string creatorName: "Rex-t Mods"
     property string appDescription: "An interactive laboratory for learning and exploring topology."
-    property real uiScale: preferences.textScale
-
-    Settings {
-        id: preferences
-        category: "Appearance"
-        property real textScale: 1.0
-    }
-
-    onUiScaleChanged: {
-        Palette.uiScale = uiScale
-        preferences.textScale = uiScale
-    }
-    Component.onCompleted: Palette.uiScale = uiScale
+    property real uiScale: appearanceController.uiScale
 
     property int activePage: 0
     property var backHistory: []
@@ -130,12 +117,12 @@ ApplicationWindow {
                             width: 39; height: 39; radius: 12
                             color: Palette.terracotta
                             border.color: "#D17A58"; border.width: 1
-                            Text { anchors.centerIn: parent; text: "τ"; color: Palette.textPrimary; font.pixelSize: Palette.scaled(27); font.family: Palette.displayFont }
+                            Text { anchors.centerIn: parent; text: "τ"; color: Palette.textPrimary; font.pixelSize: Palette.scaled(27, appearanceController.uiScale); font.family: Palette.displayFont }
                         }
                         ColumnLayout {
                             spacing: 1
-                            Text { text: "TopoLab"; color: Palette.textPrimary; font.pixelSize: Palette.scaled(21); font.weight: Font.DemiBold; font.letterSpacing: 0.2 }
-                            Text { text: "INTERACTIVE TOPOLOGY LAB"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10); font.letterSpacing: 1.1 }
+                            Text { text: "TopoLab"; color: Palette.textPrimary; font.pixelSize: Palette.scaled(21, appearanceController.uiScale); font.weight: Font.DemiBold; font.letterSpacing: 0.2 }
+                            Text { text: "INTERACTIVE TOPOLOGY LAB"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 1.1 }
                         }
                     }
 
@@ -150,7 +137,7 @@ ApplicationWindow {
                     Text {
                         text: "WORKSPACE"
                         color: "#8F7567"
-                        font.pixelSize: Palette.scaled(11)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.5
                         Layout.leftMargin: 8
@@ -162,7 +149,7 @@ ApplicationWindow {
                     Text {
                         text: "MATHEMATICAL TOOLS"
                         color: "#8F7567"
-                        font.pixelSize: Palette.scaled(11)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.5
                         Layout.leftMargin: 8
@@ -198,18 +185,18 @@ ApplicationWindow {
                             anchors.margins: 11
                             spacing: 4
                             RowLayout {
-                                Text { text: "BUILD STATUS"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10); font.letterSpacing: 1.1; font.weight: Font.Bold }
+                                Text { text: "BUILD STATUS"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 1.1; font.weight: Font.Bold }
                                 Item { Layout.fillWidth: true }
                                 Rectangle { width: 6; height: 6; radius: 3; color: Palette.warning }
                             }
-                            Text { text: "Set theory workspace"; color: Palette.textPrimary; font.pixelSize: Palette.scaled(12); font.weight: Font.DemiBold }
-                            Text { text: "Finite set engine: connected"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11 })
+                            Text { text: "Set theory workspace"; color: Palette.textPrimary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); font.weight: Font.DemiBold }
+                            Text { text: "Finite set engine: connected"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11 }, appearanceController.uiScale)
                         }
                     }
                     Text {
                         text: "TOPOLAB  ·  VERSION " + Qt.application.version
                         color: "#80685C"
-                        font.pixelSize: Palette.scaled(10)
+                        font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                         font.letterSpacing: 0.8
                         Layout.topMargin: 13
                         Layout.leftMargin: 3
@@ -242,13 +229,13 @@ ApplicationWindow {
                                 text: window.pageTitles[window.activePage]
                                 color: Palette.textPrimary
                                 font.family: Palette.displayFont
-                                font.pixelSize: Palette.scaled(20)
+                                font.pixelSize: Palette.scaled(20, appearanceController.uiScale)
                                 font.weight: Font.DemiBold
                             }
                             Text {
                                 text: window.pageSubtitles[window.activePage]
                                 color: Palette.textSecondary
-                                font.pixelSize: Palette.scaled(12)
+                                font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                             }
                         }
 
@@ -271,7 +258,7 @@ ApplicationWindow {
                             contentItem: Text {
                                 text: "‹"
                                 color: Palette.textPrimary
-                                font.pixelSize: Palette.scaled(27)
+                                font.pixelSize: Palette.scaled(27, appearanceController.uiScale)
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
                             }
@@ -294,7 +281,7 @@ ApplicationWindow {
                             contentItem: Text {
                                 text: "›"
                                 color: Palette.textPrimary
-                                font.pixelSize: Palette.scaled(27)
+                                font.pixelSize: Palette.scaled(27, appearanceController.uiScale)
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
                             }
@@ -318,7 +305,7 @@ ApplicationWindow {
                                 text: "Aa"
                                 color: Palette.textPrimary
                                 font.family: Palette.uiFont
-                                font.pixelSize: Palette.scaled(Palette.scaled(13))
+                                font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
                                 font.weight: Font.Bold
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
@@ -343,7 +330,7 @@ ApplicationWindow {
                                     text: "Application info"
                                     color: Palette.textPrimary
                                     font.family: Palette.uiFont
-                                    font.pixelSize: Palette.scaled(12)
+                                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                                     font.weight: Font.DemiBold
                                 }
                             }
@@ -384,11 +371,11 @@ ApplicationWindow {
                         anchors.fill: parent
                         anchors.leftMargin: 27
                         anchors.rightMargin: 27
-                        Text { text: "READY"; color: Palette.success; font.pixelSize: Palette.scaled(10); font.weight: Font.Bold; font.letterSpacing: 1 }
-                        Text { text: "·"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11 })
-                        Text { text: "Local session"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10 })
+                        Text { text: "READY"; color: Palette.success; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold; font.letterSpacing: 1 }
+                        Text { text: "·"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11 }, appearanceController.uiScale)
+                        Text { text: "Local session"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10 }, appearanceController.uiScale)
                         Item { Layout.fillWidth: true }
-                        Text { text: "EXERCISE SHEETS N1–N2  /  COURSE PRACTICE"; color: "#8F7567"; font.pixelSize: Palette.scaled(10); font.letterSpacing: 0.7 }
+                        Text { text: "EXERCISE SHEETS N1–N2  /  COURSE PRACTICE"; color: "#8F7567"; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 0.7 }
                     }
                 }
             }
@@ -416,7 +403,7 @@ ApplicationWindow {
                     text: "Interface text size"
                     color: Palette.textPrimary
                     font.family: Palette.uiFont
-                    font.pixelSize: Palette.scaled(Palette.scaled(13))
+                    font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
                     font.weight: Font.DemiBold
                 }
                 Item { Layout.fillWidth: true }
@@ -424,7 +411,7 @@ ApplicationWindow {
                     text: Math.round(window.uiScale * 100) + "%"
                     color: Palette.cyan
                     font.family: Palette.uiFont
-                    font.pixelSize: Palette.scaled(Palette.scaled(12))
+                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                     font.weight: Font.Bold
                 }
             }
@@ -434,7 +421,7 @@ ApplicationWindow {
                 to: 1.35
                 stepSize: 0.05
                 value: window.uiScale
-                onMoved: window.uiScale = value
+                onMoved: appearanceController.setUiScale(value)
             }
             RowLayout {
                 Layout.fillWidth: true
@@ -442,18 +429,18 @@ ApplicationWindow {
                     text: "Compact"
                     color: Palette.textSecondary
                     font.family: Palette.uiFont
-                    font.pixelSize: Palette.scaled(Palette.scaled(10))
+                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                 }
                 Item { Layout.fillWidth: true }
                 Text {
                     text: "Large"
                     color: Palette.textSecondary
                     font.family: Palette.uiFont
-                    font.pixelSize: Palette.scaled(Palette.scaled(10))
+                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                 }
                 Button {
                     text: "Reset"
-                    onClicked: window.uiScale = 1.0
+                    onClicked: appearanceController.setUiScale(1.0)
                     background: Rectangle {
                         radius: 7
                         color: Palette.panelRaised
@@ -463,7 +450,7 @@ ApplicationWindow {
                         text: parent.text
                         color: Palette.textPrimary
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(Palette.scaled(11))
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }
@@ -514,7 +501,7 @@ ApplicationWindow {
                         text: "τ"
                         color: Palette.textPrimary
                         font.family: Palette.displayFont
-                        font.pixelSize: Palette.scaled(31)
+                        font.pixelSize: Palette.scaled(31, appearanceController.uiScale)
                     }
                 }
 
@@ -525,14 +512,14 @@ ApplicationWindow {
                         text: "TopoLab"
                         color: Palette.textPrimary
                         font.family: Palette.displayFont
-                        font.pixelSize: Palette.scaled(25)
+                        font.pixelSize: Palette.scaled(25, appearanceController.uiScale)
                         font.weight: Font.DemiBold
                     }
                     Text {
                         text: "INTERACTIVE TOPOLOGY LABORATORY"
                         color: Palette.cyan
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(9)
+                        font.pixelSize: Palette.scaled(9, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
                     }
@@ -544,7 +531,7 @@ ApplicationWindow {
                 text: window.appDescription
                 color: Palette.textSecondary
                 font.family: Palette.uiFont
-                font.pixelSize: Palette.scaled(Palette.bodyLargeSize)
+                font.pixelSize: Palette.scaled(Palette.bodyLargeSize, appearanceController.uiScale)
                 wrapMode: Text.WordWrap
             }
 
@@ -558,7 +545,7 @@ ApplicationWindow {
                 text: "CREATED BY"
                 color: Palette.cyan
                 font.family: Palette.uiFont
-                font.pixelSize: Palette.scaled(Palette.labelSize)
+                font.pixelSize: Palette.scaled(Palette.labelSize, appearanceController.uiScale)
                 font.weight: Font.Bold
                 font.letterSpacing: 1.2
             }
@@ -567,7 +554,7 @@ ApplicationWindow {
                 text: window.creatorName
                 color: Palette.textPrimary
                 font.family: Palette.displayFont
-                font.pixelSize: Palette.scaled(21)
+                font.pixelSize: Palette.scaled(21, appearanceController.uiScale)
                 font.weight: Font.DemiBold
             }
 
@@ -575,7 +562,7 @@ ApplicationWindow {
                 text: "Version " + Qt.application.version + "  ·  Built with Python, PySide6 and Qt Quick"
                 color: Palette.textSecondary
                 font.family: Palette.uiFont
-                font.pixelSize: Palette.scaled(11)
+                font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                 wrapMode: Text.WordWrap
                 Layout.fillWidth: true
             }
@@ -595,7 +582,7 @@ ApplicationWindow {
                     text: parent.text
                     color: Palette.textPrimary
                     font.family: Palette.uiFont
-                    font.pixelSize: Palette.scaled(12)
+                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                     font.weight: Font.DemiBold
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
