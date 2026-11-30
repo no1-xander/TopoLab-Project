@@ -6,6 +6,7 @@ walkthroughs state and justify the corresponding general results separately.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import isfinite
 from typing import Iterable
 
 from .finite_spaces import FiniteTopologicalSpace
@@ -186,8 +187,36 @@ def finite_real_set_accumulation_example(
 
 
 __all__ = [
-    "ClosedFamilyCheck", "GeneralTopologyFact", "RealAccumulationExample",
+    "ClosedFamilyCheck", "DiscreteMetricBallDescription", "GeneralTopologyFact", "RealAccumulationExample",
     "available_chapter_two_facts", "check_closed_family_operations",
+    "discrete_metric_ball_description", "discrete_metric_distance",
     "finite_real_set_accumulation_example", "get_chapter_two_fact",
     "open_interval_accumulation_example",
 ]
+
+@dataclass(frozen=True)
+class DiscreteMetricBallDescription:
+    radius: float
+    ball_description: str
+    explanation: str
+
+
+def discrete_metric_distance(points_equal: bool) -> int:
+    """Return the discrete metric value 0 for equal points and 1 otherwise."""
+    return 0 if points_equal else 1
+
+
+def discrete_metric_ball_description(radius: float) -> DiscreteMetricBallDescription:
+    """Describe an open ball in the discrete metric on any underlying set."""
+    if not isfinite(float(radius)) or radius <= 0:
+        raise ValueError("The radius must be a positive finite real number.")
+    if radius <= 1:
+        return DiscreteMetricBallDescription(
+            float(radius), "{x}",
+            "All points distinct from x have distance exactly 1, which is not "
+            "strictly smaller than a radius r≤1.",
+        )
+    return DiscreteMetricBallDescription(
+        float(radius), "X",
+        "Every point has distance 0 or 1 from x, both strictly smaller than r>1.",
+    )
