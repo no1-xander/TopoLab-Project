@@ -38,7 +38,7 @@ Item {
 
                 ColumnLayout {
                     Layout.fillWidth: true
-                    spacing: 10
+                    spacing: 14
 
                     Text {
                         text: "01 / UNDERLYING SET"
@@ -105,7 +105,7 @@ Item {
 
                 ColumnLayout {
                     Layout.fillWidth: true
-                    spacing: 10
+                    spacing: 14
 
                     Text {
                         text: "02 / BASIS LABORATORY"
@@ -188,10 +188,9 @@ Item {
 
                         background: Rectangle {
                             radius: 9
-                            color: parent.down
-                                   ? Palette.terracotta
-                                   : Palette.panelRaised
-                            border.color: Palette.terracotta
+                            color: parent.down ? Palette.terracotta
+                                 : parent.hovered ? Palette.panelSoft : Palette.panelRaised
+                            border.color: parent.activeFocus ? Palette.cyan : parent.hovered ? Palette.terracottaBright : Palette.terracotta
                             border.width: 1
                         }
                     }
@@ -242,7 +241,7 @@ Item {
 
                             anchors.fill: parent
                             anchors.margins: 10
-                            spacing: 5
+                            spacing: 9
 
                             Repeater {
                                 model: basisResult.generatedTopology || []
@@ -285,7 +284,7 @@ Item {
 
                 ColumnLayout {
                     Layout.fillWidth: true
-                    spacing: 10
+                    spacing: 14
 
                     Text {
                         text: "03 / SUBBASIS LABORATORY"
@@ -421,7 +420,7 @@ Item {
 
                             anchors.fill: parent
                             anchors.margins: 10
-                            spacing: 5
+                            spacing: 9
 
                             Repeater {
                                 model: subbasisResult.finiteIntersections || []
@@ -469,7 +468,7 @@ Item {
 
                             anchors.fill: parent
                             anchors.margins: 10
-                            spacing: 5
+                            spacing: 9
 
                             Repeater {
                                 model: subbasisResult.generatedTopology || []
