@@ -2,6 +2,20 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
+## 0.22.0 — 2026-11-30
+
+### Added
+- Added application-wide Back and Forward navigation history, including mouse side-button support (Mouse 4/5) and Alt+Left / Alt+Right shortcuts.
+- Added a persistent interface text-size preference, adjustable from 85% to 135%, applied to the QML application shell, laboratories, reusable components, and mathematical workspace controls.
+- Added compact toolbar navigation controls with enabled/disabled states and contextual tooltips.
+
+### Improved
+- Refined hover and border feedback for reusable action buttons and sidebar navigation items.
+- Added a shared appearance controller to persist the text-size preference through QSettings.
+
+### Verification
+- Source changes are committed but still require a local Windows launch and interaction review. No standalone executable rebuild is included.
+
 ## 0.21.0 — 2026-11-30
 
 ### Changed
