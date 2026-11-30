@@ -203,6 +203,27 @@ def finite_metric_compactness_check(
     )
 
 
+
+@dataclass(frozen=True)
+class ClosedBoxCompactnessExample:
+    dimension: int
+    box_description: str
+    compact: bool
+    explanation: str
+
+
+def closed_box_compactness_example(dimension: int) -> ClosedBoxCompactnessExample:
+    """Record Example 3.17: a finite product of closed bounded intervals is compact."""
+    if not isinstance(dimension, int) or isinstance(dimension, bool) or dimension < 1:
+        raise ValueError("The dimension must be a positive integer.")
+    factors = " × ".join(f"[a{i}, b{i}]" for i in range(1, dimension + 1))
+    return ClosedBoxCompactnessExample(
+        dimension, factors, True,
+        "Each closed bounded interval is compact by Heine–Borel. A finite product "
+        "of compact metric spaces is compact by Theorem 3.16.",
+    )
+
+
 def discrete_metric_not_totally_bounded_example() -> str:
     """Explain why an infinite discrete metric space is bounded but not compact."""
     return (
@@ -214,10 +235,11 @@ def discrete_metric_not_totally_bounded_example() -> str:
 
 
 __all__ = [
-    "CompactnessDistinctionExample", "ExtremeValueExample",
+    "ClosedBoxCompactnessExample", "CompactnessDistinctionExample", "ExtremeValueExample",
     "FiniteMetricSequentialCompactness", "LocalCompactnessExample",
     "ProductMetricConvergenceCriterion", "RealCompactnessClassification",
-    "chapter_three_extreme_value_example", "compactness_distinction_examples",
+    "chapter_three_extreme_value_example", "closed_box_compactness_example",
+    "compactness_distinction_examples",
     "discrete_metric_not_totally_bounded_example", "finite_metric_compactness_check",
     "finite_product_metric", "local_compactness_examples",
     "product_metric_convergence_criterion", "real_compactness_classifications",
