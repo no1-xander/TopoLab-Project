@@ -14,6 +14,7 @@ from topolab.services.set_controller import SetController
 from topolab.services.metric_controller import MetricController
 from topolab.services.exercise_controller import ExerciseController
 from topolab.services.compactness_controller import CompactnessController
+from topolab.services.navigation_controller import NavigationController
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 QML_ENTRY_POINT = PROJECT_ROOT / "qml" / "Main.qml"
@@ -55,6 +56,7 @@ def main() -> int:
     ui_font.setPointSize(10.5)
     app.setFont(ui_font)
     engine = QQmlApplicationEngine()
+    navigation_controller = NavigationController()
     math_renderer = MathRenderer()
     topology_controller = TopologyController()
     basis_controller = BasisController()
@@ -64,6 +66,7 @@ def main() -> int:
     progress_directory = Path(QStandardPaths.writableLocation(QStandardPaths.AppDataLocation))
     exercise_controller = ExerciseController(progress_directory / "progress.json")
     engine.rootContext().setContextProperty("mathRenderer", math_renderer)
+    engine.rootContext().setContextProperty("navigationController", navigation_controller)
     engine.rootContext().setContextProperty(
         "topologyController", topology_controller
     )
@@ -86,4 +89,6 @@ def main() -> int:
     if not engine.rootObjects():
         print("ERROR: Qt could not load qml/Main.qml. Check the QML errors above.")
         return 1
+    root_window = engine.rootObjects()[0]
+    root_window.installEventFilter(navigation_controller)
     return app.exec()
