@@ -2,6 +2,15 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
+## 0.14.0 — 2026-11-30
+
+### Added
+- Symbolic open-interval basis model for the usual topology on R, including local refinement inside intersections.
+- Symbolic cofinite-topology open-set rule, avoiding impossible enumeration of an infinite underlying set.
+
+### Scope
+- Infinite topologies are represented by their defining rules and basis behavior, not by enumerating their open sets.
+
 ## 0.13.0 — 2026-11-30
 
 ### Added
