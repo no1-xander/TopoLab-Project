@@ -50,7 +50,7 @@ python main.py
 ## Run tests
 
 \`\`\`bash
-python -m unittest discover -s tests -v
+python -m pip install "pytest>=8,<9"\npython -m pytest -q
 \`\`\`
 
 Run the test suite in the project environment and launch the application on Windows to verify the Qt/QML runtime before treating a revision as locally verified.
