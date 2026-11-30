@@ -49,7 +49,8 @@ class CompactnessPreservationTests(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             continuous_image_compactness_check(
-                self.discrete, target, {"a": 0, "b": 1, "c": 1}
+                FiniteTopologicalSpace({"a", "b"}, [set(), {"a", "b"}]),
+                target, {"a": 0, "b": 1}
             )
 
     def test_finite_intersection_of_compact_subsets(self):
