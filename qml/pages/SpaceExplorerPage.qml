@@ -19,11 +19,11 @@ Item {
 
         anchors.fill: parent
         clip: true
-        contentWidth: availableWidth
+        contentWidth: availableWidth - 14
         ScrollBar.vertical.policy: ScrollBar.AsNeeded
 
         ColumnLayout {
-            width: scrollView.availableWidth
+            width: scrollView.availableWidth - 14
             spacing: Palette.pageGap
 
             PageHeading {
@@ -127,7 +127,7 @@ Item {
                     Text {
                         text: "Enter one subset per line. Use ∅ for the empty set (no elements), and X for the whole universe."
                         color: Palette.textSecondary
-                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -360,7 +360,7 @@ Item {
                         text: "ADDITIONAL PROPERTIES"
                         color: Palette.cyan
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 0.7
                     }
@@ -418,7 +418,8 @@ Item {
                                           + "\nClopen (both): " + (root.analysisResult.isClopen ? "Yes" : "No")
                                     color: Palette.textPrimary
                                     font.family: Palette.uiFont
-                                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                                    font.pixelSize: Palette.scaled(14, appearanceController.uiScale)
+                                    font.weight: Font.Medium
                                     wrapMode: Text.WordWrap
                                 }
                             }
@@ -445,7 +446,7 @@ Item {
                                         text: "CLOSED SETS IN τ"
                                         color: Palette.cyan
                                         font.family: Palette.uiFont
-                                        font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                                         font.weight: Font.Bold
                                         font.letterSpacing: 0.5
                                     }
@@ -489,7 +490,8 @@ Item {
                                                       : parent.setLabel
                                                 color: Palette.textPrimary
                                                 font.family: Palette.displayFont
-                                                font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                                                font.pixelSize: Palette.scaled(14, appearanceController.uiScale)
+                                                font.weight: Font.DemiBold
                                             }
                                         }
                                     }
