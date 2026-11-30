@@ -55,6 +55,7 @@ Item {
                         text: "a, b, c"
                         placeholderText: "a, b, c"
                         selectByMouse: true
+                        onTextChanged: root.metricResult = ({})
                     }
 
                     Text {
@@ -79,6 +80,7 @@ Item {
                         Layout.preferredHeight: 210
                         text: "a, a, 0\na, b, 1\na, c, 1\nb, a, 1\nb, b, 0\nb, c, 1\nc, a, 1\nc, b, 1\nc, c, 0"
                         selectByMouse: true
+                        onTextChanged: root.metricResult = ({})
                         wrapMode: TextEdit.NoWrap
                         color: Palette.textPrimary
                         font.family: "Consolas"
@@ -111,6 +113,7 @@ Item {
                                 text: "a"
                                 placeholderText: "a"
                                 selectByMouse: true
+                        onTextChanged: root.metricResult = ({})
                             }
                         }
                         ColumnLayout {
@@ -128,6 +131,7 @@ Item {
                                 text: "1"
                                 placeholderText: "1"
                                 selectByMouse: true
+                        onTextChanged: root.metricResult = ({})
                             }
                         }
                     }
