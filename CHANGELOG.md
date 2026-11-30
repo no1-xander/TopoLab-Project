@@ -1,5 +1,7 @@
 # Changelog
 
+All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
+
 ## 0.9.0 — 2026-11-30
 
 ### Added
@@ -14,8 +16,6 @@
 - The interval engine handles affine branches with explicit interval domains, not arbitrary symbolic real functions.
 - Tests have been added but have not yet been run in the project environment.
 
-
-All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
 ## 0.8.0 — 2026-11-30
 
