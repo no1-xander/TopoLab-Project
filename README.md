@@ -4,7 +4,7 @@ An interactive topology-learning laboratory built with Python, PySide6, and Qt Q
 
 ## Current development status
 
-**Version 0.10.0 — Chapter 1 proof and calculation engines**
+**Version 0.11.0 — Chapter 1 proofs and Chapter 2 sequence engine**
 
 The Proof Laboratory is now an Exercise & Quiz Laboratory containing all 14 exercises from the supplied Sheets N1 and N2, with part-by-part study explanations and an objectively keyed multiple-choice check for each exercise.
 
@@ -64,6 +64,16 @@ Run the test suite in the project environment and launch the application on Wind
 - Provides the course-aligned N*, N, Z, Q, R, C reference and number classifier; explicitly distinguishes ∅, {∅}, and {{∅}}; and calculates |A×B|=|A||B|.
 - Provides endpoint-aware affine interval images/preimages and branchwise evaluation for the course piecewise function in §1.18.
 - Includes a reusable proof-walkthrough library with elementwise derivations for the set laws, map identities, composition implications, inverse/preimage distinction, and the §1.18 piecewise interval example.\n- Scope: finite set/map checks and piecewise-affine real functions. The calculators do not constitute a general symbolic solver; the walkthroughs are general mathematical explanations.
+
+### Chapter 2 sequence and first-countability engine (v0.11.0)
+
+- Represents an infinite sequence by a finite prefix and a nonempty repeating cycle.
+- Checks convergence exactly through every neighborhood and reports the first index after which all terms remain in that neighborhood.
+- Reproduces the course's alternating sequence in an indiscrete space, including its multiple limits.
+- Constructs and validates local bases; every finite topological space is verified first-countable.
+- Checks uniqueness of sequence limits in finite Hausdorff spaces.
+- Verifies the sequential continuity criterion in finite first-countable spaces and returns a constant-sequence witness when continuity fails.
+- Scope: finite topological spaces and eventually periodic sequence representations. The finite engine captures all finite-space convergence behavior through recurring values; it is not a general symbolic sequence algebra system.
 
 ### Finite topological functions engine (v0.8.0)
 
