@@ -21,6 +21,7 @@ files = [
     "topolab/core/compactness.py",
     "topolab/core/functions.py",
     "topolab/core/set_laws.py",
+    "topolab/core/number_systems.py",
     "topolab/core/map_laws.py",
     "topolab/core/interval_functions.py",
     "qml/Main.qml",
