@@ -2,6 +2,15 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
+## 0.22.4 — 2026-12-01
+
+### Improved
+- Removed the remaining anchor-based sizing from Overview card layouts so their containing layout controls their geometry.
+- Renamed topology-map drawing helpers and labels to describe point-membership markers rather than geometric regions.
+
+### Verification
+- Follow-up static QML review. Windows runtime and visual verification are still required; no executable rebuild is included.
+
 ## 0.22.3 — 2026-12-01
 
 ### Fixed
