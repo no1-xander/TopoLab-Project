@@ -2,6 +2,14 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
+## 0.16.0 — 2026-11-30
+
+### Added
+- Finite uniform-continuity checker that constructs a global δ witness for each ε, aligned with Chapter 2 Definition 8.7 and Example 8.8.
+- Finite dense-subset finder and symbolic countability criterion for discrete-space separability.
+- d₁ and d∞ vector calculators and inequality checker for Rⁿ.
+- General proof of d∞≤d₁≤n·d∞, the metric-ball inclusions, equality of induced topologies, and equivalence of sequence convergence (Exercise 15.5).
+
 ## 0.15.0 — 2026-11-30
 
 ### Added
