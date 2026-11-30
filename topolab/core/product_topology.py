@@ -25,7 +25,7 @@ class ProductTopologyResult:
 def product_topology(
     first: FiniteTopologicalSpace,
     second: FiniteTopologicalSpace,
-    max_product_points: int = 12,
+    max_product_points: int = 10,
 ) -> ProductTopologyResult:
     """Construct τX×τY from the basis of all open rectangles U×V.
 
@@ -38,6 +38,8 @@ def product_topology(
         if not validation.is_topology:
             raise ValueError(f"The {label} family is not a topology: " + " ".join(validation.errors))
 
+    if not first.universe or not second.universe:
+        raise ValueError("Both factor spaces must be nonempty, as in the course definition.")
     product_points = cartesian_product(first.universe, second.universe)
     if len(product_points) > max_product_points:
         raise ValueError(
