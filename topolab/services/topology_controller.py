@@ -68,7 +68,7 @@ class TopologyController(QObject):
         if source in ("∅", "{}"):
             return frozenset()
 
-        if source == "X":
+        if source in ("X", "Y"):
             return universe
 
         if source.startswith("{") and source.endswith("}"):
