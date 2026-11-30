@@ -2,6 +2,19 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
+## 0.11.0 — 2026-11-30
+
+### Added
+- Finite topological sequence engine using a finite prefix and repeating cycle, with neighborhood-by-neighborhood eventual convergence evidence.
+- Chapter 2 Example 6.2 alternating sequence in an indiscrete space, converging to every point.
+- Local-base validation and explicit first-countability witnesses for finite spaces.
+- Finite Hausdorff limit-uniqueness checks.
+- Sequential continuity checker for finite first-countable spaces, including a constant-sequence witness when continuity fails.
+
+### Scope
+- Finite topological spaces only. The sequence representation is designed to capture all convergence behavior on finite spaces, not arbitrary symbolic sequences on infinite spaces.
+- General proof walkthroughs for Theorems 5.3 and 6.5 and the remaining Chapter 2 topics are still pending.
+
 ## 0.10.0 — 2026-11-30
 
 ### Added
