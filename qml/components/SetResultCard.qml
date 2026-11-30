@@ -57,16 +57,16 @@ Item {
             text: root.label
             color: root.accent
             font.family: Palette.uiFont
-            font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+            font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
             font.weight: Font.Bold
             font.letterSpacing: 0.5
         }
 
         MathFormula {
             Layout.fillWidth: true
-            Layout.preferredHeight: 38
+            Layout.preferredHeight: 46
             expression: root.formulaForSet(root.value)
-            pointSize: Palette.scaled(18, appearanceController.uiScale)
+            pointSize: Palette.scaled(21, appearanceController.uiScale)
             formulaColor: Palette.textPrimary
         }
 
@@ -76,7 +76,8 @@ Item {
                   + (root.explanation.length ? "  " + root.explanation : "")
             color: Palette.textSecondary
             font.family: Palette.uiFont
-            font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+            font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+            font.weight: Font.Medium
             wrapMode: Text.WordWrap
         }
     }
