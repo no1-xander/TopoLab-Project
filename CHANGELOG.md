@@ -1,5 +1,7 @@
 # Changelog
 
+All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
+
 ## 0.21.0 — 2026-11-30
 
 ### Changed
@@ -10,8 +12,6 @@
 
 ### Verification
 - QML changes are committed but require a Windows source launch and visual review. No standalone executable rebuild is included in this milestone.
-
-All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
 ## 0.20.0 — 2026-11-30
 
