@@ -7,7 +7,7 @@ ColumnLayout {
     property string eyebrow: "TOPOLAB WORKSPACE"
     property string title: "Page title"
     property string description: "A short explanation of this area."
-    spacing: 8
+    spacing: Palette.space3
 
     Text {
         text: root.eyebrow.toUpperCase()
@@ -22,7 +22,7 @@ ColumnLayout {
         text: root.title
         color: Palette.textPrimary
         font.family: Palette.displayFont
-        font.pixelSize: 31
+        font.pixelSize: Palette.titleSize
         font.weight: Font.Medium
         lineHeight: 1.12
         wrapMode: Text.WordWrap
@@ -32,7 +32,7 @@ ColumnLayout {
         text: root.description
         color: Palette.textSecondary
         font.family: Palette.uiFont
-        font.pixelSize: 14
+        font.pixelSize: Palette.bodyLargeSize
         lineHeight: 1.18
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
