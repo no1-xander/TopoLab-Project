@@ -224,7 +224,10 @@ Item {
                 spacing: 16
                 RowLayout {
                     spacing: 6
-                    Rectangle { width: 9; height: 9; radius: 5; color: Palette.terracottaBright }
+                    Rectangle {
+                        width: 9; height: 9; radius: 5
+                        color: root.layerOptions.length > 0 ? root.layerOptions[root.selectedLayerIndex].color : Palette.terracottaBright
+                    }
                     Text { text: "Highlighted membership"; color: Palette.textSecondary; font.pixelSize: 10 }
                 }
                 RowLayout {
@@ -242,7 +245,7 @@ Item {
 
             Text {
                 Layout.fillWidth: true
-                text: "Schematic finite-space map: point positions are only a layout. Highlighted point markers encode set membership; point positions are only a layout and do not represent metric neighborhoods or geometric openness."
+                text: "Schematic finite-space map: highlighted markers encode exact set membership. Point positions are layout-only; they do not represent metric neighborhoods or define geometric openness."
                 color: Palette.textSecondary
                 font.family: Palette.uiFont
                 font.pixelSize: 10
