@@ -1,6 +1,6 @@
 [project]
 name = "topolab"
-version = "0.7.0"
+version = "0.8.0"
 description = "An interactive laboratory for introductory topology"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -19,6 +19,7 @@ files = [
     "topolab/data/quiz_bank.py",
     "topolab/core/example_validation.py",
     "topolab/core/compactness.py",
+    "topolab/core/functions.py",
     "qml/Main.qml",
     "qml/theme/Palette.js",
     "qml/components/MathFormula.qml",
