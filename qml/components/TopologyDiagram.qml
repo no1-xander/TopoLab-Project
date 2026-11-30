@@ -87,34 +87,6 @@ Item {
                  y: cy + Math.sin(angle) * radial }
     }
 
-    function cross(origin, a, b) {
-        return (a.x - origin.x) * (b.y - origin.y)
-                - (a.y - origin.y) * (b.x - origin.x)
-    }
-
-    function convexHull(points) {
-        if (points.length <= 1)
-            return points
-        var sorted = points.slice().sort(function (a, b) {
-            return a.x === b.x ? a.y - b.y : a.x - b.x
-        })
-        var lower = []
-        for (var i = 0; i < sorted.length; ++i) {
-            while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], sorted[i]) <= 0)
-                lower.pop()
-            lower.push(sorted[i])
-        }
-        var upper = []
-        for (var j = sorted.length - 1; j >= 0; --j) {
-            while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], sorted[j]) <= 0)
-                upper.pop()
-            upper.push(sorted[j])
-        }
-        lower.pop()
-        upper.pop()
-        return lower.concat(upper)
-    }
-
     onUniverseTextChanged: refreshLayers()
     onTopologyTextChanged: refreshLayers()
     onSubsetTextChanged: refreshLayers()
@@ -270,7 +242,7 @@ Item {
 
             Text {
                 Layout.fillWidth: true
-                text: "Schematic finite-space map: point positions are only a layout. Colored regions encode set membership; they do not represent metric neighborhoods or geometric openness."
+                text: "Schematic finite-space map: point positions are only a layout. Highlighted point markers encode set membership; point positions are only a layout and do not represent metric neighborhoods or geometric openness."
                 color: Palette.textSecondary
                 font.family: Palette.uiFont
                 font.pixelSize: 10
