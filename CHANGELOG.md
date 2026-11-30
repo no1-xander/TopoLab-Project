@@ -2,6 +2,18 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
+## 0.13.0 — 2026-11-30
+
+### Added
+- Finer/coarser topology comparison on a common finite universe, with distinguishing open-set witnesses.
+- Finite cofinite-topology construction, explicitly demonstrating its equality with the discrete topology on finite sets.
+- Finite product topology generated from open rectangles U×V.
+- Generalized finite topological spaces and operators to support hashable points such as ordered pairs.
+
+### Scope
+- Product topology computation is capped at 10 product points because the exact open-subset search is exponential.
+- Infinite cofinite and usual-real topologies still require symbolic treatment rather than finite enumeration.
+
 ## 0.12.0 — 2026-11-30
 
 ### Added
