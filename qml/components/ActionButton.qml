@@ -1,5 +1,6 @@
 import QtQuick
 import "../theme/Palette.js" as Palette
+import "."
 
 Item {
     id: root
