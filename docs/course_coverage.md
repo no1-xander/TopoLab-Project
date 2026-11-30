@@ -46,10 +46,10 @@ This register separates mathematical material already present in the repository,
 |---|---|---|
 | Definition and three topology axioms | Implemented (finite) | Add arbitrary-union explanation and axiom witness display |
 | Discrete and indiscrete topologies | Implemented (finite) | Add comparison and course examples |
-| Cofinite topology | Implemented (finite case) | Finite construction confirms cofinite=discrete; the infinite cofinite rule still needs a symbolic proof/example |
+| Cofinite topology | Implemented (finite + symbolic rule) | Finite construction confirms cofinite=discrete; symbolic rule evaluates U=∅ or X\\U finite without enumerating an infinite space |
 | Nontrivial topologies | Implemented (finite) | Add guided examples |
 | Finer and coarser topologies | Implemented (finite) | Compares open-family inclusion on a common underlying set and reports distinguishing open sets |
-| Usual topology on R | Explanation/demo required | Represent interval bases symbolically; do not enumerate all opens |
+| Usual topology on R | Implemented (symbolic basis) | Represents open intervals, intersections, and a smaller interval around any point in an intersection; does not enumerate all opens |
 
 ### 2.2 Neighborhoods, interior and bases
 
@@ -218,7 +218,7 @@ This register separates mathematical material already present in the repository,
 
 1. **Finite continuous maps and homeomorphisms:** continuity criteria, continuity at a point, restrictions, inverse continuity. (Implemented in v0.8.0; verification pending.)
 2. **Chapter 1 completion:** finite set/map law engines, number-system reference, double-inclusion witnesses, product cardinality, nested empty-set distinctions, and the §1.18 piecewise-affine example are implemented. A reusable proof library now covers the set laws, map identities, composition implications, inverse/preimage distinction, and the piecewise interval example. Remaining work is QML integration and broader symbolic real-function examples.
-3. **Chapter 2 completion:** finite sequence/convergence, local-base/first-countability, Hausdorff limit uniqueness, sequential continuity, topology comparison, and product topology engines are implemented, with proof walkthroughs for Theorems 5.3 and 6.5. Remaining work includes the infinite cofinite/real-line symbolic models, separability, uniform continuity, metric equivalence examples, and controller integration.
+3. **Chapter 2 completion:** finite sequence/convergence, local-base/first-countability, Hausdorff limit uniqueness, sequential continuity, topology comparison, product topology, and symbolic cofinite/usual-real models are implemented, with proof walkthroughs for Theorems 5.3 and 6.5. Remaining work includes separability, uniform continuity, metric equivalence examples, and controller integration.
 4. **Chapter 3 theorem laboratory:** preservation theorems, sequential compactness, product metric/product compactness, Heine–Borel, extreme value theorem, Heine–Cantor, local compactness.
 5. **Exercise coverage:** add Chapter 2 Exercises 15.1–15.5 and Chapter 3 §3.7 Exercises 1–10, plus any separately supplied N3 sheet.
 6. **Integration and verification:** expose completed engine functions through services, run the complete regression suite, then connect to UI/UX after the engine is stable.
