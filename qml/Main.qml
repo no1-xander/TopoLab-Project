@@ -278,7 +278,6 @@ ApplicationWindow {
         anchors.centerIn: parent
         modal: true
         title: "About TopoLab"
-        standardButtons: Dialog.Ok
         width: Math.min(440, window.width - 40)
         padding: 24
 
@@ -374,7 +373,9 @@ ApplicationWindow {
         }
 
         footer: DialogButtonBox {
+            standardButtons: DialogButtonBox.Ok
             alignment: Qt.AlignRight
+            onAccepted: appInfoDialog.accept()
             background: Rectangle { color: "transparent" }
             delegate: Button {
                 background: Rectangle {
