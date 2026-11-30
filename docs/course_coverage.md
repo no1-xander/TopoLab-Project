@@ -27,7 +27,7 @@ This register separates mathematical material already present in the repository,
 | Union, intersection, difference, disjointness | Implemented (finite) | Add family operations and guided examples |
 | Arbitrary unions/intersections of families | Partial | Add indexed-family demonstrations and empty-family conventions |
 | Set algebra identities | Implemented (finite) | All 17 identities from §§1.10–1.11 have exact finite checkers with left/right difference witnesses; add proof walkthroughs and UI integration |
-| De Morgan's laws and complement identities | Partial | Add all §1.11 laws with explanations |
+| De Morgan's laws and complement identities | Implemented (finite) | Both De Morgan laws and complement identities are checked relative to an explicit universe; add proof walkthroughs and UI integration |
 | Cartesian products and ordered pairs | Implemented (finite) | Add product cardinality and order-sensitive examples |
 | Function definition, domain, codomain, range | Implemented (finite core) | Map-law checker validates an explicit total map X → Y; add a dedicated teaching view |
 | Images and preimages | Implemented (finite) | Add domain/codomain-aware examples |
