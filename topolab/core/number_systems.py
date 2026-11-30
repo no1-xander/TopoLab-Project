@@ -85,8 +85,7 @@ def classify_number(value: int | Fraction | float | complex) -> NumberClassifica
         if integer_value > 0:
             memberships.append("N*")
         memberships.append("Z")
-        if isinstance(real_value, (int, Fraction)):
-            memberships.append("Q")
+        memberships.append("Q")
         memberships.extend(("R", "C"))
     elif isinstance(real_value, Fraction):
         memberships.extend(("Q", "R", "C"))
