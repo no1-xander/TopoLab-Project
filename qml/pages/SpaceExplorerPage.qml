@@ -465,7 +465,7 @@ Item {
                                     Layout.fillWidth: true
                                     spacing: 8
                                     flow: Flow.LeftToRight
-                                    implicitHeight: childrenRect.height
+                                    Layout.preferredHeight: childrenRect.height
 
                                     Repeater {
                                         model: root.analysisResult.closedSets || []
