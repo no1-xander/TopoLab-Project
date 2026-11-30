@@ -343,7 +343,7 @@ ApplicationWindow {
                             }
                             contentItem: RowLayout {
                                 spacing: 9
-                                Icon { name: "info"; iconSize: 17; iconOpacity: 0.95 }
+                                Icon { name: "help-circle"; iconSize: 17; iconOpacity: 0.95 }
                                 Text {
                                     text: "Application info"
                                     color: Palette.textPrimary
