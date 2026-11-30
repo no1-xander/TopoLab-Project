@@ -49,6 +49,14 @@ def test_fip_controller_reports_intersection_and_check_count():
     assert result["finiteIntersectionChecks"] == 7
 
 
+def test_fip_controller_handles_empty_family_convention():
+    result = CompactnessController().analyzeFIP("a,b", INDISCRETE, "")
+    assert result["ok"]
+    assert result["hasFIP"]
+    assert result["totalIntersection"] == "{a, b}"
+    assert result["finiteIntersectionChecks"] == 0
+
+
 def test_fip_controller_rejects_nonclosed_members():
     result = CompactnessController().analyzeFIP("a,b", INDISCRETE, "{a}")
     assert not result["ok"]
