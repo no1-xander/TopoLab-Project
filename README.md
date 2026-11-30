@@ -4,11 +4,11 @@ An interactive topology-learning laboratory built with Python, PySide6, and Qt Q
 
 ## Current development status
 
-**Version 0.7.0 — finite compactness engine**
+**Version 0.8.0 — finite continuity and homeomorphism engine (milestone branch)**
 
 The Proof Laboratory is now an Exercise & Quiz Laboratory containing all 14 exercises from the supplied Sheets N1 and N2, with part-by-part study explanations and an objectively keyed multiple-choice check for each exercise.
 
-The Set Toolkit, finite topological-space explorer, and finite metric engine are connected to Python mathematical modules. Version 0.5.0 adds a course-grounded exercise and quiz workspace.
+The Set Toolkit, finite topological-space explorer, finite metric engine, and finite topological-map engine are implemented in Python modules. The course coverage register is maintained in docs/course_coverage.md.
 
 ### Exercise & Quiz Laboratory
 
@@ -54,6 +54,14 @@ python -m unittest discover -s tests -v
 \`\`\`
 
 Run the test suite in the project environment and launch the application on Windows to verify the Qt/QML runtime before treating a revision as locally verified.
+
+### Finite topological functions engine (v0.8.0)
+
+- Checks continuity through inverse images of all open sets in the finite codomain.
+- Checks the equivalent closed-set preimage criterion and the neighborhood criterion at a selected point.
+- Constructs the induced subspace and restricted map.
+- Checks homeomorphisms by verifying bijectivity and continuity of both the map and its inverse.
+- Scope: finite topological spaces only. The engine does not decide continuity for arbitrary functions on infinite spaces.
 
 ### Finite compactness engine (v0.7.0)
 
