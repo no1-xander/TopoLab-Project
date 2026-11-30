@@ -186,12 +186,12 @@ ApplicationWindow {
                             anchors.margins: 11
                             spacing: 4
                             RowLayout {
-                                Text { text: "BUILD STATUS"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 1.1; font.weight: Font.Bold }
+                                Text { text: "ENGINE STATUS"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 1.1; font.weight: Font.Bold }
                                 Item { Layout.fillWidth: true }
-                                Rectangle { width: 6; height: 6; radius: 3; color: Palette.warning }
+                                Rectangle { width: 6; height: 6; radius: 3; color: Palette.success }
                             }
-                            Text { text: "Set theory workspace"; color: Palette.textPrimary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); font.weight: Font.DemiBold }
-                            Text { text: "Finite set engine: connected"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale) }
+                            Text { text: "Interactive math workspace"; color: Palette.textPrimary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); font.weight: Font.DemiBold }
+                            Text { text: "Finite-space engine: ready"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale) }
                         }
                     }
                     Text {
@@ -363,13 +363,57 @@ ApplicationWindow {
                     }
                 }
 
-                Loader {
-                    id: pageLoader
+                Item {
+                    id: pageHost
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     Layout.margins: window.width < 1180 ? 16 : 25
-                    source: window.pageFiles[window.activePage]
-                    asynchronous: false
+
+                    Loader {
+                        id: pageLoader
+                        anchors.fill: parent
+                        source: window.pageFiles[window.activePage]
+                        asynchronous: false
+                        onStatusChanged: {
+                            if (status === Loader.Error)
+                                console.error("TopoLab could not load workspace:", source)
+                        }
+                    }
+
+                    Rectangle {
+                        anchors.fill: parent
+                        visible: pageLoader.status === Loader.Error
+                        color: Palette.canvas
+
+                        ColumnLayout {
+                            anchors.centerIn: parent
+                            width: Math.min(460, parent.width - 48)
+                            spacing: 14
+
+                            Text {
+                                text: "This workspace could not be loaded."
+                                color: Palette.textPrimary
+                                font.family: Palette.displayFont
+                                font.pixelSize: Palette.scaled(24, appearanceController.uiScale)
+                                font.weight: Font.DemiBold
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+                            Text {
+                                text: "TopoLab is still running. Check the application terminal for the QML error, then return to Overview or try another workspace."
+                                color: Palette.textSecondary
+                                font.family: Palette.uiFont
+                                font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+                            ActionButton {
+                                label: "Return to Overview"
+                                primary: true
+                                onClicked: window.navigateTo(0)
+                            }
+                        }
+                    }
                 }
 
                 Connections {
@@ -389,11 +433,21 @@ ApplicationWindow {
                         anchors.fill: parent
                         anchors.leftMargin: 27
                         anchors.rightMargin: 27
-                        Text { text: "READY"; color: Palette.success; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold; font.letterSpacing: 1 }
+                        Text {
+                            text: pageLoader.status === Loader.Ready ? "PAGE READY"
+                                  : pageLoader.status === Loader.Error ? "PAGE ERROR"
+                                  : pageLoader.status === Loader.Loading ? "LOADING" : "STARTING"
+                            color: pageLoader.status === Loader.Error ? Palette.danger
+                                   : pageLoader.status === Loader.Ready ? Palette.success
+                                   : Palette.warning
+                            font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                            font.weight: Font.Bold
+                            font.letterSpacing: 1
+                        }
                         Text { text: "·"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale) }
                         Text { text: "Local session"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale) }
                         Item { Layout.fillWidth: true }
-                        Text { text: "EXERCISE SHEETS N1–N2  /  COURSE PRACTICE"; color: "#8F7567"; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 0.7 }
+                        Text { text: "COURSE WORKSPACE  /  CHAPTERS 1–3"; color: "#8F7567"; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 0.7 }
                     }
                 }
             }
