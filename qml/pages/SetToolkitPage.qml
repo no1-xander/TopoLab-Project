@@ -149,12 +149,12 @@ Item {
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 12
-                        Button {
+                        HoverButton {
                             text: "Calculate"
                             highlighted: true
                             onClicked: root.runCalculation()
                         }
-                        Button {
+                        HoverButton {
                             text: "Reset example"
                             onClicked: {
                                 firstSetField.text = "a, b"
@@ -196,7 +196,7 @@ Item {
                                 text: root.resultData.ok ? "CALCULATED" : "READY"
                                 color: root.resultData.ok ? Palette.success : Palette.textSecondary
                                 font.family: Palette.uiFont
-                                font.pixelSize: Palette.scaled(9, appearanceController.uiScale)
+                                font.pixelSize: Palette.resultScaled(9, appearanceController.uiScale)
                                 font.weight: Font.Bold
                             }
                         }
@@ -206,7 +206,7 @@ Item {
                         text: root.resultData.message || ""
                         color: root.resultData.ok ? Palette.success : Palette.warning
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                     TextArea {
@@ -232,7 +232,7 @@ Item {
                         text: root.resultData.explanation || ""
                         color: Palette.textSecondary
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                 }
