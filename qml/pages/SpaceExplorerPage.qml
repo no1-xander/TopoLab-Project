@@ -169,7 +169,7 @@ Item {
                         }
                     }
 
-                    Button {
+                    HoverButton {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 43
 
@@ -216,7 +216,7 @@ Item {
                                ? Palette.success
                                : Palette.warning
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale)
                         font.weight: Font.DemiBold
                         wrapMode: Text.WordWrap
                     }
@@ -230,7 +230,7 @@ Item {
                               : ""
 
                         color: Palette.textSecondary
-                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                 }
@@ -289,7 +289,7 @@ Item {
                         onTextChanged: root.analysisResult = ({})
                     }
 
-                    Button {
+                    HoverButton {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 43
 
@@ -360,7 +360,7 @@ Item {
                         text: "ADDITIONAL PROPERTIES"
                         color: Palette.cyan
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 0.7
                     }
@@ -418,7 +418,7 @@ Item {
                                           + "\nClopen (both): " + (root.analysisResult.isClopen ? "Yes" : "No")
                                     color: Palette.textPrimary
                                     font.family: Palette.uiFont
-                                    font.pixelSize: Palette.scaled(14, appearanceController.uiScale)
+                                    font.pixelSize: Palette.resultScaled(14, appearanceController.uiScale)
                                     font.weight: Font.Medium
                                     wrapMode: Text.WordWrap
                                 }
@@ -457,7 +457,7 @@ Item {
                                         text: (root.analysisResult.closedSets || []).length + " sets"
                                         color: Palette.textSecondary
                                         font.family: Palette.uiFont
-                                        font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                                        font.pixelSize: Palette.resultScaled(10, appearanceController.uiScale)
                                     }
                                 }
 
@@ -501,7 +501,7 @@ Item {
                                         text: "No closed sets were returned."
                                         color: Palette.textSecondary
                                         font.family: Palette.uiFont
-                                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
                                     }
                                 }
                             }
@@ -517,7 +517,7 @@ Item {
                               : analysisResult.message || ""
 
                         color: Palette.warning
-                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                 }
@@ -589,7 +589,7 @@ Item {
                         onTextChanged: root.pointResult = ({})
                     }
 
-                    Button {
+                    HoverButton {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 43
 
@@ -635,7 +635,7 @@ Item {
 
                         color: Palette.success
                         font.family: Palette.displayFont
-                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(15, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
 
@@ -648,7 +648,7 @@ Item {
                               : ""
 
                         color: Palette.warning
-                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                 }
@@ -687,7 +687,7 @@ Item {
                         Layout.fillWidth: true
                     }
 
-                    Button {
+                    HoverButton {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 43
 
@@ -735,7 +735,7 @@ Item {
                                : Palette.warning
 
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
 
@@ -749,7 +749,7 @@ Item {
 
                         color: Palette.warning
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                 }
