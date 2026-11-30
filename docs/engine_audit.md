@@ -14,7 +14,7 @@ The main remaining problem is not simply a lack of mathematics. It is the gap be
 
 The static review also found one concrete correctness issue in the finite continuous-image compactness checker: it treats a non-Hausdorff codomain as sufficient reason to report that the image is not compact, instead of checking whether the image subspace itself is Hausdorff. A one-point image inside a non-Hausdorff space is a simple counterexample to that shortcut.
 
-A second confirmed issue is metadata consistency: the package and project metadata identify the release as 0.18.0, while the Qt application reports 0.7.0. The application version is corrected in the 0.18.1 documentation/metadata milestone by sourcing it from the package version.
+A second confirmed issue is metadata consistency: the package and project metadata identify the release as 0.18.0, while the Qt application reports 0.7.0. The Qt application metadata was corrected in 0.18.1 to source the package version. A separate hard-coded QML sidebar label was found during the follow-up review and is corrected in 0.18.4.
 
 **Overall assessment:** the mathematical engine is promising and broadly covers the supplied curriculum, but it is not yet ready to be described as fully completed or fully integrated. The next work should correct the identified mathematical issue, add a compactness service/API, connect Chapter 3 capabilities to QML, and complete local Windows runtime verification before UI/UX redesign.
 
@@ -171,16 +171,16 @@ The general finite metric model can validate an empty underlying set vacuously, 
 ### E-03 — Qt application version is stale
 
 **Severity:** Medium — release consistency  
-**Status:** Corrected in 0.18.1
+**Status:** Fully corrected in 0.18.4
 
-The project metadata and package version were 0.18.0, but `app.py` hard-coded the Qt application version as 0.7.0. The application now imports `__version__` from the package and uses that value, so the displayed/runtime metadata follows the project release version.
+The Qt application metadata now imports `__version__` from the package. A second stale value remained in `qml/Main.qml`, where the sidebar displayed a hard-coded 0.7.0 label. The QML label now reads `Qt.application.version`, so both runtime metadata and the visible footer follow the release version.
 
 ### E-04 — Local Windows runtime verification is outstanding
 
 **Severity:** Medium — release verification  
 **Status:** Not yet verified in this audit
 
-The latest GitHub Actions run is green, but CI runs the automated test suite on Ubuntu. This does not establish that the full Qt/QML application starts correctly on the user's Windows 11 machine, that all pages load, or that the visual controls behave correctly.
+The latest GitHub Actions run is green for the regression suite, but CI runs the automated test suite on Ubuntu. This does not establish that the full Qt/QML application starts correctly on the user's Windows 11 machine, that all pages load, or that the visual controls behave correctly.
 
 **Recommended correction:** perform a controlled Windows smoke test after the controller/page integration, recording startup, navigation, input validation, and representative mathematical workflows.
 
