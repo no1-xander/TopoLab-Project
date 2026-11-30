@@ -28,8 +28,7 @@ var uiFont = "Plus Jakarta Sans"
 var displayFont = "Newsreader"
 
 // Shared type scale in QML pixels. The user can adjust it from the toolbar.
-var uiScale = 1.0
-function scaled(value) { return Math.max(8, Math.round(value * uiScale)) }
+function scaled(value, scale) { return Math.max(8, Math.round(value * scale)) }
 
 var labelSize = 10
 var bodySize = 13
