@@ -225,6 +225,9 @@ ApplicationWindow {
                         spacing: 18
 
                         ColumnLayout {
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: 120
+                            Layout.maximumWidth: 520
                             spacing: 3
                             Text {
                                 text: window.pageTitles[window.activePage]
