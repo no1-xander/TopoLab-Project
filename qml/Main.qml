@@ -32,6 +32,7 @@ ApplicationWindow {
         "Study course exercises and test your understanding",
         "Explore distances, balls, and metric topologies",
         "Validate bases, explore subbases, and generate topologies"
+        "Study compactness, induced subspaces, and the finite-intersection property",
     ]
     property var pageFiles: [
         "pages/OverviewPage.qml",
