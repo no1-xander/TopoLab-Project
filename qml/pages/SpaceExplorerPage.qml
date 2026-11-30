@@ -40,7 +40,7 @@ Item {
 
                 ColumnLayout {
                     Layout.fillWidth: true
-                    spacing: 10
+                    spacing: 14
 
                     Text {
                         text: "01 / UNDERLYING SET"
@@ -106,7 +106,7 @@ Item {
 
                 ColumnLayout {
                     Layout.fillWidth: true
-                    spacing: 10
+                    spacing: 14
 
                     Text {
                         text: "02 / TOPOLOGY FAMILY"
@@ -199,10 +199,9 @@ Item {
 
                         background: Rectangle {
                             radius: 9
-                            color: parent.down
-                                   ? Palette.terracotta
-                                   : Palette.panelRaised
-                            border.color: Palette.terracotta
+                            color: parent.down ? Palette.terracotta
+                                 : parent.hovered ? Palette.panelSoft : Palette.panelRaised
+                            border.color: parent.activeFocus ? Palette.cyan : parent.hovered ? Palette.terracottaBright : Palette.terracotta
                             border.width: 1
                         }
                     }
@@ -243,7 +242,7 @@ Item {
 
                 ColumnLayout {
                     Layout.fillWidth: true
-                    spacing: 10
+                    spacing: 14
 
                     Text {
                         text: "03 / TOPOLOGICAL OPERATORS"
@@ -317,10 +316,8 @@ Item {
 
                         background: Rectangle {
                             radius: 9
-                            color: parent.enabled
-                                   ? Palette.terracotta
-                                   : Palette.panelRaised
-                            border.color: Palette.border
+                            color: !parent.enabled ? Palette.panelRaised : parent.down ? Palette.terracotta : parent.hovered ? Palette.terracottaBright : Palette.terracotta
+                            border.color: parent.activeFocus ? Palette.cyan : parent.hovered ? Palette.parchment : Palette.border
                             border.width: 1
                         }
                     }
@@ -542,7 +539,7 @@ Item {
 
                 ColumnLayout {
                     Layout.fillWidth: true
-                    spacing: 10
+                    spacing: 14
 
                     Text {
                         text: "04 / NEIGHBORHOOD LABORATORY"
@@ -661,7 +658,7 @@ Item {
 
                 ColumnLayout {
                     Layout.fillWidth: true
-                    spacing: 10
+                    spacing: 14
 
                     Text {
                         text: "05 / HAUSDORFF LABORATORY"
