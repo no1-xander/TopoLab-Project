@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.23.4 — 2026-12-01
+
+### Improved
+- Introduced a shared HoverButton control and applied it across the application, including the toolbar, mathematical workspaces, exercise controls, and MathPad.
+- Standardized hover, pressed, selected, keyboard-focus, and disabled button states while preserving page-specific button layouts.
+- Increased mathematical result readability across Space Explorer, Basis, Set Toolkit, Metric, Compactness, and the Exercise & Quiz workspace using a shared result type scale.
+- Increased spacing between sidebar navigation items, Space Explorer set-visibility toggles, and Basis/Subbasis result groups so hover surfaces remain visually distinct.
+- Added hover and focus feedback to topology-layer checkboxes and exercise-index items.
+- Registered the shared button component in the PySide6 project file manifest.
+
+### Verification
+- GitHub source updates and static inspection only. A Windows QML launch and visual review are still required; no standalone executable rebuild is included.
+
 ## 0.23.3 — 2026-12-01
 
 ### Improved
