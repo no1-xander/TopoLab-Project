@@ -93,6 +93,36 @@ QUIZZES = {
 ("Which ball inclusion follows from d₁≤n d∞?",["B₁(x,r)⊆B∞(x,r/n)","B∞(x,r/n)⊆B₁(x,r)","B∞(x,r)⊆B₁(x,r/n)","No inclusion"],1,"If d∞<r/n then d₁≤n d∞<r."),
 ("If a sequence converges in d∞, why does it converge in d₁?",["d₁≤n d∞","d∞≤d₁","The sequence is finite","The metrics are identical"],0,"The upper inequality forces d₁ distances to tend to zero whenever d∞ distances do.")
 ],
+"ch3-3-7-1":[
+("What operation turns an open cover into a family of closed sets?",["Taking complements","Taking interiors","Taking closures","Taking images"],0,"The complements of open cover members are closed, and finite subcovers correspond to finite intersections."),
+],
+"ch3-3-7-2":[
+("Why does {(1/n,1):n≥2} cover (0,1)?",["Every x>0 exceeds 1/n for n large enough","The intervals contain 0","The family is finite","Each interval is closed"],0,"For any x∈(0,1), choose n so large that 1/n<x."),
+],
+"ch3-3-7-3":[
+("What does compactness provide after choosing separating neighborhoods V_y and W_y?",["A finite subcover of K by the V_y","A countable subcover of X","A metric on X","A convergent sequence"],0,"The V_y cover K, and open-cover compactness gives finitely many of them."),
+],
+"ch3-3-7-4":[
+("Which set in the list is compact in R?",["(2,5]","[2,∞)","Z","{0}∪{1/n:n≥1}"],3,"The last set is closed and bounded, so it is compact by Heine–Borel."),
+],
+"ch3-3-7-5":[
+("Which family gives a finite ε-net in a compact metric space?",["All open ε-balls centered at points of X","All singleton sets","All closed complements","All balls of radius 0"],0,"The open ε-balls cover X; compactness supplies a finite subcover."),
+],
+"ch3-3-7-6":[
+("Why is an infinite discrete metric space not totally bounded for ε<1?",["Every ε-ball is a singleton","It is unbounded","It is not Hausdorff","Its balls are empty"],0,"Distinct points have distance 1, so an open ball of radius below 1 contains only its center."),
+],
+"ch3-3-7-7":[
+("Why does the second subsequence extraction preserve convergence of the first coordinate?",["A subsequence of a convergent sequence has the same limit","The max metric ignores the first coordinate","The first factor is finite","The coordinates become equal"],0,"Taking a further subsequence preserves convergence of the first-coordinate subsequence."),
+],
+"ch3-3-7-8":[
+("What is the maximum value of f(x)=x(1−x) on [0,1]?",["0","1/2","1/4","1"],2,"The vertex is at x=1/2 and f(1/2)=1/4."),
+],
+"ch3-3-7-9":[
+("What contradiction is used in the Heine–Cantor proof?",["Two image sequences converge to the same point but stay at least ε₀ apart","A sequence is unbounded","The domain is not Hausdorff","The map is not continuous"],0,"Continuity forces both image subsequences to converge to f(x), so their distance tends to zero."),
+],
+"ch3-3-7-10":[
+("What is a compact neighborhood of x∈(0,1)?",["[x−r,x+r] for 0<r<min{x,1−x}","(0,1) itself","[0,1] as a subset of (0,1)","{0}"],0,"The closed interval lies inside (0,1), is compact, and contains an open neighborhood of x."),
+],
 }
 
 
