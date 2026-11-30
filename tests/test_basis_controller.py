@@ -168,3 +168,13 @@ def test_rejects_duplicate_subsets(controller):
 
     assert result["ok"] is False
     assert "duplicate" in result["message"].lower()
+
+def test_arbitrary_family_generates_smallest_topology(controller):
+    result = controller.analyzeGeneratedFamily(
+        "1, 2, 3",
+        "{1, 2}\n{2, 3}"
+    )
+    assert result["ok"] is True
+    assert result["generatedTopology"] == [
+        "∅", "{2}", "{1, 2}", "{2, 3}", "{1, 2, 3}"
+    ]
