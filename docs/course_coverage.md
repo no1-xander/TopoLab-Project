@@ -4,7 +4,7 @@
 
 This register separates mathematical material already present in the repository, finite computational implementations, and theorem explanations or infinite-space demonstrations still required. A finite checker is not a substitute for a proof of a theorem about arbitrary spaces.
 
-**Engine audit:** see [docs/engine_audit.md](engine_audit.md) for the 2026-11-30 implementation, mathematical-correctness, verification, and QML-integration review. The audit identifies the outstanding Chapter 3 integration gap and a continuous-image compactness checker correction.
+**Engine audit:** see [docs/engine_audit.md](engine_audit.md) for the 2026-11-30 implementation, mathematical-correctness, verification, and QML-integration review. The audit records the corrected continuous-image and empty-metric edge cases, and identifies the outstanding Chapter 3 integration gap.
 
 ## Status key
 
@@ -149,7 +149,7 @@ This register separates mathematical material already present in the repository,
 | Closed subspaces of compact spaces (Proposition 3.7) | Implemented (general proof + finite checker) | Proof and finite subspace engine are available |
 | Compact subsets of Hausdorff spaces are closed (Theorem 3.8) | Implemented (general proof + finite checker) | Finite checker requires a Hausdorff ambient space; general proof uses separating neighborhoods and a finite subcover |
 | Compact subset iff closed in a compact space (Corollary 3.9) | Implemented (general proof + finite checker) | Both directions and the compact/Hausdorff assumptions are explicit |
-| Continuous images of compact sets (Proposition 3.10) | Implemented (general proof + finite checker) | Checks continuity, image, open-cover compactness and the additional Hausdorff condition for compactness |
+| Continuous images of compact sets (Proposition 3.10) | Implemented (general proof + finite checker) | Checks continuity and open-cover compactness, then tests compactness in the image's induced subspace topology (not merely the ambient codomain) |
 | Finite unions of compact subsets (Proposition 3.10) | Implemented (general proof + finite checker) | General finite-subcover proof and finite Hausdorff checker are available |
 | Nonempty intersections of compact subsets in Hausdorff spaces (Remark 3.11) | Implemented (general proof + finite checker) | Hausdorff and nonempty-intersection assumptions are enforced |
 | Compactness preserved by homeomorphisms (Remark 3.11) | Implemented (general proof + finite checker) | Requires a verified finite homeomorphism |
@@ -160,7 +160,7 @@ This register separates mathematical material already present in the repository,
 |---|---|---|
 | Sequential compactness (Definition 3.12) | Implemented (general proof + finite metric checker) | Definition and finite pigeonhole argument are available |
 | Total boundedness | Implemented (general proof + finite checker) | Compactness-to-total-boundedness proof and finite ε-net support are available |
-| Epsilon-nets | Implemented (finite) | Finite metric engine constructs ε-nets and checks coverage |
+| Epsilon-nets | Implemented (finite) | Finite metric engine constructs ε-nets and checks coverage; empty metric-space edge cases are handled vacuously |
 | Theorem 3.13: compact iff sequentially compact iff every infinite subset has an accumulation point | Implemented (general proof) | Full implication chain, finite-range case and Lebesgue-number argument are included |
 | Compact metric spaces are bounded (Corollary 3.14) | Implemented (general proof) | Derived from total boundedness using a finite 1-net |
 | Bounded does not imply compact | Implemented (symbolic counterexample) | Infinite discrete metric space is bounded but not totally bounded |
