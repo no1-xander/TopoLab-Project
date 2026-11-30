@@ -69,6 +69,8 @@ Item {
         layerOptions = next
         if (selectedLayerIndex >= layerOptions.length)
             selectedLayerIndex = 0
+        if (layerSelector)
+            layerSelector.currentIndex = selectedLayerIndex
         if (diagramCanvas)
             diagramCanvas.requestPaint()
     }
@@ -209,40 +211,18 @@ Item {
                     }
 
                     ctx.save()
-                    ctx.fillStyle = selected ? selected.color + "30" : "rgba(196,91,57,0.16)"
                     ctx.strokeStyle = selected ? selected.color : "#C45B39"
+                    ctx.fillStyle = selected ? selected.color : "#C45B39"
                     ctx.lineWidth = 2
-                    if (selectedPoints.length === 1) {
+                    for (var s = 0; s < selectedPoints.length; ++s) {
                         ctx.beginPath()
-                        ctx.arc(selectedPoints[0].x, selectedPoints[0].y, 25, 0, Math.PI * 2)
-                        ctx.fill(); ctx.stroke()
-                    } else if (selectedPoints.length === 2) {
-                        ctx.beginPath()
-                        ctx.moveTo(selectedPoints[0].x, selectedPoints[0].y)
-                        ctx.lineTo(selectedPoints[1].x, selectedPoints[1].y)
-                        ctx.lineWidth = 34
-                        ctx.lineCap = "round"
-                        ctx.globalAlpha = 0.23
+                        ctx.arc(selectedPoints[s].x, selectedPoints[s].y, 17, 0, Math.PI * 2)
+                        ctx.globalAlpha = 0.16
+                        ctx.fill()
+                        ctx.globalAlpha = 0.95
                         ctx.stroke()
-                        ctx.globalAlpha = 1
-                        ctx.lineWidth = 2
-                        ctx.stroke()
-                    } else if (selectedPoints.length >= 3) {
-                        var hull = root.convexHull(selectedPoints)
-                        if (hull.length >= 3) {
-                            ctx.beginPath()
-                            ctx.moveTo(hull[0].x, hull[0].y)
-                            for (var h = 1; h < hull.length; ++h)
-                                ctx.lineTo(hull[h].x, hull[h].y)
-                            ctx.closePath()
-                            ctx.fill()
-                            ctx.stroke()
-                        } else {
-                            ctx.beginPath()
-                            ctx.arc(selectedPoints[0].x, selectedPoints[0].y, 25, 0, Math.PI * 2)
-                            ctx.fill(); ctx.stroke()
-                        }
                     }
+                    ctx.globalAlpha = 1
                     ctx.restore()
 
                     for (var i = 0; i < points.length; ++i) {
