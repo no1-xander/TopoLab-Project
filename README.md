@@ -57,10 +57,10 @@ Run the test suite in the project environment and launch the application on Wind
 
 ### Chapter 1 identity and real-interval engines (v0.9.0)
 
-- Verifies all 17 set-algebra and complement identities in §§1.10–1.11 on a supplied finite universe, returning exact left/right difference witnesses.
+- Verifies all 17 set-algebra and complement identities in §§1.10–1.11 on a supplied finite universe, returning exact left/right difference witnesses. The double-inclusion checker exposes both directions separately.
 - Verifies all 11 image/preimage identities and inclusions in §1.15, including finite indexed families and empty-family conventions.
 - Checks the four injectivity/surjectivity implications for composition in §1.17.
-- Provides endpoint-aware affine interval images/preimages and branchwise evaluation for the course piecewise function in §1.18.
+- Provides the course-aligned N*, N, Z, Q, R, C reference and number classifier; explicitly distinguishes ∅, {∅}, and {{∅}}; and calculates |A×B|=|A||B|.\n- Provides endpoint-aware affine interval images/preimages and branchwise evaluation for the course piecewise function in §1.18.
 - Scope: finite set/map checks and piecewise-affine real functions. These tools do not constitute a general symbolic solver or a proof of the identities for arbitrary sets.
 
 ### Finite topological functions engine (v0.8.0)
