@@ -54,7 +54,7 @@ Item {
                 text: root.label
                 color: root.active ? Palette.textPrimary : Palette.textSecondary
                 font.family: Palette.uiFont
-                font.pixelSize: Palette.scaled(13)
+                font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
                 font.weight: root.active ? Font.DemiBold : Font.Medium
                 verticalAlignment: Text.AlignVCenter
                 elide: Text.ElideRight
