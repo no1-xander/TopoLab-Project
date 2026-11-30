@@ -114,7 +114,7 @@ Item {
                                     anchors.fill: parent
                                     anchors.margins: 9
                                     spacing: 4
-                                    Text { text: modelData.label; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10 }, appearanceController.uiScale)
+                                    Text { text: modelData.label; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale) }
                                     Text { text: root.spaceResult.ok ? (root.spaceResult[modelData.key] ? "YES" : "NO") : "—"; color: root.spaceResult.ok ? (root.spaceResult[modelData.key] ? Palette.success : Palette.warning) : Palette.textSecondary; font.pixelSize: Palette.scaled(15, appearanceController.uiScale); font.weight: Font.Bold }
                                 }
                             }
@@ -131,7 +131,7 @@ Item {
                     Layout.fillWidth: true
                     spacing: 10
                     Text { text: "03 / SUBSPACE COMPACTNESS"; color: Palette.cyan; font.pixelSize: Palette.scaled(11, appearanceController.uiScale); font.weight: Font.Bold; font.letterSpacing: 1.1 }
-                    Text { text: "Subset A"; color: Palette.textPrimary; font.pixelSize: Palette.scaled(13 }, appearanceController.uiScale)
+                    Text { text: "Subset A"; color: Palette.textPrimary; font.pixelSize: Palette.scaled(13, appearanceController.uiScale) }
                     TextField { id: subsetField; Layout.fillWidth: true; text: "{a}"; placeholderText: "{a, b}"; selectByMouse: true }
                     Button { text: "Analyze induced subspace"; highlighted: true; onClicked: root.analyzeSubset() }
                     Text { Layout.fillWidth: true; text: root.subsetResult.message || "Enter A ⊆ X and analyze its induced topology."; color: root.subsetResult.ok ? Palette.success : Palette.textSecondary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap }
@@ -139,9 +139,9 @@ Item {
                     Text { visible: root.subsetResult.ok; text: "Induced topology τ_A"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale); font.weight: Font.Bold }
                     Repeater {
                         model: root.subsetResult.inducedTopology || []
-                        delegate: Text { required property string modelData; text: modelData; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.scaled(14 }, appearanceController.uiScale)
+                        delegate: Text { required property string modelData; text: modelData; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.scaled(14, appearanceController.uiScale) }
                     }
-                    Text { Layout.fillWidth: true; visible: root.subsetResult.ok; text: "Closed in X: " + (root.subsetResult.isClosed ? "YES" : "NO") + "     Compact as a subspace: " + (root.subsetResult.isCompact ? "YES" : "NO"); color: Palette.textPrimary; font.pixelSize: Palette.scaled(12 }, appearanceController.uiScale)
+                    Text { Layout.fillWidth: true; visible: root.subsetResult.ok; text: "Closed in X: " + (root.subsetResult.isClosed ? "YES" : "NO") + "     Compact as a subspace: " + (root.subsetResult.isCompact ? "YES" : "NO"); color: Palette.textPrimary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale) }
                     Text { Layout.fillWidth: true; visible: root.subsetResult.ok; text: "Compact-subset-is-closed theorem applies: " + (root.subsetResult.compactClosedTheoremApplies ? "YES (ambient X is Hausdorff)" : "NO (ambient X is not Hausdorff)"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale); wrapMode: Text.WordWrap }
                 }
             }
