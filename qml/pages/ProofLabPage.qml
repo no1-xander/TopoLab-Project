@@ -164,7 +164,7 @@ Item {
                                     color: exerciseController.feedback.startsWith("Correct.") ? Palette.success : Palette.danger
                                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true
                                 }
-                                Text { text: "Attempts: " + exerciseController.progress.attempts + " · Correct: " + exerciseController.progress.correct; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11 }, appearanceController.uiScale)
+                                Text { text: "Attempts: " + exerciseController.progress.attempts + " · Correct: " + exerciseController.progress.correct; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale) }
                                 Button { visible: root.quizRevealed; text: "Try again"; onClicked: root.resetQuiz() }
                             }
                         }
