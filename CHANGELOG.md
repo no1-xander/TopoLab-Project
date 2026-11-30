@@ -2,6 +2,16 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
+## 0.18.3 — 2026-11-30
+
+### Fixed
+- Finite metric compactness checks now accept the empty metric space under the course's metric definition, where no nonemptiness condition is imposed.
+- Max-product metric construction now correctly handles an empty factor; the Cartesian product is the empty metric space.
+- Added regression tests for vacuous compactness criteria and empty products.
+
+### Verification scope
+- Regression coverage added; CI verification is pending.
+
 ## 0.18.2 — 2026-11-30
 
 ### Added
