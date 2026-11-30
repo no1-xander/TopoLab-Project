@@ -75,7 +75,7 @@ _PROOFS = (
          "A neighborhood of x must contain an open set containing x, so the only neighborhood is X itself.",
          "Every sequence term belongs to X, hence every term lies in this neighborhood."),
         "The sequence converges to every x∈X; uniqueness of limits therefore requires the Hausdorff hypothesis."
-    ),,
+    ),
     TopologyProofWalkthrough(
         "closure_accumulation_decomposition", "Theorem 3.8",
         "Closure equals the set together with its accumulation points",
