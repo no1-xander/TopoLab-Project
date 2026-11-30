@@ -75,7 +75,51 @@ _PROOFS = (
          "A neighborhood of x must contain an open set containing x, so the only neighborhood is X itself.",
          "Every sequence term belongs to X, hence every term lies in this neighborhood."),
         "The sequence converges to every x∈X; uniqueness of limits therefore requires the Hausdorff hypothesis."
+    ),,
+    TopologyProofWalkthrough(
+        "closure_accumulation_decomposition", "Theorem 3.8",
+        "Closure equals the set together with its accumulation points",
+        "cl(A) = A ∪ A′",
+        ("A⊆X.",),
+        "Separate the cases x∈A and x∉A.",
+        ("If x∈A, every neighborhood of x meets A because it contains x; hence x∈cl(A).",
+         "If x∈cl(A) and x∉A, every neighborhood meets A and none of those intersections can use x, so every neighborhood meets A\\{x}; thus x∈A′.",
+         "Conversely, if x∈A′, every neighborhood meets A\\{x} and therefore meets A, so x∈cl(A)."),
+        "The closure consists exactly of A and its accumulation points."
     ),
+    TopologyProofWalkthrough(
+        "interior_complement_identity", "Sheet N1 Exercise 7(3)",
+        "Interior of the complement",
+        "int(X\\A) = X\\cl(A)",
+        ("A⊆X.",),
+        "Negate the neighborhood characterization of closure.",
+        ("x∈int(X\\A) iff there is an open neighborhood U of x with U⊆X\\A.",
+         "This is equivalent to having a neighborhood of x disjoint from A.",
+         "That is exactly x∉cl(A)."),
+        "The two sets are equal."
+    ),
+    TopologyProofWalkthrough(
+        "closure_complement_identity", "Sheet N1 Exercise 7(3)",
+        "Closure of the complement",
+        "cl(X\\A) = X\\int(A)",
+        ("A⊆X.",),
+        "Use the definitions of closure and interior.",
+        ("x∈cl(X\\A) iff every neighborhood of x meets X\\A.",
+         "This means no neighborhood of x is contained in A.",
+         "Equivalently, x is not an interior point of A."),
+        "The two sets are equal."
+    ),
+    TopologyProofWalkthrough(
+        "boundary_intersection_characterization", "Definition 3.5",
+        "Boundary as an intersection of closures",
+        "∂A = cl(A) ∩ cl(X\\A)",
+        ("A⊆X.", "∂A=cl(A)\\int(A)."),
+        "Replace the complement of the interior by the closure of the complement.",
+        ("By the definition of boundary, ∂A=cl(A)\\int(A).",
+         "The complement identity gives X\\int(A)=cl(X\\A).",
+         "Therefore cl(A)\\int(A)=cl(A)∩cl(X\\A)."),
+        "Hence the boundary is the intersection of the closures of A and its complement."
+    )
 )
 
 
