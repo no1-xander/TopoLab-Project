@@ -574,7 +574,7 @@ Item {
                         Layout.fillWidth: true
                         visible: root.pointResult.ok === true
 
-                        text: "Neighbourhoods of " + root.pointResult.point +
+                        text: "Neighborhoods of " + root.pointResult.point +
                               " (each line is a set containing the selected point):\n\n"
                               + (root.pointResult.neighborhoods || []).map(function (n, i) {
                                   return (i + 1) + ".  " + n
