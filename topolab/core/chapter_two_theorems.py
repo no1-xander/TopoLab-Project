@@ -40,8 +40,7 @@ def check_closed_family_operations(
         raise ValueError("Every family member must be a subset of X.")
 
     closed_family = frozenset(
-        closed for closed in space.open_sets
-        if (space.universe - closed) in space.open_sets
+        space.universe - opened for opened in space.open_sets
     )
     all_closed = all(item in closed_family for item in members)
     intersection = (
