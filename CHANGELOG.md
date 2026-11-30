@@ -15,7 +15,8 @@ All notable TopoLab changes are recorded here. Versions follow major.minor.patch
 
 ### Scope and verification
 - The new page labels all computations as finite-instance checks. General compactness theorems remain in the proof library and are not presented as results established by finite enumeration.
-- CI verification for the integrated release is pending; Windows desktop smoke testing remains outstanding.
+- GitHub Actions run [46506482441](https://github.com/no1-xander/TopoLab-Project/actions/runs/46506482441) passed: **331 tests** on Ubuntu/Python 3.12 (verified commit `984fecd7b4dbb76aa7b2bf338d297fad0dc84b99`).
+- Windows desktop smoke testing remains outstanding.
 
 ## 0.18.4 — 2026-11-30
 
