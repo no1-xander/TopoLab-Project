@@ -1,6 +1,8 @@
 # TopoLab Project
 
-An interactive topology-learning laboratory built with Python, PySide6, and Qt Quick (QML).\n\n**Author:** Salah Eddine Bouragba
+An interactive topology-learning laboratory built with Python, PySide6, and Qt Quick (QML).
+
+**Author:** Salah Eddine Bouragba
 
 ## Current development status
 
