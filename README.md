@@ -4,7 +4,7 @@ An interactive topology-learning laboratory built with Python, PySide6, and Qt Q
 
 ## Current development status
 
-**Version 0.9.0 — Chapter 1 identity and interval engines**
+**Version 0.10.0 — Chapter 1 proof and calculation engines**
 
 The Proof Laboratory is now an Exercise & Quiz Laboratory containing all 14 exercises from the supplied Sheets N1 and N2, with part-by-part study explanations and an objectively keyed multiple-choice check for each exercise.
 
@@ -56,13 +56,13 @@ python -m pytest -q
 
 Run the test suite in the project environment and launch the application on Windows to verify the Qt/QML runtime before treating a revision as locally verified.
 
-### Chapter 1 identity and real-interval engines (v0.9.0)
+### Chapter 1 proof and calculation engines (v0.10.0)
 
 - Verifies all 17 set-algebra and complement identities in §§1.10–1.11 on a supplied finite universe, returning exact left/right difference witnesses. The double-inclusion checker exposes both directions separately.
 - Verifies all 11 image/preimage identities and inclusions in §1.15, including finite indexed families and empty-family conventions.
 - Checks the four injectivity/surjectivity implications for composition in §1.17.
 - Provides the course-aligned N*, N, Z, Q, R, C reference and number classifier; explicitly distinguishes ∅, {∅}, and {{∅}}; and calculates |A×B|=|A||B|.\n- Provides endpoint-aware affine interval images/preimages and branchwise evaluation for the course piecewise function in §1.18.
-- Scope: finite set/map checks and piecewise-affine real functions. These tools do not constitute a general symbolic solver or a proof of the identities for arbitrary sets.
+- Includes a reusable proof-walkthrough library with elementwise derivations for the set laws, map identities, composition implications, inverse/preimage distinction, and the §1.18 piecewise interval example.\n- Scope: finite set/map checks and piecewise-affine real functions. The calculators do not constitute a general symbolic solver; the walkthroughs are general mathematical explanations.
 
 ### Finite topological functions engine (v0.8.0)
 
