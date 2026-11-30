@@ -309,8 +309,47 @@ _PROOFS = (
         ),
         "Both the closed subspace F and the open subspace G are locally compact.",
     ),
+    CompactnessProof(
+        "metric_spaces_hausdorff", "Example 3.3",
+        "Every metric space is Hausdorff",
+        "Every metric space is Hausdorff.",
+        ("(X,d) is a metric space.",),
+        "Separate distinct points by balls of radius one third of their distance.",
+        (
+            "Let x≠y and put r=d(x,y)/3>0.",
+            "The open balls B(x,r) and B(y,r) are open neighborhoods of x and y.",
+            "If z belonged to both balls, the triangle inequality would give d(x,y)≤d(x,z)+d(z,y)<2r=2d(x,y)/3.",
+            "This is impossible because d(x,y)>0.",
+        ),
+        "The two balls are disjoint, so every pair of distinct points has disjoint open neighborhoods.",
+    ),
+    CompactnessProof(
+        "discrete_spaces_hausdorff", "Example 3.3",
+        "Every discrete space is Hausdorff",
+        "Every discrete topological space is Hausdorff.",
+        ("X has the discrete topology.",),
+        "Use singleton neighborhoods.",
+        (
+            "Let x and y be distinct points of X.",
+            "The singletons {x} and {y} are open in the discrete topology.",
+            "They are disjoint and contain x and y respectively.",
+        ),
+        "Every distinct pair has disjoint open neighborhoods; hence X is Hausdorff.",
+    ),
+    CompactnessProof(
+        "indiscrete_nonhausdorff", "Example 3.3",
+        "An indiscrete space with at least two points is not Hausdorff",
+        "If |X|≥2 and τ={∅,X}, then X is not Hausdorff.",
+        ("X has at least two distinct points.", "τ={∅,X}."),
+        "Observe that every nonempty open neighborhood is X.",
+        (
+            "Choose distinct x,y∈X.",
+            "The only open set containing x is X, and the only open set containing y is X.",
+            "Their only possible open neighborhoods therefore intersect in X and cannot be disjoint.",
+        ),
+        "The Hausdorff separation condition fails.",
+    )
 )
-
 
 def available_compactness_proofs() -> tuple[CompactnessProof, ...]:
     return _PROOFS
