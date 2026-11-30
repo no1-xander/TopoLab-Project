@@ -4,7 +4,7 @@ An interactive topology-learning laboratory built with Python, PySide6, and Qt Q
 
 ## Current development status
 
-**Version 0.18.0 — Chapter 3 compactness theorem laboratory**
+**Version 0.18.1 — Engine audit and verification phase**
 
 The Proof Laboratory is now an Exercise & Quiz Laboratory containing all 29 exercises from Sheet N1, Sheet N2, and Chapters 2–3, with part-by-part study explanations and an objectively keyed multiple-choice check for each exercise.
 
