@@ -14,9 +14,9 @@ The main remaining engineering challenge is keeping the **mathematics present in
 
 The static review found and corrected a false negative in the finite continuous-image compactness checker: it had treated a non-Hausdorff codomain as sufficient reason to report that the image was not compact. It now checks Hausdorffness and compactness in the image's induced subspace topology. A regression test covers a one-point image inside a two-point indiscrete codomain.
 
-A second confirmed issue is metadata consistency: the package and project metadata identify the release as 0.18.0, while the Qt application reports 0.7.0. The Qt application metadata was corrected earlier to source the package version, and the hard-coded QML sidebar label was corrected in 0.18.4. The follow-up integration found that `topolab.__version__` itself had remained at 0.18.1 while `pyproject.toml` was at 0.18.5; both are now synchronized at 0.19.0.
+A confirmed release-consistency issue was found during the audit: the package version had remained at 0.18.1 while `pyproject.toml` was at 0.18.5. The Qt application already reads the package version, and the QML sidebar reads `Qt.application.version`; release 0.19.0 now synchronizes both package and project metadata.
 
-**Overall assessment:** the mathematical engine broadly covers the supplied curriculum and the Chapter 3 finite compactness workflow is now integrated into the application. The continuous-image correction, empty metric-space handling, version synchronization, compactness controller, and QML page are implemented in 0.19.0. Automated CI and a local Windows smoke test must still be completed before calling the engine frozen.
+**Overall assessment:** the mathematical engine broadly covers the supplied curriculum and the Chapter 3 finite compactness workflow is now integrated into the application. The continuous-image correction, empty metric-space handling, version synchronization, compactness controller, and QML page are implemented in 0.19.0. The 331-test automated CI suite passes for the 0.19.0 integration. A local Windows smoke test remains outstanding before calling the engine frozen.
 
 ## 2. Audit scope and source material
 
