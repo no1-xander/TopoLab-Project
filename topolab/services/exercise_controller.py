@@ -54,7 +54,7 @@ class ExerciseController(QObject):
 
     @Slot(str)
     def setSheet(self, sheet):
-        if sheet not in {"ALL", "N1", "N2", "CH2"}:
+        if sheet not in {"ALL", "N1", "N2", "CH2", "CH3"}:
             return
         self._sheet = sheet
         self._exercises = get_exercises(sheet)
