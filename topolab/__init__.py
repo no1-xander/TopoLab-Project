@@ -1,3 +1,3 @@
 """TopoLab: an interactive laboratory for introductory topology."""
 
-__version__ = "0.14.0"
+__version__ = "0.15.0"
