@@ -91,6 +91,8 @@ def _number(value: float) -> str:
 
 def affine_image(interval: Interval, slope: float, intercept: float) -> Interval:
     """Compute {slope*x + intercept : x in interval}."""
+    if not isfinite(slope) or not isfinite(intercept):
+        raise ValueError("Affine slope and intercept must be finite real numbers.")
     if slope == 0:
         return Interval(intercept, intercept, True, True)
     if slope > 0:
@@ -106,6 +108,8 @@ def affine_preimage(
     target: Interval, slope: float, intercept: float, domain: Interval
 ) -> Interval | None:
     """Solve slope*x + intercept ∈ target, restricting x to domain."""
+    if not isfinite(slope) or not isfinite(intercept):
+        raise ValueError("Affine slope and intercept must be finite real numbers.")
     if slope == 0:
         return domain if target.contains(intercept) else None
     pulled_back = affine_image(target, 1 / slope, -intercept / slope)
