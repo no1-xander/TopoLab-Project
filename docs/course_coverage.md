@@ -72,7 +72,7 @@ This register separates mathematical material already present in the repository,
 | Adherent points and closure | Implemented (finite) | Add neighborhood-based proof explanation |
 | Boundary ∂A = cl(A) minus int(A) | Implemented (finite + proof walkthrough) | Definition is implemented; equivalent form ∂A=cl(A)∩cl(X\A) is checked and proved |
 | Accumulation points | Implemented (finite) | Add examples in finite and usual real spaces |
-| Theorem cl(A) = A ∪ A' | Partial | Add proof walkthrough and identity checker |
+| Theorem cl(A) = A ∪ A' | Implemented (finite + proof walkthrough) | Exact finite identity checker and the elementwise two-case proof are available |
 | Isolated points | Implemented (finite) | Add subspace-singleton equivalence explanation |
 | Interior/closure complement identities from N1 Ex. 7 | Implemented (finite + proof walkthrough) | Both identities are checked on finite spaces and have definition-based proof walkthroughs |
 
@@ -111,7 +111,7 @@ This register separates mathematical material already present in the repository,
 | Continuity by inverse images of open sets | Implemented in core (finite) | Add controller/UI integration |
 | Continuity by inverse images of closed sets | Implemented in core (finite) | Add controller/UI integration |
 | Continuity by neighborhoods | Implemented in core (finite) | Add controller/UI integration |
-| Sequential characterization of continuity | Planned | Depends on sequence engine and first-countability |
+| Sequential characterization of continuity | Implemented (finite + proof walkthrough) | Uses the first-countability condition and includes the nested-countable-local-basis proof; finite checker supplies a counterexample witness when applicable |
 | Homeomorphisms | Implemented in core (finite) | Add service integration and richer examples |
 | Inverse-map continuity | Implemented in core (finite) | Add displayed inverse/preimage distinction |
 
