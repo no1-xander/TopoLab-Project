@@ -12,6 +12,7 @@ from topolab.services.basis_controller import BasisController
 from topolab.services.set_controller import SetController
 from topolab.services.metric_controller import MetricController
 from topolab.services.exercise_controller import ExerciseController
+from topolab.services.compactness_controller import CompactnessController
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 QML_ENTRY_POINT = PROJECT_ROOT / "qml" / "Main.qml"
@@ -55,6 +56,7 @@ def main() -> int:
     basis_controller = BasisController()
     set_controller = SetController()
     metric_controller = MetricController()
+    compactness_controller = CompactnessController()
     progress_directory = Path(QStandardPaths.writableLocation(QStandardPaths.AppDataLocation))
     exercise_controller = ExerciseController(progress_directory / "progress.json")
     engine.rootContext().setContextProperty("mathRenderer", math_renderer)
