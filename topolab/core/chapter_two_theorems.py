@@ -134,8 +134,43 @@ _FACTS = (
         ),
         "The preimage under f|Y of every open W is open in Y; hence f|Y is continuous.",
     ),
+    GeneralTopologyFact(
+        "product_topology_basis",
+        "Open rectangles U×V form a basis for the product topology on X×Y.",
+        ("X and Y are topological spaces.", "U and V range over open sets in the respective spaces."),
+        (
+            "Every point (x,y) belongs to the open rectangle X×Y.",
+            "The intersection of two rectangles is (U₁∩U₂)×(V₁∩V₂).",
+            "Finite intersections U₁∩U₂ and V₁∩V₂ are open in their respective spaces.",
+            "The intersection is therefore an open rectangle and supplies a basis refinement.",
+        ),
+        "Open rectangles satisfy the basis axioms and generate the product topology.",
+    ),
+    GeneralTopologyFact(
+        "continuity_open_closed_preimages",
+        "Continuity is equivalent to having open preimages of open sets or closed preimages of closed sets.",
+        ("f:X→Y is a map of topological spaces.",),
+        (
+            "If f is continuous and F is closed in Y, then Y\\F is open and f⁻¹(Y\\F) is open in X.",
+            "Since f⁻¹(Y\\F)=X\\f⁻¹(F), the set f⁻¹(F) is closed.",
+            "Conversely, if closed-set preimages are closed and V is open, then Y\\V is closed.",
+            "Thus X\\f⁻¹(V)=f⁻¹(Y\\V) is closed, so f⁻¹(V) is open.",
+        ),
+        "The open-preimage and closed-preimage criteria for continuity are equivalent.",
+    ),
+    GeneralTopologyFact(
+        "uniform_continuity_quantifiers",
+        "Uniform continuity uses one δ for each ε that works for every pair of domain points.",
+        ("X and Y are metric spaces.", "f:X→Y."),
+        (
+            "Choose an arbitrary ε>0.",
+            "Uniform continuity requires δ>0 chosen from ε alone.",
+            "For every x,x′∈X, dX(x,x′)<δ must imply dY(f(x),f(x′))<ε.",
+            "The same δ must work for all pairs and cannot depend on the selected points.",
+        ),
+        "The point-independent choice of δ is the defining feature of uniform continuity.",
+    ),
 )
-
 
 def available_chapter_two_facts() -> tuple[GeneralTopologyFact, ...]:
     return _FACTS
