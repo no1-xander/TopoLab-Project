@@ -92,17 +92,17 @@ This register separates mathematical material already present in the repository,
 | Hausdorff definition | Implemented (finite) | Add theorem/example explanation |
 | Finding disjoint neighborhoods | Implemented (finite) | Add proof witness display |
 | Discrete and indiscrete examples | Implemented (finite) | Add course-aligned examples |
-| Uniqueness of limits in Hausdorff spaces (Theorem 5.3) | Planned | Add proof demonstration after sequence engine |
+| Uniqueness of limits in Hausdorff spaces (Theorem 5.3) | Implemented (finite checker) | Checks whether a finite sequence has at most one limit when the space is Hausdorff; proof walkthrough remains to be added |
 
 ### 2.6 Sequences and convergence
 
 | Course item | Current status | Remaining work |
 |---|---|---|
-| Convergence by neighborhoods (Definition 6.1) | Planned | Implement finite sequence representation and eventual-membership check |
-| Non-unique limits in non-Hausdorff spaces | Planned | Reproduce the alternating sequence in an indiscrete space |
-| First-countable spaces (Definition 6.3) | Planned | Check finite local bases and teach countability |
-| Countable local bases | Planned | Add local-base validation |
-| Sequential characterization of continuity (Theorem 6.5) | Planned | Add theorem explanation and finite examples; state first-countability hypothesis |
+| Convergence by neighborhoods (Definition 6.1) | Implemented (finite sequence model) | Prefix-plus-cycle sequences are checked against every neighborhood with the exact eventual threshold; every finite-space convergence pattern is captured |
+| Non-unique limits in non-Hausdorff spaces | Implemented (course example) | The alternating a,b sequence in the three-point indiscrete space converges to every point, matching Example 6.2 |
+| First-countable spaces (Definition 6.3) | Implemented (finite) | Validates local bases and constructs the finite family of all open neighborhoods at each point |
+| Countable local bases | Implemented (finite) | Local-base membership and refinement conditions are checked explicitly; every finite family is countable |
+| Sequential characterization of continuity (Theorem 6.5) | Implemented (finite checker) | Confirms first-countability and returns a constant-sequence counterexample when continuity fails; theorem proof walkthrough remains to be added |
 
 ### 2.7 Continuous maps and homeomorphisms
 
@@ -218,7 +218,7 @@ This register separates mathematical material already present in the repository,
 
 1. **Finite continuous maps and homeomorphisms:** continuity criteria, continuity at a point, restrictions, inverse continuity. (Implemented in v0.8.0; verification pending.)
 2. **Chapter 1 completion:** finite set/map law engines, number-system reference, double-inclusion witnesses, product cardinality, nested empty-set distinctions, and the §1.18 piecewise-affine example are implemented. A reusable proof library now covers the set laws, map identities, composition implications, inverse/preimage distinction, and the piecewise interval example. Remaining work is QML integration and broader symbolic real-function examples.
-3. **Chapter 2 completion:** sequence engine, local bases/first-countability, product topologies, separability, uniform continuity, metric equivalence examples, controller integration.
+3. **Chapter 2 completion:** the finite sequence/convergence, local-base/first-countability, Hausdorff limit uniqueness, and sequential-continuity engines are implemented. Remaining work includes theorem proof walkthroughs, product topologies, separability, uniform continuity, metric equivalence examples, and controller integration.
 4. **Chapter 3 theorem laboratory:** preservation theorems, sequential compactness, product metric/product compactness, Heine–Borel, extreme value theorem, Heine–Cantor, local compactness.
 5. **Exercise coverage:** add Chapter 2 Exercises 15.1–15.5 and Chapter 3 §3.7 Exercises 1–10, plus any separately supplied N3 sheet.
 6. **Integration and verification:** expose completed engine functions through services, run the complete regression suite, then connect to UI/UX after the engine is stable.
