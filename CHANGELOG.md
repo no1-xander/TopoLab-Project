@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.23.2 — 2026-12-01
+
+### Fixed
+- Replaced the read-only `Flow.implicitHeight` assignment in Space Explorer with layout-managed preferred height based on the Flow's content bounds, allowing the workspace to load and the closed-set chips to wrap.
+- Guarded the reusable icon component against empty icon names so it no longer attempts to load an invalid `assets/icons/.svg` path.
+
+### Verification
+- Static source review only. A Windows QML launch and visual check are required to confirm the runtime behavior; no executable rebuild is included.
+
 ## 0.23.1 — 2026-12-01
 
 ### Improved
