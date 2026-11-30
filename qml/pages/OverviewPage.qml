@@ -7,6 +7,17 @@ import "../components"
 Item {
     id: root
 
+    signal navigateRequested(int pageIndex)
+
+    property var actions: [
+        { title: "Space explorer", detail: "Build a finite space and inspect its topology.", icon: "network", page: 1, tag: "START HERE" },
+        { title: "Set toolkit", detail: "Work with subsets, operations and set identities.", icon: "layers", page: 2, tag: "SETS" },
+        { title: "Exercise & quiz", detail: "Practice the course with guided questions.", icon: "book-open", page: 3, tag: "PRACTICE" },
+        { title: "Metric laboratory", detail: "Explore distances, balls and metric topologies.", icon: "ruler", page: 4, tag: "METRICS" },
+        { title: "Basis laboratory", detail: "Test bases, subbases and generated topologies.", icon: "grid", page: 5, tag: "STRUCTURE" },
+        { title: "Compactness lab", detail: "Study compactness and finite-intersection ideas.", icon: "compass", page: 6, tag: "CHAPTER 3" }
+    ]
+
     ScrollView {
         id: scroll
         anchors.fill: parent
@@ -16,41 +27,93 @@ Item {
 
         ColumnLayout {
             width: scroll.availableWidth
-            spacing: 20
+            spacing: Palette.space6
 
-            RowLayout {
+            PageHeading {
                 Layout.fillWidth: true
-                Layout.topMargin: 3
-                spacing: 18
+                Layout.topMargin: Palette.space2
+                eyebrow: "YOUR MATHEMATICAL WORKSPACE"
+                title: "Make abstract spaces visible."
+                description: "A focused place to build topological spaces, explore their structure, and connect every result to its definition."
+            }
 
-                PageHeading {
-                    Layout.fillWidth: true
-                    eyebrow: "YOUR MATHEMATICAL WORKSPACE"
-                    title: "Explore the structure of spaces."
-                    description: "Build a space, inspect its topology, and follow each result back to its definition."
-                }
+            PanelCard {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 204
+                padding: 24
+                surfaceColor: Palette.panelSoft
+                outlineColor: "#76503F"
 
-                Rectangle {
-                    Layout.preferredWidth: 174
-                    Layout.preferredHeight: 42
-                    radius: 11
-                    color: Palette.cyanSoft
-                    border.width: 1
-                    border.color: "#287485"
-                    Row {
-                        anchors.centerIn: parent
-                        spacing: 8
-                        Rectangle {
-                            width: 7; height: 7; radius: 4
-                            anchors.verticalCenter: parent.verticalCenter
-                            color: Palette.success
+                RowLayout {
+                    anchors.fill: parent
+                    spacing: 24
+
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 10
+                        Text {
+                            text: "BEGIN WITH A SPACE"
+                            color: Palette.cyan
+                            font.family: Palette.uiFont
+                            font.pixelSize: 10
+                            font.weight: Font.Bold
+                            font.letterSpacing: 1.5
                         }
                         Text {
-                            text: "LOCAL WORKSPACE"
-                            color: Palette.parchment
-                            font.pixelSize: 11
-                            font.letterSpacing: 0.8
+                            text: "Explore the topology of a set."
+                            color: Palette.textPrimary
+                            font.family: Palette.displayFont
+                            font.pixelSize: 29
                             font.weight: Font.DemiBold
+                            wrapMode: Text.WordWrap
+                            Layout.fillWidth: true
+                        }
+                        Text {
+                            text: "Enter X and a topology τ. Validate the axioms, choose a subset, then see how its interior, closure and boundary relate."
+                            color: Palette.textSecondary
+                            font.family: Palette.uiFont
+                            font.pixelSize: 12
+                            wrapMode: Text.WordWrap
+                            Layout.fillWidth: true
+                        }
+                        ActionButton {
+                            label: "Open space explorer"
+                            iconName: "arrow-up-right"
+                            primary: true
+                            onClicked: root.navigateRequested(1)
+                        }
+                    }
+
+                    Rectangle {
+                        Layout.preferredWidth: 164
+                        Layout.preferredHeight: 148
+                        radius: 22
+                        color: "#2D1B15"
+                        border.color: "#76503F"
+                        border.width: 1
+                        visible: root.width > 720
+
+                        Icon {
+                            anchors.centerIn: parent
+                            name: "network"
+                            iconSize: 76
+                            iconOpacity: 0.95
+                        }
+                        Rectangle {
+                            width: 12; height: 12; radius: 6
+                            color: Palette.cyan
+                            anchors.right: parent.right
+                            anchors.top: parent.top
+                            anchors.rightMargin: 23
+                            anchors.topMargin: 24
+                        }
+                        Rectangle {
+                            width: 9; height: 9; radius: 5
+                            color: Palette.terracottaBright
+                            anchors.left: parent.left
+                            anchors.bottom: parent.bottom
+                            anchors.leftMargin: 28
+                            anchors.bottomMargin: 26
                         }
                     }
                 }
@@ -58,260 +121,139 @@ Item {
 
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 12
-                MetricCard {
-                    eyebrow: "COURSE FOUNDATION"
-                    value: "02 chapters"
-                    detail: "Set theory and topological spaces"
-                    glyph: "∑"
-                    accent: Palette.terracottaBright
+                spacing: 8
+                Text {
+                    text: "QUICK ACTIONS"
+                    color: Palette.textPrimary
+                    font.family: Palette.uiFont
+                    font.pixelSize: 13
+                    font.weight: Font.Bold
+                    font.letterSpacing: 0.8
                 }
-                MetricCard {
-                    eyebrow: "EXERCISE TARGETS"
-                    value: "10 exercises"
-                    detail: "Mapped from Exercise Sheet No. 1"
-                    glyph: "⌘"
-                    accent: Palette.cyan
-                }
-                MetricCard {
-                    eyebrow: "BUILD STATUS"
-                    value: "UI milestone"
-                    detail: "Mathematical engine comes next"
-                    glyph: "◷"
-                    accent: Palette.warning
+                Item { Layout.fillWidth: true }
+                Text {
+                    text: "Choose a workspace"
+                    color: Palette.textSecondary
+                    font.family: Palette.uiFont
+                    font.pixelSize: 11
                 }
             }
 
             GridLayout {
+                id: actionGrid
                 Layout.fillWidth: true
-                columns: width >= 900 ? 2 : 1
-                columnSpacing: 14
-                rowSpacing: 14
+                columns: width >= 880 ? 3 : (width >= 570 ? 2 : 1)
+                columnSpacing: Palette.space3
+                rowSpacing: Palette.space3
 
-                PanelCard {
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: 360
-                    padding: 19
-
-                    ColumnLayout {
-                        anchors.fill: parent
-                        spacing: 11
+                Repeater {
+                    model: root.actions
+                    delegate: Rectangle {
+                        id: actionCard
+                        required property var modelData
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 116
+                        radius: Palette.radiusLarge
+                        color: actionMouse.containsMouse ? Palette.panelRaised : Palette.panel
+                        border.color: actionMouse.containsMouse ? "#8A5A45" : Palette.border
+                        border.width: 1
 
                         RowLayout {
-                            Layout.fillWidth: true
-                            ColumnLayout {
-                                spacing: 3
-                                Text {
-                                    text: "INCLUSION DIAGRAM"
-                                    color: Palette.textPrimary
-                                    font.pixelSize: 14
-                                    font.weight: Font.DemiBold
-                                    font.letterSpacing: 0.5
-                                }
-                                Text {
-                                    text: "Sample on X = {a, b, c} · not an input yet"
-                                    color: Palette.textSecondary
-                                    font.pixelSize: 12
-                                }
-                            }
-                            Item { Layout.fillWidth: true }
+                            anchors.fill: parent
+                            anchors.margins: Palette.space4
+                            spacing: Palette.space3
+
                             Rectangle {
-                                radius: 8
-                                color: "#4A2B20"
+                                Layout.preferredWidth: 44
+                                Layout.preferredHeight: 44
+                                radius: 13
+                                color: Palette.panelSoft
                                 border.color: Palette.border
                                 border.width: 1
-                                width: 62; height: 25
-                                Text {
+                                Icon {
                                     anchors.centerIn: parent
-                                    text: "SAMPLE"
-                                    color: Palette.parchmentMuted
-                                    font.pixelSize: 10
-                                    font.weight: Font.DemiBold
-                                    font.letterSpacing: 1
-                                }
-                            }
-                        }
-
-                        Item {
-                            Layout.fillWidth: true
-                            Layout.fillHeight: true
-                            Layout.minimumHeight: 210
-
-                            Canvas {
-                                id: diagramLines
-                                anchors.fill: parent
-                                onPaint: {
-                                    var ctx = getContext("2d")
-                                    ctx.clearRect(0, 0, width, height)
-                                    var cx = width * 0.50
-                                    var y = [height * 0.20, height * 0.40, height * 0.60, height * 0.80]
-                                    ctx.strokeStyle = "#16AFCB"
-                                    ctx.lineWidth = 1.7
-                                    ctx.setLineDash([4, 5])
-                                    for (var i = 0; i < 3; i++) {
-                                        ctx.beginPath()
-                                        ctx.moveTo(cx, y[i] + 17)
-                                        ctx.lineTo(cx, y[i + 1] - 17)
-                                        ctx.stroke()
-                                    }
-                                    ctx.setLineDash([])
+                                    name: actionCard.modelData.icon
+                                    iconSize: 23
                                 }
                             }
 
-                            Column {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                anchors.verticalCenter: parent.verticalCenter
-                                spacing: 8
-
-                                Repeater {
-                                    model: ["X", "\\{a,b\\}", "\\{a\\}", "\\varnothing"]
-                                    delegate: Rectangle {
-                                        required property string modelData
-                                        required property int index
-                                        width: 132
-                                        height: 34
-                                        radius: 10
-                                        color: index === 0 ? Palette.terracotta : Palette.panelRaised
-                                        border.width: 1
-                                        border.color: index === 0 ? "#D47A56" : Palette.border
-                                        MathFormula {
-                                            anchors.fill: parent
-                                            anchors.margins: 4
-                                            expression: modelData
-                                            pointSize: 16
-                                            formulaColor: Palette.textPrimary
-                                            centered: true
-                                        }
-                                    }
-                                }
-                            }
-
-                            Row {
-                                anchors.left: parent.left
-                                anchors.bottom: parent.bottom
-                                spacing: 7
-                                MathFormula {
-                                    width: 54
-                                    height: 22
-                                    expression: "U\\subseteq V"
-                                    pointSize: 14
-                                    formulaColor: Palette.textSecondary
-                                    centered: true
-                                }
-                                Text {
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    text: "order by inclusion"
-                                    color: Palette.textSecondary
-                                    font.pixelSize: 12
-                                }
-                            }
-                        }
-                    }
-                }
-
-                PanelCard {
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: 360
-                    padding: 19
-
-                    ColumnLayout {
-                        anchors.fill: parent
-                        spacing: 13
-
-                        Text {
-                            text: "PROJECT ROADMAP"
-                            color: Palette.textPrimary
-                            font.pixelSize: 14
-                            font.weight: Font.DemiBold
-                            font.letterSpacing: 0.5
-                        }
-                        Text {
-                            text: "A careful build, one mathematical layer at a time."
-                            color: Palette.textSecondary
-                            font.pixelSize: 12
-                            Layout.fillWidth: true
-                            wrapMode: Text.WordWrap
-                        }
-
-                        Repeater {
-                            model: [
-                                {number: "01", title: "Set foundations", detail: "Sets, subsets, operations and functions", state: "NEXT", color: Palette.cyan},
-                                {number: "02", title: "Finite spaces", detail: "Represent X and validate topology axioms", state: "PLANNED", color: Palette.warning},
-                                {number: "03", title: "Topological operators", detail: "Interior, closure and boundary", state: "PLANNED", color: Palette.textSecondary},
-                                {number: "04", title: "Course extensions", detail: "Bases, continuity, metrics and more", state: "PLANNED", color: Palette.textSecondary}
-                            ]
-                            delegate: RowLayout {
-                                required property var modelData
+                            ColumnLayout {
                                 Layout.fillWidth: true
-                                spacing: 11
-                                Rectangle {
-                                    width: 30; height: 30; radius: 9
-                                    color: "#4A2B20"
-                                    border.color: Palette.border; border.width: 1
-                                    Text {
-                                        anchors.centerIn: parent
-                                        text: modelData.number
-                                        color: modelData.color
-                                        font.pixelSize: 12
-                                        font.weight: Font.Bold
-                                    }
-                                }
-                                ColumnLayout {
-                                    Layout.fillWidth: true
-                                    spacing: 3
-                                    Text { text: modelData.title; color: Palette.textPrimary; font.pixelSize: 13; font.weight: Font.DemiBold }
-                                    Text { text: modelData.detail; color: Palette.textSecondary; font.pixelSize: 11; wrapMode: Text.WordWrap; Layout.fillWidth: true }
+                                spacing: 4
+                                Text {
+                                    text: actionCard.modelData.tag
+                                    color: Palette.cyan
+                                    font.family: Palette.uiFont
+                                    font.pixelSize: 9
+                                    font.weight: Font.Bold
+                                    font.letterSpacing: 1.0
                                 }
                                 Text {
-                                    text: modelData.state
-                                    color: modelData.color
+                                    text: actionCard.modelData.title
+                                    color: Palette.textPrimary
+                                    font.family: Palette.uiFont
+                                    font.pixelSize: 14
+                                    font.weight: Font.DemiBold
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+                                Text {
+                                    text: actionCard.modelData.detail
+                                    color: Palette.textSecondary
+                                    font.family: Palette.uiFont
                                     font.pixelSize: 10
-                                    font.weight: Font.Bold
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
                                 }
                             }
+
+                            Icon { name: "arrow-up-right"; iconSize: 17; iconOpacity: 0.75 }
                         }
 
-                        Item { Layout.fillHeight: true }
-                        Rectangle {
-                            Layout.fillWidth: true
-                            height: 1
-                            color: Palette.border
+                        MouseArea {
+                            id: actionMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: root.navigateRequested(actionCard.modelData.page)
                         }
-                        Text {
-                            text: "Scope is based on the two course chapters and Exercise Sheet No. 1."
-                            color: Palette.textSecondary
-                            font.pixelSize: 11
-                            wrapMode: Text.WordWrap
-                            Layout.fillWidth: true
-                        }
+
+                        Behavior on color { ColorAnimation { duration: 140 } }
+                        Behavior on border.color { ColorAnimation { duration: 140 } }
                     }
                 }
             }
 
             PanelCard {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 104
-                surfaceColor: "#2B2020"
-                outlineColor: "#75412F"
-                padding: 17
+                padding: 18
                 RowLayout {
                     anchors.fill: parent
-                    spacing: 15
-                    Rectangle {
-                        width: 42; height: 42; radius: 13
-                        color: Palette.cyanSoft
-                        Text { anchors.centerIn: parent; text: "∴"; color: Palette.cyan; font.pixelSize: 24 }
-                    }
+                    spacing: 14
+                    Icon { name: "sparkles"; iconSize: 28 }
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 4
-                        Text { text: "A mathematical tool, not just a calculator."; color: Palette.textPrimary; font.pixelSize: 14; font.weight: Font.DemiBold }
-                        Text { text: "Every computed result will be connected to its definition and, where appropriate, a step-by-step explanation."; color: Palette.textSecondary; font.pixelSize: 12; wrapMode: Text.WordWrap; Layout.fillWidth: true }
+                        Text {
+                            text: "A mathematical tool, not just a calculator."
+                            color: Palette.textPrimary
+                            font.family: Palette.displayFont
+                            font.pixelSize: 19
+                            font.weight: Font.DemiBold
+                        }
+                        Text {
+                            text: "TopoLab is designed to make the structure behind each result visible: the set, the topology, and the definitions that connect them."
+                            color: Palette.textSecondary
+                            font.family: Palette.uiFont
+                            font.pixelSize: 11
+                            wrapMode: Text.WordWrap
+                            Layout.fillWidth: true
+                        }
                     }
                 }
             }
 
-            Item { Layout.preferredHeight: 8 }
+            Item { Layout.preferredHeight: Palette.space3 }
         }
     }
 }
