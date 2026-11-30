@@ -4,11 +4,11 @@ An interactive topology-learning laboratory built with Python, PySide6, and Qt Q
 
 ## Current development status
 
-**Version 0.20.0 — Dashboard and finite-space visualization milestone**
+**Version 0.21.0 — Interface refinement milestone**
 
 The current technical review is documented in [docs/engine_audit.md](docs/engine_audit.md); course-by-course implementation status remains in [docs/course_coverage.md](docs/course_coverage.md).
 
-The Overview page is now a workspace dashboard with direct actions for every laboratory. Space Explorer includes a finite-space topology map that displays all non-empty subsets, interior, closure, boundary, open sets, and closed sets simultaneously as overlapping colour-coded regions, with individual visibility checkboxes. The map is a schematic membership view: its region shapes and point positions are visual aids only and do not define openness, closedness, or metric neighborhoods. The interface uses a bundled local SVG icon collection and shared spacing tokens. See [docs/visualization_and_ui_direction.md](docs/visualization_and_ui_direction.md) and [docs/windows_packaging.md](docs/windows_packaging.md) for the visual rules and updated standalone-build requirements.
+The top bar now uses an Application info dialog instead of the inactive search and help controls. The dialog credits the creator and presents the application identity and technical stack. Typography, spacing tokens, page headings, card padding, and compact-window margins have been refined for a more consistent interface. The Overview page is now a workspace dashboard with direct actions for every laboratory. Space Explorer includes a finite-space topology map that displays all non-empty subsets, interior, closure, boundary, open sets, and closed sets simultaneously as overlapping colour-coded regions, with individual visibility checkboxes. The map is a schematic membership view: its region shapes and point positions are visual aids only and do not define openness, closedness, or metric neighborhoods. The interface uses a bundled local SVG icon collection and shared spacing tokens. See [docs/visualization_and_ui_direction.md](docs/visualization_and_ui_direction.md) and [docs/windows_packaging.md](docs/windows_packaging.md) for the visual rules and updated standalone-build requirements.
 
 **Important:** this UI milestone is committed but still requires a fresh Windows QML launch and standalone rebuild before release.
 
