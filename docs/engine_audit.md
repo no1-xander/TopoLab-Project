@@ -159,6 +159,15 @@ For example, a one-point image inside a two-point indiscrete codomain has a one-
 
 **Recommended correction:** compute compactness of the image using `is_compact_subspace(codomain, selected_image)` directly. Keep the separate `target_is_hausdorff` field as information about the sufficient hypothesis in the theorem, not as a substitute for checking the image subspace. Add a regression test for a singleton image in an indiscrete target.
 
+### E-07 — Empty metric spaces are excluded from some compactness utilities
+
+**Severity:** Low — mathematical edge case / input policy  
+**Status:** Confirmed; policy decision required
+
+The general finite metric model can validate an empty underlying set vacuously, but `finite_metric_compactness_check` and `finite_product_metric` reject empty spaces. Under the usual definitions, the empty metric space is compact, and a product with an empty factor is empty and compact. The course's compactness definition does not state a nonempty-space restriction.
+
+**Recommended correction:** either support the empty case in these theorem/example utilities, or explicitly document a nonempty-input restriction as a pedagogical workspace policy and avoid presenting the functions as complete implementations of the unrestricted statements. Add tests for whichever policy is chosen.
+
 ### E-03 — Qt application version is stale
 
 **Severity:** Medium — release consistency  
