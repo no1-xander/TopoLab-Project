@@ -138,12 +138,12 @@ Item {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        Button {
+                        HoverButton {
                             text: "Verify metric and calculate"
                             highlighted: true
                             onClicked: root.calculateMetric()
                         }
-                        Button {
+                        HoverButton {
                             text: "Reset discrete example"
                             onClicked: {
                                 pointsField.text = "a, b, c"
@@ -176,7 +176,7 @@ Item {
                         text: root.metricResult.message || "Run the verification to inspect the result."
                         color: root.metricResult.ok ? Palette.success : Palette.textSecondary
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                     Text {
@@ -185,7 +185,7 @@ Item {
                         text: (root.metricResult.errors || []).join("\n")
                         color: Palette.warning
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                     Text {
@@ -196,7 +196,7 @@ Item {
                               + "    M3 checks: " + root.metricResult.triangleChecks
                         color: Palette.textSecondary
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale)
                     }
                 }
             }
@@ -221,13 +221,13 @@ Item {
                         ColumnLayout {
                             Layout.fillWidth: true
                             Text { text: "OPEN BALL"; color: Palette.textSecondary; font.family: Palette.uiFont; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
-                            Text { text: root.metricResult.openBall || "—"; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.scaled(18, appearanceController.uiScale) }
+                            Text { text: root.metricResult.openBall || "—"; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.resultScaled(18, appearanceController.uiScale) }
                             MathFormula { Layout.fillWidth: true; Layout.preferredHeight: 32; expression: "d(x,y)<r"; pointSize: 16 }
                         }
                         ColumnLayout {
                             Layout.fillWidth: true
                             Text { text: "CLOSED BALL"; color: Palette.textSecondary; font.family: Palette.uiFont; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
-                            Text { text: root.metricResult.closedBall || "—"; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.scaled(18, appearanceController.uiScale) }
+                            Text { text: root.metricResult.closedBall || "—"; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.resultScaled(18, appearanceController.uiScale) }
                             MathFormula { Layout.fillWidth: true; Layout.preferredHeight: 32; expression: "d(x,y)\\leq r"; pointSize: 16 }
                         }
                     }
@@ -254,7 +254,7 @@ Item {
                         text: "For a finite metric space, each singleton is open. Therefore the induced metric topology is the discrete topology P(X)."
                         color: Palette.textSecondary
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                     Repeater {
@@ -274,7 +274,7 @@ Item {
                         text: root.metricResult.epsilonNetNote || ""
                         color: Palette.success
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                 }
