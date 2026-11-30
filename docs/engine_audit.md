@@ -4,7 +4,7 @@
 **Repository:** `no1-xander/TopoLab-Project`  
 **Audited branch:** `main`  
 **Current release:** `0.19.0`  
-**Implementation commit:** pending final CI verification for `0.19.0`
+**Functional implementation commit (331 tests passed):** `984fecd7b4dbb76aa7b2bf338d297fad0dc84b99`
 
 ## 1. Executive summary
 
