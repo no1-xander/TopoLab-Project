@@ -1,6 +1,6 @@
 [project]
 name = "topolab"
-version = "0.19.0"
+version = "0.20.0"
 description = "An interactive laboratory for introductory topology"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -38,7 +38,39 @@ files = [
     "topolab/core/map_laws.py",
     "topolab/core/interval_functions.py",
     "qml/Main.qml",
+    "qml/pages/OverviewPage.qml",
+    "qml/pages/SpaceExplorerPage.qml",
+    "qml/pages/SetToolkitPage.qml",
+    "qml/pages/ProofLabPage.qml",
+    "qml/pages/MetricLabPage.qml",
+    "qml/pages/BasisLabPage.qml",
     "qml/pages/CompactnessLabPage.qml",
     "qml/theme/Palette.js",
     "qml/components/MathFormula.qml",
+    "qml/components/ActionButton.qml",
+    "qml/components/Icon.qml",
+    "qml/components/MathPad.qml",
+    "qml/components/MetricCard.qml",
+    "qml/components/NavItem.qml",
+    "qml/components/PageHeading.qml",
+    "qml/components/PanelCard.qml",
+    "qml/components/TopologyDiagram.qml",
+    "assets/icons/home.svg",
+    "assets/icons/network.svg",
+    "assets/icons/layers.svg",
+    "assets/icons/book-open.svg",
+    "assets/icons/ruler.svg",
+    "assets/icons/grid.svg",
+    "assets/icons/compass.svg",
+    "assets/icons/check-circle.svg",
+    "assets/icons/sparkles.svg",
+    "assets/icons/arrow-up-right.svg",
+    "assets/icons/search.svg",
+    "assets/icons/help-circle.svg",
+    "assets/icons/shapes.svg",
+    "assets/icons/flask.svg",
+    "assets/icons/box.svg",
+    "assets/icons/graduation-cap.svg",
+    "assets/icons/clock.svg",
+    "assets/icons/workflow.svg",
 ]
