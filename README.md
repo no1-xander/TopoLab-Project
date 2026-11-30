@@ -4,7 +4,7 @@ An interactive topology-learning laboratory built with Python, PySide6, and Qt Q
 
 ## Current development status
 
-**Version 0.6.0 — per-subquestion quizzes, saved drafts, and finite examples**
+**Version 0.7.0 — finite compactness engine**
 
 The Proof Laboratory is now an Exercise & Quiz Laboratory containing all 14 exercises from the supplied Sheets N1 and N2, with part-by-part study explanations and an objectively keyed multiple-choice check for each exercise.
 
@@ -54,3 +54,12 @@ python -m unittest discover -s tests -v
 \`\`\`
 
 Run the test suite in the project environment and launch the application on Windows to verify the Qt/QML runtime before treating a revision as locally verified.
+
+### Finite compactness engine (v0.7.0)
+
+- Distinguishes open-cover compactness from compactness (Hausdorff plus the finite-subcover property), following Chapter 3 Definitions 3.1–3.4.
+- Checks finite open covers of a whole finite space or a selected subset.
+- Checks the finite-intersection property for finite families of closed sets and reports the total intersection.
+- Constructs induced subspace topologies and checks compactness of finite subspaces.
+- Includes guarded checks for compact-subset-closed and finite-union results in Hausdorff finite spaces.
+- Scope: this engine calculates finite examples. It does not decide open-cover compactness for arbitrary infinite topological spaces.
