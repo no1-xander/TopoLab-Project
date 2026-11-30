@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
+import Qt.labs.settings
 import "theme/Palette.js" as Palette
 import "components"
 
@@ -16,6 +17,19 @@ ApplicationWindow {
     color: Palette.canvas
     property string creatorName: "Rex-t Mods"
     property string appDescription: "An interactive laboratory for learning and exploring topology."
+    property real uiScale: preferences.textScale
+
+    Settings {
+        id: preferences
+        category: "Appearance"
+        property real textScale: 1.0
+    }
+
+    onUiScaleChanged: {
+        Palette.uiScale = uiScale
+        preferences.textScale = uiScale
+    }
+    Component.onCompleted: Palette.uiScale = uiScale
 
     property int activePage: 0
     property var backHistory: []
@@ -287,6 +301,31 @@ ApplicationWindow {
                         }
 
                         Button {
+                            id: textScaleButton
+                            Layout.preferredWidth: 42
+                            Layout.preferredHeight: 36
+                            text: "Aa"
+                            ToolTip.visible: hovered
+                            ToolTip.text: "Adjust interface text size"
+                            onClicked: scalePopup.open()
+                            background: Rectangle {
+                                radius: 10
+                                color: parent.hovered ? Palette.panelRaised : "transparent"
+                                border.color: parent.hovered ? Palette.terracottaBright : Palette.border
+                                border.width: 1
+                            }
+                            contentItem: Text {
+                                text: "Aa"
+                                color: Palette.textPrimary
+                                font.family: Palette.uiFont
+                                font.pixelSize: Palette.scaled(13)
+                                font.weight: Font.Bold
+                                horizontalAlignment: Text.AlignHCenter
+                                verticalAlignment: Text.AlignVCenter
+                            }
+                        }
+
+                        Button {
                             Layout.preferredWidth: 174
                             Layout.preferredHeight: 40
                             onClicked: appInfoDialog.open()
@@ -350,6 +389,83 @@ ApplicationWindow {
                         Text { text: "Local session"; color: Palette.textSecondary; font.pixelSize: 10 }
                         Item { Layout.fillWidth: true }
                         Text { text: "EXERCISE SHEETS N1–N2  /  COURSE PRACTICE"; color: "#8F7567"; font.pixelSize: 10; font.letterSpacing: 0.7 }
+                    }
+                }
+            }
+        }
+    }
+
+    Popup {
+        id: scalePopup
+        parent: Overlay.overlay
+        x: window.width - width - 210
+        y: 72
+        width: 260
+        padding: 16
+        background: Rectangle {
+            color: Palette.panel
+            radius: Palette.radiusLarge
+            border.color: Palette.border
+            border.width: 1
+        }
+        contentItem: ColumnLayout {
+            spacing: 10
+            RowLayout {
+                Layout.fillWidth: true
+                Text {
+                    text: "Interface text size"
+                    color: Palette.textPrimary
+                    font.family: Palette.uiFont
+                    font.pixelSize: Palette.scaled(13)
+                    font.weight: Font.DemiBold
+                }
+                Item { Layout.fillWidth: true }
+                Text {
+                    text: Math.round(window.uiScale * 100) + "%"
+                    color: Palette.cyan
+                    font.family: Palette.uiFont
+                    font.pixelSize: Palette.scaled(12)
+                    font.weight: Font.Bold
+                }
+            }
+            Slider {
+                Layout.fillWidth: true
+                from: 0.85
+                to: 1.35
+                stepSize: 0.05
+                value: window.uiScale
+                onMoved: window.uiScale = value
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                Text {
+                    text: "Compact"
+                    color: Palette.textSecondary
+                    font.family: Palette.uiFont
+                    font.pixelSize: Palette.scaled(10)
+                }
+                Item { Layout.fillWidth: true }
+                Text {
+                    text: "Large"
+                    color: Palette.textSecondary
+                    font.family: Palette.uiFont
+                    font.pixelSize: Palette.scaled(10)
+                }
+                Button {
+                    text: "Reset"
+                    onClicked: window.uiScale = 1.0
+                    background: Rectangle {
+                        radius: 7
+                        color: Palette.panelRaised
+                        border.color: Palette.border
+                    }
+                    contentItem: Text {
+                        text: parent.text
+                        color: Palette.textPrimary
+                        font.family: Palette.uiFont
+                        font.pixelSize: Palette.scaled(11)
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
                     }
                 }
             }
