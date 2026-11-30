@@ -5,6 +5,7 @@ from pathlib import Path
 from PySide6.QtCore import QUrl, QStandardPaths
 from PySide6.QtGui import QFont, QFontDatabase, QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
+from PySide6.QtQuickControls2 import QQuickStyle
 from topolab import __version__
 from topolab.services.math_renderer import MathRenderer
 from topolab.services.topology_controller import TopologyController
@@ -42,6 +43,9 @@ def main() -> int:
     if not QML_ENTRY_POINT.is_file():
         print(f"ERROR: Could not find the QML entry point: {QML_ENTRY_POINT}")
         return 1
+
+    # Use Qt Quick's clean Basic controls instead of platform-native Windows controls.
+    QQuickStyle.setStyle("Basic")
     app = QGuiApplication(sys.argv)
     app.setApplicationName("TopoLab")
     app.setOrganizationName("TopoLab")
