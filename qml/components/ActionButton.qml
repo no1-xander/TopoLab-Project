@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
 import "."
 
@@ -14,11 +15,13 @@ Item {
     property int horizontalPadding: compact ? 15 : 20
     signal clicked()
 
-    implicitWidth: buttonContent.implicitWidth + horizontalPadding * 2
-    implicitHeight: compact ? 40 : 48
-    // Keep the control geometry predictable; text scaling is intentionally capped.
+    // Keep the control geometry predictable as the interface text changes size.
     property int minimumButtonWidth: compact ? 88 : 112
     property int maximumButtonWidth: compact ? 260 : 320
+    implicitWidth: Math.max(minimumButtonWidth, Math.min(maximumButtonWidth, buttonContent.implicitWidth + horizontalPadding * 2))
+    implicitHeight: compact ? 40 : 48
+    Layout.minimumWidth: minimumButtonWidth
+    Layout.maximumWidth: maximumButtonWidth
     opacity: enabled ? 1.0 : 0.48
 
     Rectangle {
@@ -50,6 +53,8 @@ Item {
                 font.family: Palette.uiFont
                 font.pixelSize: Palette.scaled(root.compact ? 13 : 14, appearanceController.uiScale)
                 font.weight: Font.DemiBold
+                width: Math.min(implicitWidth, root.maximumButtonWidth - root.horizontalPadding * 2 - (root.iconName.length > 0 ? 26 : 0))
+                elide: Text.ElideRight
                 anchors.verticalCenter: parent.verticalCenter
             }
         }
