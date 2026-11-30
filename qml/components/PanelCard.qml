@@ -6,13 +6,13 @@ import "../theme/Palette.js" as Palette
 Rectangle {
     id: root
 
-    property int padding: 18
+    property int padding: Palette.cardPadding
     property color surfaceColor: Palette.panel
     property color outlineColor: Palette.border
 
     default property alias contentData: content.data
 
-    radius: 17
+    radius: Palette.radiusLarge
     color: surfaceColor
     border.width: 1
     border.color: outlineColor
