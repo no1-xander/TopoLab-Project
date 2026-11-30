@@ -125,7 +125,7 @@ Item {
                     }
 
                     Text {
-                        text: "Enter one subset per line. Use ∅ for the empty set and X for the universe."
+                        text: "Enter one subset per line. Use ∅ for the empty set (no elements), and X for the whole universe."
                         color: Palette.textSecondary
                         font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
@@ -328,68 +328,131 @@ Item {
                     GridLayout {
                         Layout.fillWidth: true
                         columns: 3
-                        columnSpacing: 8
-                        rowSpacing: 8
-                        visible: analysisResult.ok === true
+                        columnSpacing: 9
+                        rowSpacing: 9
+                        visible: root.analysisResult.ok === true
 
-                        Repeater {
-                            model: [
-                                { label: "INTERIOR", value: analysisResult.interior || "—" },
-                                { label: "CLOSURE", value: analysisResult.closure || "—" },
-                                { label: "BOUNDARY", value: analysisResult.boundary || "—" }
-                            ]
-
-                            delegate: Rectangle {
-                                required property var modelData
-
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 90
-
-                                radius: 9
-                                color: Palette.sidebar
-                                border.color: Palette.border
-                                border.width: 1
-
-                                ColumnLayout {
-                                    Layout.fillWidth: true
-                                    anchors.margins: 9
-                                    spacing: 7
-
-                                    Text {
-                                        text: modelData.label
-                                        color: Palette.cyan
-                                        font.pixelSize: Palette.scaled(9, appearanceController.uiScale)
-                                        font.weight: Font.Bold
-                                    }
-
-                                    Text {
-                                        text: modelData.value
-                                        color: Palette.textPrimary
-                                        font.family: Palette.displayFont
-                                        font.pixelSize: Palette.scaled(16, appearanceController.uiScale)
-                                        wrapMode: Text.WordWrap
-                                    }
-                                }
-                            }
+                        SetResultCard {
+                            Layout.fillWidth: true
+                            label: "INTERIOR"
+                            value: String(root.analysisResult.interior || "∅")
+                            explanation: "Largest open subset contained in A."
+                        }
+                        SetResultCard {
+                            Layout.fillWidth: true
+                            label: "CLOSURE"
+                            value: String(root.analysisResult.closure || "∅")
+                            explanation: "Smallest closed set containing A."
+                            accent: Palette.success
+                        }
+                        SetResultCard {
+                            Layout.fillWidth: true
+                            label: "BOUNDARY"
+                            value: String(root.analysisResult.boundary || "∅")
+                            explanation: "Closure of A, excluding its interior."
+                            accent: Palette.warning
                         }
                     }
 
                     Text {
                         Layout.fillWidth: true
                         visible: root.analysisResult.ok === true
-                        text:
-                            "COMPLEMENT: " + root.analysisResult.complement +
-                            "\nOPEN: " + (root.analysisResult.isOpen ? "Yes" : "No") +
-                            "\nCLOSED: " + (root.analysisResult.isClosed ? "Yes" : "No") +
-                            "\nCLOPEN: " + (root.analysisResult.isClopen ? "Yes" : "No") +
-                            "\nACCUMULATION POINTS: " + root.analysisResult.accumulationPoints +
-                            "\nISOLATED POINTS: " + root.analysisResult.isolatedPoints +
-                            "\nALL CLOSED SETS: " + (root.analysisResult.closedSets || []).join(", ")
-
-                        color: Palette.textSecondary
+                        text: "ADDITIONAL PROPERTIES"
+                        color: Palette.cyan
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
-                        wrapMode: Text.WordWrap
+                        font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                        font.weight: Font.Bold
+                        font.letterSpacing: 0.7
+                    }
+
+                    GridLayout {
+                        Layout.fillWidth: true
+                        columns: 2
+                        columnSpacing: 9
+                        rowSpacing: 9
+                        visible: root.analysisResult.ok === true
+
+                        SetResultCard {
+                            Layout.fillWidth: true
+                            label: "COMPLEMENT IN X"
+                            value: String(root.analysisResult.complement || "∅")
+                            explanation: "All points of X that are not in A."
+                            accent: Palette.warning
+                        }
+                        SetResultCard {
+                            Layout.fillWidth: true
+                            label: "ACCUMULATION POINTS"
+                            value: String(root.analysisResult.accumulationPoints || "∅")
+                            explanation: "Every neighbourhood meets A at a point other than itself."
+                        }
+                        SetResultCard {
+                            Layout.fillWidth: true
+                            label: "ISOLATED POINTS"
+                            value: String(root.analysisResult.isolatedPoints || "∅")
+                            explanation: "Points with a neighbourhood meeting A only there."
+                            accent: Palette.success
+                        }
+
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            radius: 11
+                            color: Palette.sidebar
+                            border.color: Palette.border
+                            implicitHeight: 92
+                            ColumnLayout {
+                                anchors.fill: parent
+                                anchors.margins: 12
+                                spacing: 6
+                                Text {
+                                    text: "OPEN / CLOSED STATUS"
+                                    color: Palette.cyan
+                                    font.family: Palette.uiFont
+                                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                                    font.weight: Font.Bold
+                                }
+                                Text {
+                                    Layout.fillWidth: true
+                                    text: "Open: " + (root.analysisResult.isOpen ? "Yes" : "No")
+                                          + "     Closed: " + (root.analysisResult.isClosed ? "Yes" : "No")
+                                          + "\nClopen (both): " + (root.analysisResult.isClopen ? "Yes" : "No")
+                                    color: Palette.textPrimary
+                                    font.family: Palette.uiFont
+                                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                                    wrapMode: Text.WordWrap
+                                }
+                            }
+                        }
+
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.columnSpan: 2
+                            radius: 11
+                            color: Palette.sidebar
+                            border.color: Palette.border
+                            implicitHeight: closedSetsText.implicitHeight + 26
+                            ColumnLayout {
+                                anchors.fill: parent
+                                anchors.margins: 12
+                                spacing: 6
+                                Text {
+                                    text: "CLOSED SETS IN τ"
+                                    color: Palette.cyan
+                                    font.family: Palette.uiFont
+                                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                                    font.weight: Font.Bold
+                                }
+                                Text {
+                                    id: closedSetsText
+                                    Layout.fillWidth: true
+                                    text: (root.analysisResult.closedSets || []).join("     ·     ") || "No closed sets returned."
+                                    color: Palette.textPrimary
+                                    font.family: Palette.displayFont
+                                    font.pixelSize: Palette.scaled(14, appearanceController.uiScale)
+                                    wrapMode: Text.WordWrap
+                                }
+                            }
+                        }
                     }
 
                     Text {
@@ -511,12 +574,15 @@ Item {
                         Layout.fillWidth: true
                         visible: root.pointResult.ok === true
 
-                        text: "Neighborhoods of " + root.pointResult.point +
-                              ":\n" + (root.pointResult.neighborhoods || []).join("\n")
+                        text: "Neighbourhoods of " + root.pointResult.point +
+                              " (each line is a set containing the selected point):\n\n"
+                              + (root.pointResult.neighborhoods || []).map(function (n, i) {
+                                  return (i + 1) + ".  " + n
+                              }).join("\n")
 
                         color: Palette.success
-                        font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                        font.family: Palette.displayFont
+                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
 
