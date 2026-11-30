@@ -60,3 +60,10 @@ var controlHeight = 44
 var radiusSmall = 8
 var radiusMedium = 12
 var radiusLarge = 17
+
+
+// Result typography is deliberately more prominent than supporting interface copy.
+// It preserves the user's text-scale preference while keeping outputs comfortably legible.
+function resultScaled(base, scale) {
+    return scaled(Math.max(14, base * 1.08), scale)
+}
