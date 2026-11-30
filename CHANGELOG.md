@@ -20,7 +20,8 @@ All notable TopoLab changes are recorded here. Versions follow major.minor.patch
 - Finite verification of all 17 set-algebra and complement laws in Chapter 1 §§1.10–1.11, with exact discrepancy witnesses.
 - Finite verification of the 11 image/preimage identities and inclusions in §1.15, including indexed finite families.
 - Verification of the four composition implications for injectivity and surjectivity in §1.17.
-- Endpoint-aware interval arithmetic and branchwise image/preimage calculations for the course piecewise-affine example in §1.18.\n- Course-aligned number-system reference/classifier, double-inclusion witnesses, nested empty-set distinctions, and Cartesian-product cardinality.
+- Endpoint-aware interval arithmetic and branchwise image/preimage calculations for the course piecewise-affine example in §1.18.
+- Course-aligned number-system reference/classifier, double-inclusion witnesses, nested empty-set distinctions, and Cartesian-product cardinality.
 - Dedicated unit tests for the new set-law, map-law, and interval-function modules.
 
 ### Scope and verification
