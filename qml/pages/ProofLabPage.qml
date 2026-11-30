@@ -32,7 +32,7 @@ Item {
         spacing: 12
         PageHeading {
             Layout.fillWidth: true
-            eyebrow: "COURSE WORKSPACE / EXERCISES N1–N2 / CHAPTER 2"
+            eyebrow: "COURSE WORKSPACE / EXERCISES N1–N2 / CHAPTERS 2–3"
             title: "Exercise & quiz laboratory"
             description: "Study the supplied subquestions, practise each concept, and test your own finite examples."
         }
@@ -40,8 +40,8 @@ Item {
             Layout.fillWidth: true
             ComboBox {
                 id: sheetPicker
-                model: ["All exercises", "Sheet N1", "Sheet N2", "Chapter 2 · 15.1–15.5"]
-                onActivated: { exerciseController.setSheet(["ALL", "N1", "N2", "CH2"][currentIndex]); root.resetQuiz() }
+                model: ["All exercises", "Sheet N1", "Sheet N2", "Chapter 2 · 15.1–15.5", "Chapter 3 · §3.7 (1–10)"]
+                onActivated: { exerciseController.setSheet(["ALL", "N1", "N2", "CH2", "CH3"][currentIndex]); root.resetQuiz() }
             }
             Item { Layout.fillWidth: true }
             Button { text: "Study"; highlighted: root.mode === "study"; onClicked: { root.mode = "study"; root.resetQuiz() } }
