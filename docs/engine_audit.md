@@ -3,20 +3,20 @@
 **Audit snapshot:** 2026-11-30  
 **Repository:** `no1-xander/TopoLab-Project`  
 **Audited branch:** `main`  
-**Current release after corrective milestones:** `0.18.4`  
-**Latest verified commit at this update:** `68db713f200a36fd6cb982913cfc2050bc0b4d93`
+**Current release:** `0.19.0`  
+**Implementation commit:** pending final CI verification for `0.19.0`
 
 ## 1. Executive summary
 
 TopoLab already contains a substantial mathematical foundation for the three supplied course chapters. Its strongest areas are finite set/topology/metric computation, source-aligned exercise material, and separate proof walkthroughs for general theorems. The repository contains 29 numbered exercises and 65 keyed quiz questions from the supplied exercise sources.
 
-The main remaining problem is not simply a lack of mathematics. It is the gap between **mathematics present in the Python core** and **mathematics that a student can actually reach through the running QML application**. In particular, Chapter 3 has a compactness core and proof library, but no dedicated compactness controller or compactness page is currently registered in the application.
+The main remaining engineering challenge is keeping the **mathematics present in the Python core** aligned with what students can reach through the QML application. In release 0.19.0, the Chapter 3 finite compactness core is now exposed through a dedicated controller and Compactness Laboratory page, including space classification, induced-subspace analysis, and finite-family FIP checks.
 
 The static review found and corrected a false negative in the finite continuous-image compactness checker: it had treated a non-Hausdorff codomain as sufficient reason to report that the image was not compact. It now checks Hausdorffness and compactness in the image's induced subspace topology. A regression test covers a one-point image inside a two-point indiscrete codomain.
 
 A second confirmed issue is metadata consistency: the package and project metadata identify the release as 0.18.0, while the Qt application reports 0.7.0. The Qt application metadata was corrected in 0.18.1 to source the package version. A separate hard-coded QML sidebar label was found during the follow-up review and is corrected in 0.18.4.
 
-**Overall assessment:** the mathematical engine is promising and broadly covers the supplied curriculum, but it is not yet ready to be described as fully completed or fully integrated. The continuous-image correction, empty metric-space handling, and visible version-label correction are complete and CI-verified. The next work is to add a compactness service/API, connect Chapter 3 capabilities to QML, and complete local Windows runtime verification before UI/UX redesign.
+**Overall assessment:** the mathematical engine broadly covers the supplied curriculum and the Chapter 3 finite compactness workflow is now integrated into the application. The continuous-image correction, empty metric-space handling, version synchronization, compactness controller, and QML page are implemented in 0.19.0. Automated CI and a local Windows smoke test must still be completed before calling the engine frozen.
 
 ## 2. Audit scope and source material
 
@@ -57,7 +57,7 @@ The application uses Python, PySide6, and Qt Quick/QML.
 
 The service package contains controllers for topology, bases, sets, metrics, and exercises, along with the math renderer and draft storage. The application registers these objects with the QML context.
 
-**Finding:** no `CompactnessController` or equivalent dedicated compactness service is present in the current service package, and `app.py` does not register one.
+**Finding (resolved in 0.19.0):** `CompactnessController` is registered in `app.py` and exposes finite space, subset, and FIP analyses to QML.
 
 ### Current QML pages
 
@@ -70,7 +70,7 @@ The current navigation loads:
 - Metric Laboratory
 - Basis Laboratory
 
-There is no dedicated Compactness Laboratory page in the current navigation. The Chapter 3 exercises can be browsed in the Exercise & Quiz page, but that is not equivalent to exposing the compactness calculation and theorem-example APIs as interactive tools.
+The Compactness Laboratory page is now present in the navigation. It exposes finite-space compactness classification, induced-subspace compactness/closedness, and finite-family FIP verification. General proof walkthroughs remain conceptually distinct from these finite checkers.
 
 ## 4. Course coverage assessment
 
@@ -137,16 +137,14 @@ The supplied N1 and N2 PDFs are the source for their respective exercise entries
 
 ## 6. Confirmed findings and risks
 
-### E-01 — Chapter 3 compactness core is not connected to a dedicated application service
+### E-01 — Chapter 3 compactness application integration
 
 **Severity:** High — integration gap  
-**Status:** Confirmed
+**Status:** Corrected in 0.19.0; automated controller tests added, CI verification pending
 
-The compactness algorithms and theorem material exist in the core, but the current service package and `app.py` do not create or register a compactness controller. This remains the highest-priority application-integration gap. The QML navigation also has no dedicated compactness page.
+The compactness core is now exposed through `topolab/services/compactness_controller.py`, registered by `topolab/app.py`, and reachable from `qml/pages/CompactnessLabPage.qml` through the main navigation. The page provides three finite-instance workflows: space classification, induced-subspace analysis, and the finite-intersection property for a supplied finite closed family.
 
-**Consequence:** students can access Chapter 3 exercise explanations and quizzes, but cannot yet use the compactness core as a first-class interactive laboratory through the main application.
-
-**Recommended correction:** add a focused `CompactnessController` that validates and adapts the existing core APIs, then add a Chapter 3 laboratory page. Keep proof explanations distinct from finite-instance calculations.
+**Scope boundary:** the page explicitly labels its computations as finite-instance checks. General results such as Heine–Borel and Heine–Cantor remain in the theorem/proof material and are not claimed to be established by finite enumeration.
 
 ### E-02 — Continuous-image checker could report a false negative for compactness
 
@@ -204,25 +202,15 @@ Finite topology and metric algorithms are useful for exact examples and countere
 
 ## 7. Verification baseline
 
-At the original audit baseline, 320 tests passed on commit `822942585f537532735580d8bfcd59e3d2e43f4f`. After the corrective milestones through release 0.18.4:
-
-- Latest verified commit: `68db713f200a36fd6cb982913cfc2050bc0b4d93`.
-- Latest GitHub Actions run: `46504222428`.
-- Workflow result: completed successfully.
-- Regression suite: **323 tests passed**.
-- Workflow environment: Ubuntu, Python 3.12, PySide6 and matplotlib runtime dependencies.
-- Windows desktop smoke test: still outstanding.
-
-This verifies the automated regression suite for that commit. It does not replace a Windows desktop smoke test or a mathematical review of every theorem explanation.
+At the prior 0.18.5 baseline, 323 tests passed on GitHub Actions (Ubuntu, Python 3.12). The 0.19.0 compactness controller adds seven controller tests. The final CI run and exact test count for 0.19.0 will be recorded after the integrated release commit. The Windows desktop smoke test remains outstanding; Linux CI does not establish that the application starts and behaves correctly on the target Windows laptop.
 
 ## 8. Recommended engine-completion roadmap
 
 The work should proceed in this order, before major UI/UX redesign:
 
 1. **Correct and test compactness edge cases.** E-02 and E-07 are corrected and CI-verified. Continue inspecting empty-family, empty-subspace, singleton, and non-Hausdorff examples.
-2. **Complete the compactness API.** Build a small controller around the existing core; do not duplicate mathematical logic in the UI layer.
-3. **Integrate Chapter 3 into QML.** Add a compactness workspace with clearly separated finite checkers, symbolic examples, and general proof walkthroughs.
-4. **Audit Chapter 1 and Chapter 2 edge cases.** Review parser boundaries, empty-set/family conventions, function domain/codomain assumptions, sequence representations, metric validation, and finite-size limits.
+2. **Complete the compactness API and QML integration.** Implemented in 0.19.0: a controller and Compactness Laboratory page expose finite-space classification, induced subspaces, and finite-family FIP checks. General theorem walkthroughs remain separate.
+3. **Audit Chapter 1 and Chapter 2 edge cases.** Review parser boundaries, empty-set/family conventions, function domain/codomain assumptions, sequence representations, metric validation, and finite-size limits.
 5. **Run complete regression and integration tests.** Add controller tests and QML-facing tests where practical; preserve the current CI baseline.
 6. **Perform Windows smoke testing.** Verify the app on the target laptop and record any environment-specific limitations.
 7. **Freeze the engine baseline.** Update course coverage, changelog, and release metadata; only then begin the larger UI/UX refinement phase.
@@ -235,6 +223,6 @@ TopoLab has enough mathematical content to support a serious academic project pr
 
 It would be premature to present the application as a complete topology solver. A more accurate description at this stage is:
 
-> An interactive topology-learning laboratory with finite computational tools, course-aligned exercises, and general theorem walkthroughs, currently undergoing mathematical verification and completion of its Chapter 3 application integration.
+> An interactive topology-learning laboratory with finite computational tools, course-aligned exercises, and general theorem walkthroughs, currently undergoing broader mathematical verification and Windows runtime testing; its Chapter 3 finite compactness laboratory is integrated.
 
 This wording is suitable as a starting point for the later LaTeX project report and can be updated as the remaining milestones are completed.
