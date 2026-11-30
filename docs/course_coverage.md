@@ -233,6 +233,6 @@ This register separates mathematical material already present in the repository,
 4. **Chapter 3 theorem laboratory (v0.18.0):** general proof walkthroughs cover the supplied compactness theorems; symbolic examples cover Heine–Borel and local compactness; finite checkers cover continuous images, finite intersections, homeomorphisms, product metrics and compact neighborhoods.
 
 5. **Exercise coverage:** Chapter 2 Exercises 15.1–15.5 and Chapter 3 §3.7 Exercises 1–10 are included. No separate Sheet N3 PDF was among the supplied sources; add it if the instructor issues one.
-6. **Integration and verification:** Chapter 3 finite compactness workflows are now exposed through the registered controller and QML laboratory in v0.19.0. Complete CI verification and the Windows smoke test before freezing the engine and starting the larger UI/UX redesign.
+6. **Integration and verification:** Chapter 3 finite compactness workflows are exposed through the registered controller and QML laboratory in v0.19.0. The 331-test Ubuntu/Python 3.12 CI run passed. Complete the Chapter 1–2 mathematical review and Windows smoke test before freezing the engine and starting the larger UI/UX redesign.
 
 **Completion rule:** a row is complete only when its mathematical behavior, assumptions, source-aligned explanation, tests, and required app integration are present. A finite example checker alone does not complete a general theorem. The v0.9.0 Chapter 1 engines are finite or piecewise-affine computational laboratories; they are not universal symbolic theorem provers.
