@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.23.1 — 2026-12-01
+
+### Improved
+- Replaced the single inline closed-sets text run in Space Explorer with individually styled, wrapping set chips. This keeps large families readable across window widths and prevents long set lists from running together.
+- Updated the Application info creator credit and package author metadata to **Salah Eddine Bouragba**.
+
+### Verification
+- Static source review only. A Windows QML launch and visual check are still required; no executable rebuild is included.
+
 ## 0.23.0 — 2026-12-01
 
 ### Improved
