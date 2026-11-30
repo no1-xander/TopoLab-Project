@@ -101,6 +101,7 @@ Item {
                                 text: "a, b"
                                 placeholderText: "a, b, c"
                                 selectByMouse: true
+                                onTextChanged: root.resultData = ({ ok: false, result: "", message: "Inputs changed. Press Calculate to update the result.", explanation: "" })
                             }
                         }
                         ColumnLayout {
@@ -121,6 +122,7 @@ Item {
                                 text: "b, c"
                                 placeholderText: "b, c"
                                 selectByMouse: true
+                                onTextChanged: root.resultData = ({ ok: false, result: "", message: "Inputs changed. Press Calculate to update the result.", explanation: "" })
                             }
                         }
                         ColumnLayout {
@@ -140,6 +142,7 @@ Item {
                                 text: "a, b, c, d"
                                 placeholderText: "a, b, c, d"
                                 selectByMouse: true
+                                onTextChanged: root.resultData = ({ ok: false, result: "", message: "Inputs changed. Press Calculate to update the result.", explanation: "" })
                             }
                         }
                     }
