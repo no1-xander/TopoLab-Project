@@ -1,6 +1,6 @@
 [project]
 name = "topolab"
-version = "0.23.3"
+version = "0.23.4"
 description = "An interactive laboratory for introductory topology"
 authors = [{ name = "Salah Eddine Bouragba" }]
 readme = "README.md"
@@ -51,6 +51,7 @@ files = [
     "qml/theme/Palette.js",
     "qml/components/MathFormula.qml",
     "qml/components/ActionButton.qml",
+    "qml/components/HoverButton.qml",
     "qml/components/Icon.qml",
     "qml/components/MathPad.qml",
     "qml/components/MetricCard.qml",
