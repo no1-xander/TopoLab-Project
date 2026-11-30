@@ -42,7 +42,7 @@ Rectangle {
                 text: root.eyebrow.toUpperCase()
                 color: Palette.textSecondary
                 font.family: Palette.uiFont
-                font.pixelSize: 10
+                font.pixelSize: Palette.scaled(10)
                 font.letterSpacing: 1.1
                 font.weight: Font.DemiBold
             }
@@ -51,7 +51,7 @@ Rectangle {
                 text: root.glyph
                 color: root.accent
                 font.family: Palette.uiFont
-                font.pixelSize: 19
+                font.pixelSize: Palette.scaled(19)
             }
         }
 
@@ -59,7 +59,7 @@ Rectangle {
             text: root.value
             color: Palette.textPrimary
             font.family: Palette.displayFont
-            font.pixelSize: 28
+            font.pixelSize: Palette.scaled(28)
             font.weight: Font.Medium
         }
 
@@ -67,7 +67,7 @@ Rectangle {
             text: root.detail
             color: Palette.textSecondary
             font.family: Palette.uiFont
-            font.pixelSize: 12
+            font.pixelSize: Palette.scaled(12)
             wrapMode: Text.WordWrap
             Layout.fillWidth: true
         }
