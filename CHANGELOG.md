@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.23.3 — 2026-12-01
+
+### Improved
+- Added animated hover and pressed feedback to MathPad category and symbol buttons.
+- Reserved a small right-side gutter in Space Explorer so the vertical scrollbar is visually separated from the workspace content.
+- Increased the size and weight of mathematical result formulas, result explanations, closed-set chips, and open/closed status output for better visibility.
+
+### Verification
+- Static source review only. A Windows QML launch and visual review are still required; no standalone executable rebuild is included.
+
 ## 0.23.2 — 2026-12-01
 
 ### Fixed
