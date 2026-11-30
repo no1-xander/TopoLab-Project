@@ -10,7 +10,7 @@ FiniteSet = frozenset[str]
 def _format_set(subset: FiniteSet) -> str:
     if not subset:
         return "∅"
-    return "{" + ", ".join(sorted(subset)) + "}"
+    return "{" + ", ".join(map(str, sorted(subset, key=repr))) + "}"
 
 
 def _validate_family(
@@ -108,6 +108,7 @@ def generate_topology_from_family(
     Repeatedly close the starting family together with ∅ and X under pairwise
     unions and intersections until no new sets appear.
     """
+    universe = frozenset(universe)
     generated = set(_validate_family(universe, family))
     generated.update({frozenset(), universe})
     changed = True
