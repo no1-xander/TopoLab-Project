@@ -53,7 +53,7 @@ class GeneralProofLibraryTests(unittest.TestCase):
             self.assertGreaterEqual(len(fact.proof_steps), 3)
     def test_rational_density_proof(self):
         fact = get_chapter_two_fact('rational_density_reals')
-        self.assertIn('countable dense subset', fact.conclusion)
+        self.assertIn('Q is countable and dense', fact.conclusion)
         self.assertTrue(any('epsilon' in step or 'ε' in step for step in fact.proof_steps))
     def test_product_continuity_and_uniformity_facts_exist(self):
         identifiers = {fact.identifier for fact in available_chapter_two_facts()}
