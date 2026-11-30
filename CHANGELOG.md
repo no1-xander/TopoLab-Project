@@ -2,6 +2,18 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
+## 0.10.0 — 2026-11-30
+
+### Added
+- Reusable Chapter 1 proof walkthroughs for inclusion, double inclusion, all set-algebra and complement laws, image/preimage identities, and composition implications.
+- Explicit teaching explanation distinguishing the inverse function from the preimage of a set.
+- Branch-by-branch inequality proof for the course piecewise-affine function in §1.18.
+- Automated GitHub Actions regression testing; the full pytest suite passed with 197 tests on the v0.9.0 engine snapshot.
+
+### Scope
+- Proof walkthroughs explain general mathematical arguments; finite checkers remain finite-instance verifiers.
+- QML integration and broader symbolic real-function support remain future work.
+
 ## 0.9.0 — 2026-11-30
 
 ### Added
