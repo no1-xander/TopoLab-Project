@@ -45,7 +45,7 @@ Item {
                 text: root.label
                 color: Palette.textPrimary
                 font.family: Palette.uiFont
-                font.pixelSize: Palette.scaled(root.compact ? 12 : 13)
+                font.pixelSize: Palette.scaled(root.compact ? 12 : 13, appearanceController.uiScale)
                 font.weight: Font.DemiBold
                 anchors.verticalCenter: parent.verticalCenter
             }
