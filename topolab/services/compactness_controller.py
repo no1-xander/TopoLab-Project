@@ -118,7 +118,10 @@ class CompactnessController(QObject):
         """Check the finite-intersection property of a supplied finite closed family."""
         try:
             space = self._build_space(universe_text, topology_text)
-            family = self._parse_topology(family_text, space.universe)
+            family = (
+                self._parse_topology(family_text, space.universe)
+                if family_text.strip() else []
+            )
             result = finite_intersection_property(space, family)
             return {
                 "ok": not result.errors,
