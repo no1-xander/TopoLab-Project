@@ -2,6 +2,19 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
+## 0.17.0 — 2026-11-30
+
+### Added
+- All five Chapter 2 course exercises (15.1–15.5), including all 15 subparts, study explanations, keyed quizzes, and a dedicated exercise-bank filter in QML.
+- Finite generation of the smallest topology containing an arbitrary family, exposed through the basis controller.
+- Finite closed-family union/intersection checker, including empty-family conventions, exposed through the topology controller.
+- General proof walkthroughs for arbitrary intersections and finite unions of closed sets, arbitrary generated topologies, density of Q in R, restriction continuity, interior, closure, isolated points, and metric-ball bases.
+- Symbolic derived-set examples for open intervals and finite subsets of R.
+
+### Verification scope
+- Finite family algorithms are tested on explicitly represented finite spaces. General theorem statements are supported by separate proof walkthroughs and are not claimed to be proved by finite enumeration.
+
+
 ## 0.16.0 — 2026-11-30
 
 ### Added
