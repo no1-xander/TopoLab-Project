@@ -98,6 +98,33 @@ def finite_intersections(
     return frozenset(result)
 
 
+def generate_topology_from_family(
+    universe: FiniteSet,
+    family: Iterable[Iterable[str]],
+) -> frozenset[FiniteSet]:
+    """Generate the smallest topology containing an arbitrary finite family.
+
+    On a finite universe every arbitrary union reduces to a finite union.
+    Repeatedly close the starting family together with ∅ and X under pairwise
+    unions and intersections until no new sets appear.
+    """
+    generated = set(_validate_family(universe, family))
+    generated.update({frozenset(), universe})
+    changed = True
+    while changed:
+        changed = False
+        current = tuple(generated)
+        additions = set()
+        for first, second in combinations(current, 2):
+            additions.add(first | second)
+            additions.add(first & second)
+        additions.difference_update(generated)
+        if additions:
+            generated.update(additions)
+            changed = True
+    return frozenset(generated)
+
+
 def generate_topology_from_subbasis(
     universe: FiniteSet,
     subbasis: Iterable[Iterable[str]]
