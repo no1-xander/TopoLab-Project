@@ -72,7 +72,8 @@ Item {
 
         Text {
             Layout.fillWidth: true
-            text: root.explanation.length ? root.explanation : root.readableDescription(root.value)
+            text: root.readableDescription(root.value)
+                  + (root.explanation.length ? "  " + root.explanation : "")
             color: Palette.textSecondary
             font.family: Palette.uiFont
             font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
