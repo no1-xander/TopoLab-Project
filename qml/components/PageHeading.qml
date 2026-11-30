@@ -13,7 +13,7 @@ ColumnLayout {
         text: root.eyebrow.toUpperCase()
         color: Palette.cyan
         font.family: Palette.uiFont
-        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
         font.letterSpacing: 1.6
         font.weight: Font.DemiBold
         Layout.fillWidth: true
