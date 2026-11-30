@@ -24,9 +24,7 @@ class FiniteTopologicalFunctionsTests(unittest.TestCase):
         self.continuous_map = {"a": 1, "b": 1, "c": 0}
 
     def test_continuity_by_open_preimages(self):
-        result = continuity_check(
-            self.domain, self.codomain, self.continuous_map
-        )
+        result = continuity_check(self.domain, self.codomain, self.continuous_map)
         self.assertTrue(result.is_continuous)
         self.assertEqual(len(result.preimages), 3)
         self.assertTrue(all(item[2] for item in result.preimages))
@@ -40,37 +38,30 @@ class FiniteTopologicalFunctionsTests(unittest.TestCase):
         )
 
     def test_discontinuous_map_is_detected(self):
-        discrete_domain = FiniteTopologicalSpace(
-            {"a", "b"}, [set(), {"a"}, {"b"}, {"a", "b"}]
+        indiscrete_domain = FiniteTopologicalSpace(
+            {"a", "b"}, [set(), {"a", "b"}]
         )
         map_to_codomain = {"a": 0, "b": 1}
         self.assertFalse(
-            is_continuous(discrete_domain, self.codomain, map_to_codomain)
+            is_continuous(indiscrete_domain, self.codomain, map_to_codomain)
         )
 
     def test_continuity_at_a_point(self):
         self.assertTrue(
-            is_continuous_at(
-                self.domain, self.codomain, self.continuous_map, "a"
-            )
+            is_continuous_at(self.domain, self.codomain, self.continuous_map, "a")
         )
         self.assertTrue(
-            is_continuous_at(
-                self.domain, self.codomain, self.continuous_map, "c"
-            )
+            is_continuous_at(self.domain, self.codomain, self.continuous_map, "c")
         )
 
     def test_map_domain_must_be_exact(self):
         with self.assertRaises(ValueError):
-            is_continuous(
-                self.domain, self.codomain, {"a": 1, "b": 1}
-            )
+            is_continuous(self.domain, self.codomain, {"a": 1, "b": 1})
 
     def test_map_values_must_belong_to_codomain(self):
         with self.assertRaises(ValueError):
             is_continuous(
-                self.domain, self.codomain,
-                {"a": 1, "b": 1, "c": 7},
+                self.domain, self.codomain, {"a": 1, "b": 1, "c": 7}
             )
 
     def test_restriction_uses_induced_topology(self):
@@ -105,18 +96,14 @@ class FiniteTopologicalFunctionsTests(unittest.TestCase):
         discrete = FiniteTopologicalSpace(
             {"a", "b"}, [set(), {"a"}, {"b"}, {"a", "b"}]
         )
-        indiscrete = FiniteTopologicalSpace(
-            {0, 1}, [set(), {0, 1}]
-        )
+        indiscrete = FiniteTopologicalSpace({0, 1}, [set(), {0, 1}])
         self.assertFalse(
             is_homeomorphism(discrete, indiscrete, {"a": 0, "b": 1})
         )
 
     def test_homeomorphism_rejects_invalid_topology(self):
         invalid = FiniteTopologicalSpace({"a", "b"}, [set(), {"a"}])
-        valid = FiniteTopologicalSpace(
-            {0, 1}, [set(), {0}, {1}, {0, 1}]
-        )
+        valid = FiniteTopologicalSpace({0, 1}, [set(), {0}, {1}, {0, 1}])
         with self.assertRaises(ValueError):
             is_homeomorphism(invalid, valid, {"a": 0, "b": 1})
 
