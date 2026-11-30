@@ -2,6 +2,7 @@ import unittest
 
 from topolab.core.chapter_three_theorems import (
     chapter_three_extreme_value_example,
+    closed_box_compactness_example,
     compactness_distinction_examples,
     discrete_metric_not_totally_bounded_example,
     finite_metric_compactness_check,
@@ -85,6 +86,14 @@ class FiniteMetricProductTests(unittest.TestCase):
         self.assertIn("max", criterion.distance_formula)
         self.assertIn("iff", criterion.convergence_equivalence)
         self.assertEqual(len(criterion.proof_steps), 2)
+
+    def test_closed_box_compactness_example(self):
+        example = closed_box_compactness_example(3)
+        self.assertTrue(example.compact)
+        self.assertEqual(example.dimension, 3)
+        self.assertIn('[a1, b1]', example.box_description)
+        with self.assertRaises(ValueError):
+            closed_box_compactness_example(0)
 
     def test_infinite_discrete_counterexample_is_explained(self):
         explanation = discrete_metric_not_totally_bounded_example()
