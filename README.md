@@ -61,7 +61,8 @@ Run the test suite in the project environment and launch the application on Wind
 - Verifies all 17 set-algebra and complement identities in §§1.10–1.11 on a supplied finite universe, returning exact left/right difference witnesses. The double-inclusion checker exposes both directions separately.
 - Verifies all 11 image/preimage identities and inclusions in §1.15, including finite indexed families and empty-family conventions.
 - Checks the four injectivity/surjectivity implications for composition in §1.17.
-- Provides the course-aligned N*, N, Z, Q, R, C reference and number classifier; explicitly distinguishes ∅, {∅}, and {{∅}}; and calculates |A×B|=|A||B|.\n- Provides endpoint-aware affine interval images/preimages and branchwise evaluation for the course piecewise function in §1.18.
+- Provides the course-aligned N*, N, Z, Q, R, C reference and number classifier; explicitly distinguishes ∅, {∅}, and {{∅}}; and calculates |A×B|=|A||B|.
+- Provides endpoint-aware affine interval images/preimages and branchwise evaluation for the course piecewise function in §1.18.
 - Includes a reusable proof-walkthrough library with elementwise derivations for the set laws, map identities, composition implications, inverse/preimage distinction, and the §1.18 piecewise interval example.\n- Scope: finite set/map checks and piecewise-affine real functions. The calculators do not constitute a general symbolic solver; the walkthroughs are general mathematical explanations.
 
 ### Finite topological functions engine (v0.8.0)
