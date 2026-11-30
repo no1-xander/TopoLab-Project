@@ -10,6 +10,7 @@ Item {
     property string iconName: "shapes"
     property string glyph: ""
     property bool active: false
+    property string tooltip: ""
     signal activated()
 
     implicitWidth: 224
@@ -21,7 +22,7 @@ Item {
         radius: Palette.radiusMedium
         color: root.active ? "#493026" : (mouseArea.containsMouse && root.enabled ? "#302019" : "transparent")
         border.width: root.active ? 1 : 0
-        border.color: root.active ? "#80513D" : "transparent"
+        border.color: root.active ? "#80513D" : (mouseArea.containsMouse ? Palette.border : "transparent")
 
         Rectangle {
             width: 3
@@ -61,6 +62,7 @@ Item {
         }
 
         Behavior on color { ColorAnimation { duration: 150 } }
+        Behavior on border.color { ColorAnimation { duration: 150 } }
     }
 
     MouseArea {
@@ -69,6 +71,8 @@ Item {
         hoverEnabled: true
         enabled: root.enabled
         cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+        ToolTip.visible: containsMouse && root.tooltip.length > 0
+        ToolTip.text: root.tooltip.length > 0 ? root.tooltip : root.label
         onClicked: root.activated()
     }
 }
