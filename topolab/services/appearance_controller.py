@@ -15,7 +15,7 @@ class AppearanceController(QObject):
         self._ui_scale = float(
             self._settings.value("appearance/text_scale", 1.0, type=float)
         )
-        self._ui_scale = min(1.35, max(0.85, self._ui_scale))
+        self._ui_scale = min(1.15, max(0.85, self._ui_scale))
 
     @Property(float, notify=uiScaleChanged)
     def uiScale(self) -> float:
@@ -23,7 +23,7 @@ class AppearanceController(QObject):
 
     @Slot(float)
     def setUiScale(self, value: float) -> None:
-        normalized = round(min(1.35, max(0.85, float(value))) / 0.05) * 0.05
+        normalized = round(min(1.15, max(0.85, float(value))) / 0.05) * 0.05
         if abs(normalized - self._ui_scale) < 0.001:
             return
         self._ui_scale = normalized
