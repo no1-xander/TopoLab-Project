@@ -26,17 +26,17 @@ This register separates mathematical material already present in the repository,
 | Universal set and relative complement | Implemented (finite) | Add explicit ambient-universe teaching examples |
 | Union, intersection, difference, disjointness | Implemented (finite) | Add family operations and guided examples |
 | Arbitrary unions/intersections of families | Partial | Add indexed-family demonstrations and empty-family conventions |
-| Set algebra identities | Partial | Implement every identity listed in §1.10 with elementwise verification |
+| Set algebra identities | Implemented (finite) | All 17 identities from §§1.10–1.11 have exact finite checkers with left/right difference witnesses; add proof walkthroughs and UI integration |
 | De Morgan's laws and complement identities | Partial | Add all §1.11 laws with explanations |
 | Cartesian products and ordered pairs | Implemented (finite) | Add product cardinality and order-sensitive examples |
-| Function definition, domain, codomain, range | Partial | Add explicit map model and teaching view |
+| Function definition, domain, codomain, range | Implemented (finite core) | Map-law checker validates an explicit total map X → Y; add a dedicated teaching view |
 | Images and preimages | Implemented (finite) | Add domain/codomain-aware examples |
-| Image/preimage identities and inclusions (§1.15) | Partial | Add verifiers for every equality/inclusion, including indexed families |
+| Image/preimage identities and inclusions (§1.15) | Implemented (finite) | All 11 binary, indexed-family and inclusion laws have checkers; finite families only in computation |
 | Injective, surjective, bijective maps | Implemented (finite) | Consolidate codomain-aware validation and examples |
-| Inverse function versus preimage of a set | Partial | Add an explicit side-by-side distinction |
-| Composition and its injectivity/surjectivity implications | Partial | Add compatible-map composition and theorem checks |
-| Images of intervals and preimages of intervals | Planned | Add real-function examples and inequality-solving explanations |
-| Piecewise functions (§1.18) | Planned | Implement branch-by-branch image/preimage examples and domain handling |
+| Inverse function versus preimage of a set | Implemented in core | Existing inverse-bijection and preimage operations are documented and tested as distinct constructions; add a side-by-side teaching view |
+| Composition and its injectivity/surjectivity implications | Implemented (finite) | Compatible total maps can be composed and all four implications from §1.17 are checked; add proof walkthroughs |
+| Images of intervals and preimages of intervals | Implemented (piecewise-affine scope) | Endpoint-aware affine image/preimage calculations support branchwise inequality solving; general nonlinear symbolic solving remains planned |
+| Piecewise functions (§1.18) | Implemented (source example) | The exact course function h(x)=x+2 for x<0 and 3x−1 for x≥0 is modelled with branch-domain validation, evaluation, images and preimages |
 
 ## Chapter 2 — Topological Spaces
 
@@ -217,10 +217,10 @@ This register separates mathematical material already present in the repository,
 ## Implementation milestones
 
 1. **Finite continuous maps and homeomorphisms:** continuity criteria, continuity at a point, restrictions, inverse continuity. (Implemented in v0.8.0; verification pending.)
-2. **Chapter 1 completion:** proof identity verifiers, function-map completeness, interval and piecewise real-function examples.
+2. **Chapter 1 completion:** finite set/map law engines and the §1.18 piecewise-affine example are implemented; remaining work is proof walkthroughs, teaching views, and broader real-function examples.
 3. **Chapter 2 completion:** sequence engine, local bases/first-countability, product topologies, separability, uniform continuity, metric equivalence examples, controller integration.
 4. **Chapter 3 theorem laboratory:** preservation theorems, sequential compactness, product metric/product compactness, Heine–Borel, extreme value theorem, Heine–Cantor, local compactness.
 5. **Exercise coverage:** add Chapter 2 Exercises 15.1–15.5 and Chapter 3 §3.7 Exercises 1–10, plus any separately supplied N3 sheet.
 6. **Integration and verification:** expose completed engine functions through services, run the complete regression suite, then connect to UI/UX after the engine is stable.
 
-**Completion rule:** a row is complete only when its mathematical behavior, assumptions, source-aligned explanation, tests, and required app integration are present. A finite example checker alone does not complete a general theorem.
+**Completion rule:** a row is complete only when its mathematical behavior, assumptions, source-aligned explanation, tests, and required app integration are present. A finite example checker alone does not complete a general theorem. The v0.9.0 Chapter 1 engines are finite or piecewise-affine computational laboratories; they are not universal symbolic theorem provers.
