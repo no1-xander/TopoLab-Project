@@ -1,22 +1,26 @@
 import unittest
 
 from topolab.data.exercise_bank import EXERCISES, get_exercises
+from topolab.data.quiz_bank import get_quiz
 
 
 class ExerciseBankTests(unittest.TestCase):
-    def test_all_fourteen_source_exercises_are_present(self):
-        self.assertEqual(len(EXERCISES), 14)
+    def test_all_source_exercises_are_present(self):
+        self.assertEqual(len(EXERCISES), 19)
         self.assertEqual(len(get_exercises("N1")), 10)
         self.assertEqual(len(get_exercises("N2")), 4)
+        self.assertEqual(len(get_exercises("CH2")), 5)
 
-    def test_every_exercise_has_parts_solution_and_quiz(self):
+    def test_every_exercise_part_has_solution_and_keyed_quiz(self):
         for exercise in EXERCISES:
             with self.subTest(exercise=exercise["id"]):
                 self.assertTrue(exercise["parts"])
                 self.assertEqual(len(exercise["parts"]), len(exercise["solutions"]))
-                self.assertIn("question", exercise["quiz"])
-                self.assertEqual(len(exercise["quiz"]["options"]), 4)
-                self.assertIn(exercise["quiz"]["answer"], range(4))
+                for part_index in range(len(exercise["parts"])):
+                    quiz = get_quiz(exercise["id"], part_index)
+                    self.assertIn("question", quiz)
+                    self.assertEqual(len(quiz["options"]), 4)
+                    self.assertIn(quiz["answer"], range(4))
 
     def test_invalid_sheet_is_rejected(self):
         with self.assertRaises(ValueError):
