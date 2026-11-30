@@ -73,6 +73,9 @@ def main() -> int:
         "metricController", metric_controller
     )
     engine.rootContext().setContextProperty(
+        "compactnessController", compactness_controller
+    )
+    engine.rootContext().setContextProperty(
         "exerciseController", exercise_controller
     )
     engine.load(QUrl.fromLocalFile(str(QML_ENTRY_POINT)))
