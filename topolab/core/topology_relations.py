@@ -51,6 +51,8 @@ def cofinite_topology_on_finite_set(
     is exactly the discrete topology, as noted in Chapter 2 Example 2.4.
     """
     universe = frozenset(elements)
+    if not universe:
+        raise ValueError("The course defines a topological space on a nonempty set.")
     if len(universe) > max_points:
         raise ValueError(
             f"The finite cofinite-topology explorer is limited to {max_points} points."
