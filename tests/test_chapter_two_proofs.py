@@ -9,7 +9,7 @@ from topolab.core.chapter_two_proofs import (
 class ChapterTwoProofLibraryTests(unittest.TestCase):
     def test_library_contains_four_core_results_and_one_example(self):
         proofs = available_topology_proofs()
-        self.assertEqual(len(proofs), 10)
+        self.assertEqual(len(proofs), 15)
         identifiers = [proof.identifier for proof in proofs]
         self.assertEqual(len(identifiers), len(set(identifiers)))
 
@@ -54,6 +54,14 @@ class ChapterTwoProofLibraryTests(unittest.TestCase):
         self.assertEqual(proof.section, "Exercise 15.5")
         self.assertTrue(any("B∞(x,r/n)" in step for step in proof.steps))
         self.assertTrue(any("sequence" in step for step in proof.steps))
+
+    def test_closed_set_and_generated_topology_proofs_are_available(self):
+        identifiers = {proof.identifier for proof in available_topology_proofs()}
+        self.assertIn("arbitrary_intersections_closed", identifiers)
+        self.assertIn("finite_unions_closed", identifiers)
+        self.assertIn("generated_topology_arbitrary_family", identifiers)
+        self.assertIn("rational_density_reals", identifiers)
+        self.assertIn("restriction_continuity", identifiers)
 
     def test_unknown_proof_identifier_is_rejected(self):
         with self.assertRaises(KeyError):
