@@ -5,6 +5,7 @@ from pathlib import Path
 from PySide6.QtCore import QUrl, QStandardPaths
 from PySide6.QtGui import QFont, QFontDatabase, QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
+from topolab import __version__
 from topolab.services.math_renderer import MathRenderer
 from topolab.services.topology_controller import TopologyController
 from topolab.services.basis_controller import BasisController
@@ -43,7 +44,7 @@ def main() -> int:
     app = QGuiApplication(sys.argv)
     app.setApplicationName("TopoLab")
     app.setOrganizationName("TopoLab")
-    app.setApplicationVersion("0.7.0")
+    app.setApplicationVersion(__version__)
     load_application_fonts()
     ui_font = QFont("Plus Jakarta Sans")
     ui_font.setPointSize(10)
