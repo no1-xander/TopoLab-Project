@@ -9,7 +9,7 @@ from topolab.core.chapter_two_proofs import (
 class ChapterTwoProofLibraryTests(unittest.TestCase):
     def test_library_contains_four_core_results_and_one_example(self):
         proofs = available_topology_proofs()
-        self.assertEqual(len(proofs), 15)
+        self.assertEqual(len(proofs), 19)
         identifiers = [proof.identifier for proof in proofs]
         self.assertEqual(len(identifiers), len(set(identifiers)))
 
@@ -62,6 +62,10 @@ class ChapterTwoProofLibraryTests(unittest.TestCase):
         self.assertIn("generated_topology_arbitrary_family", identifiers)
         self.assertIn("rational_density_reals", identifiers)
         self.assertIn("restriction_continuity", identifiers)
+        self.assertIn("interior_largest_open_subset", identifiers)
+        self.assertIn("closure_smallest_closed_superset", identifiers)
+        self.assertIn("isolated_point_subspace_singleton", identifiers)
+        self.assertIn("metric_balls_form_basis", identifiers)
 
     def test_unknown_proof_identifier_is_rejected(self):
         with self.assertRaises(KeyError):
