@@ -8,6 +8,7 @@ import re
 from PySide6.QtCore import QObject, Slot
 
 from topolab.core.finite_spaces import FiniteTopologicalSpace
+from topolab.core.chapter_two_theorems import check_closed_family_operations
 from itertools import combinations
 
 from topolab.core.operators import (
@@ -348,4 +349,37 @@ class TopologyController(QObject):
                 "inseparablePairs": [],
                 "errors": [str(error)],
                 "message": "Please check your mathematical input.",
+            }
+    @Slot(str, str, str, result="QVariantMap")
+    def analyzeClosedFamily(self, universe_text, topology_text, family_text):
+        """Check closedness of a supplied finite family and its union/intersection."""
+        try:
+            universe = self._parse_elements(universe_text)
+            open_sets = self._parse_topology(topology_text, universe)
+            space = FiniteTopologicalSpace(universe, open_sets)
+            validation = space.validate()
+            if not validation.is_topology:
+                raise ValueError("The proposed family is not a valid topology.")
+            family = self._parse_topology(family_text, universe)
+            result = check_closed_family_operations(space, family)
+            return {
+                "ok": True,
+                "allMembersClosed": result.all_members_closed,
+                "intersection": self._format_set(result.intersection),
+                "union": self._format_set(result.union),
+                "intersectionClosed": result.intersection_closed,
+                "unionClosed": result.union_closed,
+                "message": "Finite closed-family check completed.",
+                "errors": [],
+            }
+        except ValueError as error:
+            return {
+                "ok": False,
+                "allMembersClosed": False,
+                "intersection": "∅",
+                "union": "∅",
+                "intersectionClosed": False,
+                "unionClosed": False,
+                "message": "Please check the topology and closed family.",
+                "errors": [str(error)],
             }
