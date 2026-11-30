@@ -133,10 +133,13 @@ Item {
                     background: Rectangle {
                         radius: 8
                         color: root.selectedCategory === modelData
-                               ? Palette.terracotta
-                               : Palette.panelRaised
-                        border.color: Palette.border
+                               ? (parent.down ? Palette.terracotta : Palette.terracottaBright)
+                               : (parent.down ? Palette.panelSoft
+                                  : parent.hovered ? Palette.panelSoft : Palette.panelRaised)
+                        border.color: parent.hovered ? Palette.terracottaBright : Palette.border
                         border.width: 1
+                        Behavior on color { ColorAnimation { duration: 120 } }
+                        Behavior on border.color { ColorAnimation { duration: 120 } }
                     }
                 }
             }
@@ -175,9 +178,11 @@ Item {
                         radius: 8
                         color: parent.down
                                ? Palette.terracotta
-                               : Palette.panelRaised
-                        border.color: Palette.border
+                               : parent.hovered ? Palette.panelSoft : Palette.panelRaised
+                        border.color: parent.hovered ? Palette.terracottaBright : Palette.border
                         border.width: 1
+                        Behavior on color { ColorAnimation { duration: 110 } }
+                        Behavior on border.color { ColorAnimation { duration: 110 } }
                     }
                 }
             }
