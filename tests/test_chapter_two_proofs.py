@@ -9,7 +9,7 @@ from topolab.core.chapter_two_proofs import (
 class ChapterTwoProofLibraryTests(unittest.TestCase):
     def test_library_contains_four_core_results_and_one_example(self):
         proofs = available_topology_proofs()
-        self.assertEqual(len(proofs), 9)
+        self.assertEqual(len(proofs), 10)
         identifiers = [proof.identifier for proof in proofs]
         self.assertEqual(len(identifiers), len(set(identifiers)))
 
@@ -48,6 +48,12 @@ class ChapterTwoProofLibraryTests(unittest.TestCase):
         boundary = get_topology_proof("boundary_intersection_characterization")
         self.assertIn("cl(A)", boundary.statement)
         self.assertTrue(any("cl(X\\A)" in step for step in boundary.steps))
+
+    def test_l1_linf_proof_covers_balls_and_sequences(self):
+        proof = get_topology_proof("l1_linf_metric_equivalence")
+        self.assertEqual(proof.section, "Exercise 15.5")
+        self.assertTrue(any("B∞(x,r/n)" in step for step in proof.steps))
+        self.assertTrue(any("sequence" in step for step in proof.steps))
 
     def test_unknown_proof_identifier_is_rejected(self):
         with self.assertRaises(KeyError):
