@@ -70,6 +70,22 @@ class FiniteMetricProductTests(unittest.TestCase):
         self.assertEqual(product.distance((0, 0), (1, 2)), 2)
         self.assertTrue(product.validate().is_metric)
 
+    def test_empty_metric_space_satisfies_vacuous_compactness_criteria(self):
+        empty = FiniteMetricSpace(set(), {})
+        self.assertTrue(empty.validate().is_metric)
+        result = finite_metric_compactness_check(empty)
+        self.assertTrue(result.is_sequentially_compact)
+        self.assertTrue(result.is_totally_bounded)
+        self.assertTrue(result.is_bounded)
+        self.assertIn("vacuously", result.proof_explanation)
+
+    def test_product_with_empty_metric_factor_is_empty_metric_space(self):
+        empty = FiniteMetricSpace(set(), {})
+        product = finite_product_metric(empty, line_metric({0, 1}))
+        self.assertEqual(product.points, set())
+        self.assertEqual(product.distances, {})
+        self.assertTrue(product.validate().is_metric)
+
     def test_finite_metric_space_satisfies_compactness_criteria(self):
         result = finite_metric_compactness_check(line_metric({0, 1, 2}))
         self.assertTrue(result.is_sequentially_compact)
