@@ -14,7 +14,7 @@ The main remaining engineering challenge is keeping the **mathematics present in
 
 The static review found and corrected a false negative in the finite continuous-image compactness checker: it had treated a non-Hausdorff codomain as sufficient reason to report that the image was not compact. It now checks Hausdorffness and compactness in the image's induced subspace topology. A regression test covers a one-point image inside a two-point indiscrete codomain.
 
-A second confirmed issue is metadata consistency: the package and project metadata identify the release as 0.18.0, while the Qt application reports 0.7.0. The Qt application metadata was corrected in 0.18.1 to source the package version. A separate hard-coded QML sidebar label was found during the follow-up review and is corrected in 0.18.4.
+A second confirmed issue is metadata consistency: the package and project metadata identify the release as 0.18.0, while the Qt application reports 0.7.0. The Qt application metadata was corrected earlier to source the package version, and the hard-coded QML sidebar label was corrected in 0.18.4. The follow-up integration found that `topolab.__version__` itself had remained at 0.18.1 while `pyproject.toml` was at 0.18.5; both are now synchronized at 0.19.0.
 
 **Overall assessment:** the mathematical engine broadly covers the supplied curriculum and the Chapter 3 finite compactness workflow is now integrated into the application. The continuous-image correction, empty metric-space handling, version synchronization, compactness controller, and QML page are implemented in 0.19.0. Automated CI and a local Windows smoke test must still be completed before calling the engine frozen.
 
@@ -140,7 +140,7 @@ The supplied N1 and N2 PDFs are the source for their respective exercise entries
 ### E-01 — Chapter 3 compactness application integration
 
 **Severity:** High — integration gap  
-**Status:** Corrected in 0.19.0; automated controller tests added, CI verification pending
+**Status:** Corrected in 0.19.0; controller tests and CI passed (331 tests)
 
 The compactness core is now exposed through `topolab/services/compactness_controller.py`, registered by `topolab/app.py`, and reachable from `qml/pages/CompactnessLabPage.qml` through the main navigation. The page provides three finite-instance workflows: space classification, induced-subspace analysis, and the finite-intersection property for a supplied finite closed family.
 
@@ -202,18 +202,16 @@ Finite topology and metric algorithms are useful for exact examples and countere
 
 ## 7. Verification baseline
 
-At the prior 0.18.5 baseline, 323 tests passed on GitHub Actions (Ubuntu, Python 3.12). The 0.19.0 compactness controller adds seven controller tests. The final CI run and exact test count for 0.19.0 will be recorded after the integrated release commit. The Windows desktop smoke test remains outstanding; Linux CI does not establish that the application starts and behaves correctly on the target Windows laptop.
+At the prior 0.18.5 baseline, 323 tests passed on GitHub Actions (Ubuntu, Python 3.12). The 0.19.0 integration adds eight controller tests. GitHub Actions run `46506482441` completed successfully on commit `984fecd7b4dbb76aa7b2bf338d297fad0dc84b99`; **331 tests passed** on Ubuntu with Python 3.12. The Windows desktop smoke test remains outstanding; Linux CI does not establish that the application starts and behaves correctly on the target Windows laptop.
 
 ## 8. Recommended engine-completion roadmap
 
 The work should proceed in this order, before major UI/UX redesign:
 
-1. **Correct and test compactness edge cases.** E-02 and E-07 are corrected and CI-verified. Continue inspecting empty-family, empty-subspace, singleton, and non-Hausdorff examples.
-2. **Complete the compactness API and QML integration.** Implemented in 0.19.0: a controller and Compactness Laboratory page expose finite-space classification, induced subspaces, and finite-family FIP checks. General theorem walkthroughs remain separate.
-3. **Audit Chapter 1 and Chapter 2 edge cases.** Review parser boundaries, empty-set/family conventions, function domain/codomain assumptions, sequence representations, metric validation, and finite-size limits.
-5. **Run complete regression and integration tests.** Add controller tests and QML-facing tests where practical; preserve the current CI baseline.
-6. **Perform Windows smoke testing.** Verify the app on the target laptop and record any environment-specific limitations.
-7. **Freeze the engine baseline.** Update course coverage, changelog, and release metadata; only then begin the larger UI/UX refinement phase.
+1. **Compactness edge cases and integration.** E-01, E-02, and E-07 are corrected; the new controller suite is included in the 331-test passing CI run.
+2. **Chapter 1 and Chapter 2 edge-case audit.** Review parser boundaries, empty-set/family conventions, function domain/codomain assumptions, sequence representations, metric validation, and finite-size limits.
+3. **QML runtime verification.** Perform a Windows smoke test covering application startup, navigation to the Compactness Laboratory, invalid-input handling, and representative space/subspace/FIP calculations.
+4. **Engine freeze.** Update the final course-coverage and audit snapshots after remaining mathematical reviews; only then begin the larger UI/UX refinement phase.
 
 ## 9. Readiness decision
 
