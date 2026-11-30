@@ -4,7 +4,7 @@
 
 This register separates mathematical material already present in the repository, finite computational implementations, and theorem explanations or infinite-space demonstrations still required. A finite checker is not a substitute for a proof of a theorem about arbitrary spaces.
 
-**Engine audit:** see [docs/engine_audit.md](engine_audit.md) for the 2026-11-30 implementation, mathematical-correctness, verification, and QML-integration review. The audit records the corrected continuous-image and empty-metric edge cases, and identifies the outstanding Chapter 3 integration gap.
+**Engine audit:** see [docs/engine_audit.md](engine_audit.md) for the 2026-11-30 implementation, mathematical-correctness, verification, and QML-integration review. Release 0.19.0 adds the Compactness Controller and Chapter 3 Compactness Laboratory; all finite checkers remain explicitly distinguished from general proofs.
 
 ## Status key
 
@@ -207,6 +207,16 @@ This register separates mathematical material already present in the repository,
 | Open and closed subspaces of locally compact Hausdorff spaces | Implemented (general proof) | Closed-subspace argument and the open-subspace neighborhood-shrinking argument are included |
 | Local compactness does not imply compactness | Implemented (symbolic examples) | R and (0,1) are locally compact but not compact |
 
+### Chapter 3 application integration (v0.19.0)
+
+| Feature | Status | Scope / limitation |
+|---|---|---|
+| Compactness controller | Implemented and registered | Adapts the finite compactness core; does not duplicate mathematical logic |
+| Finite-space classification | Implemented in QML | Reports Hausdorffness, open-cover compactness, and compactness under Definition 3.4 separately |
+| Induced-subspace analysis | Implemented in QML | Displays the induced topology, closedness in the ambient space, and compactness as a subspace |
+| Finite-intersection property | Implemented in QML | Checks every nonempty subfamily of a supplied finite closed family; includes the empty-family convention |
+| General compactness theorem proofs | Available in proof library | Not inferred from finite computation; arbitrary infinite-space results remain proof-based |
+
 ### Chapter 3 exercise coverage
 
 - Chapter 3 §3.7 Exercises 1–10 are added with study solutions and keyed quizzes under the CH3 filter.
@@ -223,6 +233,6 @@ This register separates mathematical material already present in the repository,
 4. **Chapter 3 theorem laboratory (v0.18.0):** general proof walkthroughs cover the supplied compactness theorems; symbolic examples cover Heine–Borel and local compactness; finite checkers cover continuous images, finite intersections, homeomorphisms, product metrics and compact neighborhoods.
 
 5. **Exercise coverage:** Chapter 2 Exercises 15.1–15.5 and Chapter 3 §3.7 Exercises 1–10 are included. No separate Sheet N3 PDF was among the supplied sources; add it if the instructor issues one.
-6. **Integration and verification:** expose completed engine functions through services, run the complete regression suite, then connect to UI/UX after the engine is stable.
+6. **Integration and verification:** Chapter 3 finite compactness workflows are now exposed through the registered controller and QML laboratory in v0.19.0. Complete CI verification and the Windows smoke test before freezing the engine and starting the larger UI/UX redesign.
 
 **Completion rule:** a row is complete only when its mathematical behavior, assumptions, source-aligned explanation, tests, and required app integration are present. A finite example checker alone does not complete a general theorem. The v0.9.0 Chapter 1 engines are finite or piecewise-affine computational laboratories; they are not universal symbolic theorem provers.
