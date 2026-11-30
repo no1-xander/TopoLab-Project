@@ -9,6 +9,7 @@ Item {
     property string iconName: ""
     property bool primary: false
     property bool compact: false
+    property string tooltip: ""
     property bool enabled: true
     property int horizontalPadding: compact ? 15 : 20
     signal clicked()
@@ -25,7 +26,7 @@ Item {
                ? (mouseArea.pressed ? Palette.terracotta : Palette.terracottaBright)
                : (mouseArea.containsMouse ? Palette.panelRaised : Palette.panel)
         border.width: root.primary ? 0 : 1
-        border.color: Palette.border
+        border.color: root.primary ? "transparent" : (mouseArea.containsMouse ? Palette.terracottaBright : Palette.border)
         scale: mouseArea.pressed ? 0.985 : 1.0
 
         Row {
@@ -51,6 +52,7 @@ Item {
         }
 
         Behavior on color { ColorAnimation { duration: 130 } }
+        Behavior on border.color { ColorAnimation { duration: 130 } }
         Behavior on scale { NumberAnimation { duration: 90 } }
     }
 
@@ -60,6 +62,8 @@ Item {
         hoverEnabled: true
         enabled: root.enabled
         cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+        ToolTip.visible: containsMouse && root.tooltip.length > 0
+        ToolTip.text: root.tooltip
         onClicked: root.clicked()
     }
 }
