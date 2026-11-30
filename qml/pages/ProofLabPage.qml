@@ -19,8 +19,8 @@ Item {
     function resultText(r) {
         if (!r) return ""
         if (!r.valid) return r.message + "\n" + (r.errors || []).join("\n")
-        return r.message + "\n\nOpen sets: " + r.openSets.join(", ")
-            + "\nClosed sets: " + r.closedSets.join(", ")
+        return r.message + "\n\nOpen sets: " + (r.openSets || []).join(", ")
+            + "\nClosed sets: " + (r.closedSets || []).join(", ")
             + "\nint(A) = " + r.interior + "\ncl(A) = " + r.closure
             + "\n∂A = " + r.boundary + "\nA′ = " + r.accumulationPoints
             + "\nIsolated points: " + r.isolatedPoints
@@ -177,9 +177,9 @@ Item {
                                 anchors.fill: parent; anchors.margins: 12; spacing: 8
                                 Text { text: "FINITE TOPOLOGICAL SPACE"; color: Palette.cyan; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
                                 Text { text: "X: comma-separated labels. τ: separate open sets with semicolons; use ∅ for empty and X for the whole set. A: comma-separated subset."; color: Palette.textSecondary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true }
-                                TextField { id: universe; Layout.fillWidth: true; placeholderText: "X, e.g. a,b,c,d" }
-                                TextField { id: topology; Layout.fillWidth: true; placeholderText: "τ, e.g. ∅;X;a;d;a,d" }
-                                TextField { id: subset; Layout.fillWidth: true; placeholderText: "A, e.g. a,b,c" }
+                                TextField { id: universe; Layout.fillWidth: true; onTextChanged: root.exampleResult = null; placeholderText: "X, e.g. a,b,c,d" }
+                                TextField { id: topology; Layout.fillWidth: true; onTextChanged: root.exampleResult = null; placeholderText: "τ, e.g. ∅;X;a;d;a,d" }
+                                TextField { id: subset; Layout.fillWidth: true; onTextChanged: root.exampleResult = null; placeholderText: "A, e.g. a,b,c" }
                                 Button { text: "Validate and calculate"; onClicked: exampleResult = exerciseController.checkFiniteExample(universe.text, topology.text, subset.text) }
                                 TextArea { Layout.fillWidth: true; height: 175; readOnly: true; wrapMode: TextEdit.Wrap; text: root.resultText(root.exampleResult); placeholderText: "Results will appear here." }
                                 Text { text: "Exact finite-space calculations, up to 10 points. Infinite-space examples and free-form proof verification are not claimed."; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true }
