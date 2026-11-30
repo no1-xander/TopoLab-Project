@@ -2,6 +2,18 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
+## 0.22.1 — 2026-12-01
+
+### Fixed
+- Capped interface text scaling at 115% (85% minimum) to prevent oversized labels from destabilizing the fixed-width sidebar and toolbar layout.
+- Added consistent minimum/maximum geometry constraints to the compact toolbar controls and bounded the sidebar width.
+- Improved default typography at 100%: body text and labels are more legible, while page titles and section headings receive a stronger but restrained increase.
+- Added text elision to the brand and top-bar labels so long text stays within its allocated layout space.
+- Increased reusable action and navigation button label sizes while keeping their control dimensions predictable.
+
+### Verification
+- Source/UI changes committed for local Windows review. Please test at 85%, 100%, 110%, and 115%; no executable rebuild is included.
+
 ## 0.22.0 — 2026-11-30
 
 ### Added
