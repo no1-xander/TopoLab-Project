@@ -14,6 +14,8 @@ ApplicationWindow {
     minimumHeight: 700
     title: "TopoLab — Interactive Topology Laboratory"
     color: Palette.canvas
+    property string creatorName: "Rex-t Mods"
+    property string appDescription: "An interactive laboratory for learning and exploring topology."
 
     property int activePage: 0
     property var pageTitles: [
@@ -55,8 +57,8 @@ ApplicationWindow {
             // Left navigation rail.
             Rectangle {
                 id: sidebar
-                Layout.preferredWidth: 252
-                Layout.minimumWidth: 252
+                Layout.preferredWidth: window.width < 1180 ? 220 : 252
+                Layout.minimumWidth: window.width < 1180 ? 220 : 252
                 Layout.fillHeight: true
                 color: Palette.sidebar
                 border.width: 0
@@ -172,15 +174,15 @@ ApplicationWindow {
 
                 Rectangle {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 78
+                    Layout.preferredHeight: 84
                     color: "#2D1913"
                     border.width: 0
 
                     RowLayout {
                         anchors.fill: parent
-                        anchors.leftMargin: 27
-                        anchors.rightMargin: 28
-                        spacing: 14
+                        anchors.leftMargin: window.width < 1180 ? 18 : 27
+                        anchors.rightMargin: window.width < 1180 ? 18 : 28
+                        spacing: 18
 
                         ColumnLayout {
                             spacing: 3
@@ -200,28 +202,28 @@ ApplicationWindow {
 
                         Item { Layout.fillWidth: true }
 
-                        Rectangle {
-                            Layout.preferredWidth: 205
-                            Layout.preferredHeight: 35
-                            radius: 9
-                            color: Palette.sidebar
-                            border.color: Palette.border
-                            border.width: 1
-                            RowLayout {
-                                anchors.fill: parent
-                                anchors.leftMargin: 10
-                                anchors.rightMargin: 10
-                                Icon { name: "search"; iconSize: 16; iconOpacity: 0.75 }
-                                Text { text: "Search workspace"; color: "#90796C"; font.pixelSize: 12; Layout.fillWidth: true }
-                                Text { text: "⌘ K"; color: "#90796C"; font.pixelSize: 10 }
+                        Button {
+                            Layout.preferredWidth: 174
+                            Layout.preferredHeight: 40
+                            onClicked: appInfoDialog.open()
+                            background: Rectangle {
+                                radius: Palette.radiusMedium
+                                color: parent.down ? Palette.panelSoft : Palette.panelRaised
+                                border.color: parent.hovered ? Palette.terracottaBright : Palette.border
+                                border.width: 1
+                                Behavior on color { ColorAnimation { duration: 140 } }
                             }
-                        }
-
-                        Rectangle {
-                            width: 35; height: 35; radius: 11
-                            color: Palette.panelRaised
-                            border.color: Palette.border; border.width: 1
-                            Icon { anchors.centerIn: parent; name: "help-circle"; iconSize: 17; iconOpacity: 0.85 }
+                            contentItem: RowLayout {
+                                spacing: 9
+                                Icon { name: "info"; iconSize: 17; iconOpacity: 0.95 }
+                                Text {
+                                    text: "Application info"
+                                    color: Palette.textPrimary
+                                    font.family: Palette.uiFont
+                                    font.pixelSize: 12
+                                    font.weight: Font.DemiBold
+                                }
+                            }
                         }
                     }
 
@@ -237,7 +239,7 @@ ApplicationWindow {
                     id: pageLoader
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    Layout.margins: 25
+                    Layout.margins: window.width < 1180 ? 16 : 25
                     source: window.pageFiles[window.activePage]
                     asynchronous: false
                 }
@@ -265,6 +267,128 @@ ApplicationWindow {
                         Item { Layout.fillWidth: true }
                         Text { text: "EXERCISE SHEETS N1–N2  /  COURSE PRACTICE"; color: "#8F7567"; font.pixelSize: 10; font.letterSpacing: 0.7 }
                     }
+                }
+            }
+        }
+    }
+
+    Dialog {
+        id: appInfoDialog
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        modal: true
+        title: "About TopoLab"
+        standardButtons: Dialog.Ok
+        width: Math.min(440, window.width - 40)
+        padding: 24
+
+        background: Rectangle {
+            color: Palette.panel
+            radius: Palette.radiusLarge
+            border.color: Palette.border
+            border.width: 1
+        }
+
+        contentItem: ColumnLayout {
+            spacing: 12
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 13
+
+                Rectangle {
+                    Layout.preferredWidth: 48
+                    Layout.preferredHeight: 48
+                    radius: 14
+                    color: Palette.terracotta
+                    Text {
+                        anchors.centerIn: parent
+                        text: "τ"
+                        color: Palette.textPrimary
+                        font.family: Palette.displayFont
+                        font.pixelSize: 31
+                    }
+                }
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 2
+                    Text {
+                        text: "TopoLab"
+                        color: Palette.textPrimary
+                        font.family: Palette.displayFont
+                        font.pixelSize: 25
+                        font.weight: Font.DemiBold
+                    }
+                    Text {
+                        text: "INTERACTIVE TOPOLOGY LABORATORY"
+                        color: Palette.cyan
+                        font.family: Palette.uiFont
+                        font.pixelSize: 9
+                        font.weight: Font.Bold
+                        font.letterSpacing: 1.1
+                    }
+                }
+            }
+
+            Text {
+                Layout.fillWidth: true
+                text: window.appDescription
+                color: Palette.textSecondary
+                font.family: Palette.uiFont
+                font.pixelSize: Palette.bodyLargeSize
+                wrapMode: Text.WordWrap
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                height: 1
+                color: Palette.border
+            }
+
+            Text {
+                text: "CREATED BY"
+                color: Palette.cyan
+                font.family: Palette.uiFont
+                font.pixelSize: Palette.labelSize
+                font.weight: Font.Bold
+                font.letterSpacing: 1.2
+            }
+
+            Text {
+                text: window.creatorName
+                color: Palette.textPrimary
+                font.family: Palette.displayFont
+                font.pixelSize: 21
+                font.weight: Font.DemiBold
+            }
+
+            Text {
+                text: "Version " + Qt.application.version + "  ·  Built with Python, PySide6 and Qt Quick"
+                color: Palette.textSecondary
+                font.family: Palette.uiFont
+                font.pixelSize: 11
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+            }
+        }
+
+        footer: DialogButtonBox {
+            alignment: Qt.AlignRight
+            background: Rectangle { color: "transparent" }
+            delegate: Button {
+                background: Rectangle {
+                    radius: 8
+                    color: Palette.terracotta
+                }
+                contentItem: Text {
+                    text: parent.text
+                    color: Palette.textPrimary
+                    font.family: Palette.uiFont
+                    font.pixelSize: 12
+                    font.weight: Font.DemiBold
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
                 }
             }
         }
