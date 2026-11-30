@@ -1,6 +1,6 @@
 [project]
 name = "topolab"
-version = "0.23.1"
+version = "0.23.2"
 description = "An interactive laboratory for introductory topology"
 authors = [{ name = "Salah Eddine Bouragba" }]
 readme = "README.md"
