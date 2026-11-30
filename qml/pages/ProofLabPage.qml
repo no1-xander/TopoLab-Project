@@ -63,8 +63,16 @@ Item {
                         Layout.fillWidth: true; Layout.fillHeight: true; clip: true
                         model: exerciseController.exercises
                         delegate: ItemDelegate {
-                            width: ListView.view.width; height: 60
+                            width: ListView.view.width; height: 66
+                            hoverEnabled: true
                             highlighted: modelData.id === exerciseController.currentExercise.id
+                            background: Rectangle {
+                                radius: 8
+                                color: parent.highlighted ? "#493026" : parent.hovered ? Palette.panelSoft : "transparent"
+                                border.color: parent.highlighted ? "#80513D" : parent.hovered ? Palette.terracottaBright : "transparent"
+                                border.width: parent.highlighted || parent.hovered ? 1 : 0
+                                Behavior on color { ColorAnimation { duration: 120 } }
+                            }
                             onClicked: { exerciseController.selectExercise(modelData.id); root.resetQuiz() }
                             contentItem: Column {
                                 spacing: 3
@@ -116,7 +124,7 @@ Item {
                                     anchors.fill: parent; anchors.margins: 10; spacing: 6
                                     Text { text: (index + 1) + ". " + modelData; color: Palette.textPrimary; font.pixelSize: Palette.scaled(13, appearanceController.uiScale); wrapMode: Text.WordWrap; width: parent.width }
                                     Text { text: "SOLUTION EXPLANATION"; color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.weight: Font.Bold }
-                                    Text { text: (exerciseController.currentExercise.solutions || [])[index] || ""; color: Palette.textSecondary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap; width: parent.width }
+                                    Text { text: (exerciseController.currentExercise.solutions || [])[index] || ""; color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale); wrapMode: Text.WordWrap; width: parent.width }
                                     Text { text: "YOUR PROOF DRAFT · SAVED LOCALLY"; color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.weight: Font.Bold }
                                     TextArea {
                                         width: parent.width; height: 78
