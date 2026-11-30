@@ -217,13 +217,13 @@ Item {
                         ColumnLayout {
                             Layout.fillWidth: true
                             Text { text: "OPEN BALL"; color: Palette.textSecondary; font.family: Palette.uiFont; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
-                            Text { text: root.metricResult.openBall || "—"; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.scaled(18 }, appearanceController.uiScale)
+                            Text { text: root.metricResult.openBall || "—"; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.scaled(18, appearanceController.uiScale) }
                             MathFormula { Layout.fillWidth: true; Layout.preferredHeight: 32; expression: "d(x,y)<r"; pointSize: 16 }
                         }
                         ColumnLayout {
                             Layout.fillWidth: true
                             Text { text: "CLOSED BALL"; color: Palette.textSecondary; font.family: Palette.uiFont; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
-                            Text { text: root.metricResult.closedBall || "—"; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.scaled(18 }, appearanceController.uiScale)
+                            Text { text: root.metricResult.closedBall || "—"; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.scaled(18, appearanceController.uiScale) }
                             MathFormula { Layout.fillWidth: true; Layout.preferredHeight: 32; expression: "d(x,y)\\leq r"; pointSize: 16 }
                         }
                     }
