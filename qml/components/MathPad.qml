@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
+import "."
 
 Item {
     id: root
@@ -100,12 +101,12 @@ Item {
 
         RowLayout {
             Layout.fillWidth: true
-            spacing: 7
+            spacing: 10
 
             Repeater {
                 model: root.categories
 
-                delegate: Button {
+                delegate: HoverButton {
                     required property string modelData
 
                     Layout.fillWidth: true
@@ -148,13 +149,13 @@ Item {
         GridLayout {
             Layout.fillWidth: true
             columns: 6
-            rowSpacing: 7
-            columnSpacing: 7
+            rowSpacing: 10
+            columnSpacing: 10
 
             Repeater {
                 model: root.symbolGroups[root.selectedCategory]
 
-                delegate: Button {
+                delegate: HoverButton {
                     required property string modelData
 
                     Layout.fillWidth: true
