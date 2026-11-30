@@ -163,7 +163,7 @@ Item {
                         onTextChanged: basisResult = ({})
                     }
 
-                    Button {
+                    HoverButton {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 43
 
@@ -209,7 +209,7 @@ Item {
                                  : Palette.warning
 
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale)
                         font.weight: Font.DemiBold
                         wrapMode: Text.WordWrap
                     }
@@ -222,7 +222,7 @@ Item {
 
                         color: Palette.cyan
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
                     }
@@ -272,7 +272,7 @@ Item {
                               : ""
 
                         color: Palette.warning
-                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                 }
@@ -343,7 +343,7 @@ Item {
                         onTextChanged: subbasisResult = ({})
                     }
 
-                    Button {
+                    HoverButton {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 43
 
@@ -387,7 +387,7 @@ Item {
                                : Palette.success
 
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale)
                         font.weight: Font.DemiBold
                         wrapMode: Text.WordWrap
                     }
@@ -401,7 +401,7 @@ Item {
 
                         color: Palette.cyan
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
                     }
@@ -449,7 +449,7 @@ Item {
 
                         color: Palette.cyan
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
                     }
@@ -499,7 +499,7 @@ Item {
                               : ""
 
                         color: Palette.warning
-                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                 }
