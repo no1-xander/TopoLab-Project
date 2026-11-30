@@ -33,3 +33,17 @@ var bodySize = 13
 var bodyLargeSize = 15
 var titleSize = 31
 var formulaSize = 22
+
+// Shared spacing and shape tokens for consistent, responsive QML layouts.
+var space1 = 4
+var space2 = 8
+var space3 = 12
+var space4 = 16
+var space5 = 20
+var space6 = 24
+var space7 = 28
+var space8 = 32
+
+var radiusSmall = 8
+var radiusMedium = 12
+var radiusLarge = 17
