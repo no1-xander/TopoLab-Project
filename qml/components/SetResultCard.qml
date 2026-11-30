@@ -76,7 +76,7 @@ Item {
                   + (root.explanation.length ? "  " + root.explanation : "")
             color: Palette.textSecondary
             font.family: Palette.uiFont
-            font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+            font.pixelSize: Palette.resultScaled(14, appearanceController.uiScale)
             font.weight: Font.Medium
             wrapMode: Text.WordWrap
         }
