@@ -67,7 +67,7 @@ QUIZZES = {
 "n2-e4":[
 ("Why does a further subsequence preserve convergence in X?",["Every subsequence of a convergent sequence has the same limit","X-coordinate is discarded","Compactness makes it constant","Max ignores X"],0,"Subsequences of convergent sequences retain their limit."),
 ("Why does coordinate convergence imply convergence in d×?",["The maximum of two quantities tending to zero tends to zero","Their sum is one","Only one coordinate converges","The metric is zero"],0,"d× is the maximum of the two coordinate distances.")
-]
+],
 "ch2-15-1":[
 ("Which sets are closed in this topology?",["∅,{c},{b,c},X","∅,{a},{a,b},X","P(X)","Only ∅ and X"],0,"Closed sets are complements in X of the four open sets."),
 ("What is cl(A) for A={a,b}?",["{a,b}","{c}","X","∅"],2,"The only closed superset of A is X."),
