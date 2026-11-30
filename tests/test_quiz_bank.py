@@ -6,7 +6,7 @@ class QuizBankTests(unittest.TestCase):
     def test_one_quiz_per_subquestion(self):
         self.assertEqual({k: len(v) for k,v in QUIZZES.items()},
                          {e["id"]: len(e["parts"]) for e in EXERCISES})
-        self.assertEqual(sum(map(len, QUIZZES.values())), 40)
+        self.assertEqual(sum(map(len, QUIZZES.values())), 55)
 
     def test_every_quiz_has_four_options_and_explanation(self):
         for key, items in QUIZZES.items():
