@@ -143,23 +143,40 @@ Item {
         }
     }
 
-    // Each marker is attached only to an element that belongs to the set.
-    // Its small offset is decorative; no filled region can imply false membership.
-    function drawMembershipMarkers(ctx, points, color, layerIndex) {
-        var angle = layerIndex * 2.399963229728653
-        var ringRadius = 10 + Math.floor(layerIndex / 8) * 3.2
-        for (var i = 0; i < points.length; ++i) {
-            var markerX = points[i].x + Math.cos(angle) * ringRadius
-            var markerY = points[i].y + Math.sin(angle) * ringRadius
-            ctx.beginPath()
-            ctx.arc(markerX, markerY, 3.1, 0, Math.PI * 2)
-            ctx.globalAlpha = 0.96
-            ctx.fillStyle = color
-            ctx.fill()
-            ctx.lineWidth = 0.9
-            ctx.strokeStyle = "#24150F"
-            ctx.stroke()
+    // Each set is shown as a soft, colored outline around each member's
+    // element badge. This restores a shape-based visual language without
+    // drawing a region that could accidentally contain a non-member.
+    function drawMembershipShapes(ctx, elements, positions) {
+        ctx.font = "14px sans-serif"
+        for (var i = 0; i < elements.length; ++i) {
+            var memberships = []
+            for (var j = 0; j < layerOptions.length; ++j) {
+                var layer = layerOptions[j]
+                if (layer.visible && layer.members.indexOf(elements[i]) >= 0)
+                    memberships.push(layer)
+            }
+            if (!memberships.length)
+                continue
+
+            var labelWidth = Math.max(24, ctx.measureText(elements[i]).width)
+            for (var k = 0; k < memberships.length; ++k) {
+                var ring = memberships.length - k - 1
+                var rx = labelWidth / 2 + 17 + ring * 7
+                var ry = 17 + ring * 5
+                ctx.beginPath()
+                ctx.ellipse(positions[i].x, positions[i].y, rx, ry, 0, 0, Math.PI * 2)
+                ctx.lineWidth = 2.3
+                ctx.strokeStyle = memberships[k].color
+                ctx.globalAlpha = 0.9
+                ctx.stroke()
+                if (k === 0) {
+                    ctx.globalAlpha = 0.12
+                    ctx.fillStyle = memberships[k].color
+                    ctx.fill()
+                }
+            }
         }
+        ctx.globalAlpha = 1
     }
 
     onUniverseTextChanged: refreshLayers()
@@ -194,7 +211,7 @@ Item {
                         font.letterSpacing: 0.8
                     }
                     Text {
-                        text: "See which points belong to each visible set."
+                        text: "Colored outlines show membership in each visible set."
                         color: Palette.textSecondary
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -252,34 +269,16 @@ Item {
                     for (var p = 0; p < elements.length; ++p)
                         positions.push(root.pointAt(p, elements.length, width, height))
 
-                    // Draw every enabled set envelope first so points and labels
-                    // remain crisp and readable above the overlapping regions.
-                    for (var layerIndex = root.layerOptions.length - 1; layerIndex >= 0; --layerIndex) {
-                        var layer = root.layerOptions[layerIndex]
-                        if (!layer.visible)
-                            continue
-                        var members = []
-                        for (var m = 0; m < elements.length; ++m) {
-                            if (layer.members.indexOf(elements[m]) >= 0)
-                                members.push(positions[m])
-                        }
-                        root.drawMembershipMarkers(ctx, members, layer.color, layerIndex)
-                    }
+                    // Draw colored membership outlines first, then the element labels.
+                    root.drawMembershipShapes(ctx, elements, positions)
 
                     for (var i = 0; i < elements.length; ++i) {
                         var point = positions[i]
-                        ctx.beginPath()
-                        ctx.arc(point.x, point.y, 6.5, 0, Math.PI * 2)
-                        ctx.fillStyle = "#F3E6DC"
-                        ctx.fill()
-                        ctx.lineWidth = 1.5
-                        ctx.strokeStyle = "#24150F"
-                        ctx.stroke()
                         ctx.fillStyle = "#FFF5ED"
-                        ctx.font = "12px sans-serif"
-                        ctx.textAlign = point.x > width * 0.78 ? "right" : "left"
-                        var labelX = point.x > width * 0.78 ? point.x - 18 : point.x + 18
-                        ctx.fillText(elements[i], labelX, point.y - 10)
+                        ctx.font = "14px sans-serif"
+                        ctx.textAlign = "center"
+                        ctx.textBaseline = "middle"
+                        ctx.fillText(elements[i], point.x, point.y)
                     }
                 }
 
@@ -334,7 +333,7 @@ Item {
                         }
                         Item { Layout.fillWidth: true }
                         Text {
-                            text: "Toggle membership markers"
+                            text: "Toggle set outlines"
                             color: Palette.textSecondary
                             font.family: Palette.uiFont
                             font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
@@ -391,7 +390,7 @@ Item {
 
                         Text {
                             visible: root.layerOptions.length === 0
-                            text: "No non-empty sets to display yet."
+                            text: "No non-empty sets to display. The empty set has no elements to draw."
                             color: Palette.textSecondary
                             font.family: Palette.uiFont
                             font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -402,7 +401,7 @@ Item {
 
             Text {
                 Layout.fillWidth: true
-                text: "Membership is shown by the colored markers beside each point; the marker positions are decorative only. The diagram does not define openness, closedness, distance, or neighborhoods."
+                text: "Each colored outline wraps only an element that belongs to that set. These badges show membership—not geometric neighborhoods. The empty set is required by every topology but is omitted here because it contains no elements."
                 color: Palette.textSecondary
                 font.family: Palette.uiFont
                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
