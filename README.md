@@ -63,7 +63,8 @@ Run the test suite in the project environment and launch the application on Wind
 - Checks the four injectivity/surjectivity implications for composition in §1.17.
 - Provides the course-aligned N*, N, Z, Q, R, C reference and number classifier; explicitly distinguishes ∅, {∅}, and {{∅}}; and calculates |A×B|=|A||B|.
 - Provides endpoint-aware affine interval images/preimages and branchwise evaluation for the course piecewise function in §1.18.
-- Includes a reusable proof-walkthrough library with elementwise derivations for the set laws, map identities, composition implications, inverse/preimage distinction, and the §1.18 piecewise interval example.\n- Scope: finite set/map checks and piecewise-affine real functions. The calculators do not constitute a general symbolic solver; the walkthroughs are general mathematical explanations.
+- Includes a reusable proof-walkthrough library with elementwise derivations for the set laws, map identities, composition implications, inverse/preimage distinction, and the §1.18 piecewise interval example.
+- Scope: finite set/map checks and piecewise-affine real functions. The calculators do not constitute a general symbolic solver; the walkthroughs are general mathematical explanations.
 
 ### Chapter 2 sequence and first-countability engine (v0.12.0)
 
@@ -72,7 +73,8 @@ Run the test suite in the project environment and launch the application on Wind
 - Reproduces the course's alternating sequence in an indiscrete space, including its multiple limits.
 - Constructs and validates local bases; every finite topological space is verified first-countable.
 - Checks uniqueness of sequence limits in finite Hausdorff spaces.
-- Verifies the sequential continuity criterion in finite first-countable spaces and returns a constant-sequence witness when continuity fails.\n- Includes step-by-step proof walkthroughs for Hausdorff uniqueness of limits (Theorem 5.3), first-countability of finite spaces, and sequential characterization of continuity (Theorem 6.5).
+- Verifies the sequential continuity criterion in finite first-countable spaces and returns a constant-sequence witness when continuity fails.
+- Includes step-by-step proof walkthroughs for Hausdorff uniqueness of limits (Theorem 5.3), first-countability of finite spaces, and sequential characterization of continuity (Theorem 6.5).
 - Scope: finite topological spaces and eventually periodic sequence representations. The finite engine captures all finite-space convergence behavior through recurring values; it is not a general symbolic sequence algebra system.
 
 ### Finite topological functions engine (v0.8.0)
