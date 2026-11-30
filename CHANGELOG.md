@@ -2,6 +2,14 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
+## 0.18.4 — 2026-11-30
+
+### Fixed
+- The QML sidebar version label now reads the Qt application version instead of displaying a stale hard-coded 0.7.0 value.
+
+### Verification scope
+- CI verification is pending.
+
 ## 0.18.3 — 2026-11-30
 
 ### Fixed
