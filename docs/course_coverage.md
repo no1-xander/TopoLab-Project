@@ -216,7 +216,7 @@ This register separates mathematical material already present in the repository,
 
 ## Implementation milestones
 
-1. **Finite continuous maps and homeomorphisms:** continuity criteria, continuity at a point, restrictions, inverse continuity. (Started in branch milestone/01-finite-continuity-homeomorphisms.)
+1. **Finite continuous maps and homeomorphisms:** continuity criteria, continuity at a point, restrictions, inverse continuity. (Implemented in v0.8.0; verification pending.)
 2. **Chapter 1 completion:** proof identity verifiers, function-map completeness, interval and piecewise real-function examples.
 3. **Chapter 2 completion:** sequence engine, local bases/first-countability, product topologies, separability, uniform continuity, metric equivalence examples, controller integration.
 4. **Chapter 3 theorem laboratory:** preservation theorems, sequential compactness, product metric/product compactness, Heine–Borel, extreme value theorem, Heine–Cantor, local compactness.
