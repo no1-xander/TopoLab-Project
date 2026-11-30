@@ -46,7 +46,7 @@ This register separates mathematical material already present in the repository,
 |---|---|---|
 | Definition and three topology axioms | Implemented (finite) | Add arbitrary-union explanation and axiom witness display |
 | Discrete and indiscrete topologies | Implemented (finite) | Add comparison and course examples |
-| Cofinite topology | Implemented (finite + symbolic rule) | Finite construction confirms cofinite=discrete; symbolic rule evaluates U=∅ or X\\U finite without enumerating an infinite space |
+| Cofinite topology | Implemented (finite + symbolic rule) | Finite construction confirms cofinite=discrete; symbolic rule evaluates U=∅ or X\U finite without enumerating an infinite space |
 | Nontrivial topologies | Implemented (finite) | Add guided examples |
 | Finer and coarser topologies | Implemented (finite) | Compares open-family inclusion on a common underlying set and reports distinguishing open sets |
 | Usual topology on R | Implemented (symbolic basis) | Represents open intervals, intersections, and a smaller interval around any point in an intersection; does not enumerate all opens |
