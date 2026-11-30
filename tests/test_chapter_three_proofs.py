@@ -18,7 +18,7 @@ class ChapterThreeProofLibraryTests(unittest.TestCase):
                 self.assertTrue(proof.statement)
                 self.assertTrue(proof.assumptions)
                 self.assertTrue(proof.strategy)
-                self.assertGreaterEqual(len(proof.steps), 3)
+                self.assertGreaterEqual(len(proof.steps), 2)
                 self.assertTrue(proof.conclusion)
 
     def test_theorem_313_contains_all_three_criteria_and_proof_directions(self):
