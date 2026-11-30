@@ -55,7 +55,7 @@ Item {
                             text: "BEGIN WITH A SPACE"
                             color: Palette.cyan
                             font.family: Palette.uiFont
-                            font.pixelSize: 10
+                            font.pixelSize: Palette.scaled(10)
                             font.weight: Font.Bold
                             font.letterSpacing: 1.5
                         }
@@ -63,7 +63,7 @@ Item {
                             text: "Explore the topology of a set."
                             color: Palette.textPrimary
                             font.family: Palette.displayFont
-                            font.pixelSize: 29
+                            font.pixelSize: Palette.scaled(29)
                             font.weight: Font.DemiBold
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true
@@ -72,7 +72,7 @@ Item {
                             text: "Enter X and a topology τ. Validate the axioms, choose a subset, then see how its interior, closure and boundary relate."
                             color: Palette.textSecondary
                             font.family: Palette.uiFont
-                            font.pixelSize: 12
+                            font.pixelSize: Palette.scaled(12)
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true
                         }
@@ -128,7 +128,7 @@ Item {
                     text: "QUICK ACTIONS"
                     color: Palette.textPrimary
                     font.family: Palette.uiFont
-                    font.pixelSize: 13
+                    font.pixelSize: Palette.scaled(13)
                     font.weight: Font.Bold
                     font.letterSpacing: 0.8
                 }
@@ -137,7 +137,7 @@ Item {
                     text: "Choose a workspace"
                     color: Palette.textSecondary
                     font.family: Palette.uiFont
-                    font.pixelSize: 11
+                    font.pixelSize: Palette.scaled(11)
                 }
             }
 
@@ -186,7 +186,7 @@ Item {
                                     text: actionCard.modelData.tag
                                     color: Palette.cyan
                                     font.family: Palette.uiFont
-                                    font.pixelSize: 9
+                                    font.pixelSize: Palette.scaled(9)
                                     font.weight: Font.Bold
                                     font.letterSpacing: 1.0
                                 }
@@ -194,7 +194,7 @@ Item {
                                     text: actionCard.modelData.title
                                     color: Palette.textPrimary
                                     font.family: Palette.uiFont
-                                    font.pixelSize: 14
+                                    font.pixelSize: Palette.scaled(14)
                                     font.weight: Font.DemiBold
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
@@ -203,7 +203,7 @@ Item {
                                     text: actionCard.modelData.detail
                                     color: Palette.textSecondary
                                     font.family: Palette.uiFont
-                                    font.pixelSize: 10
+                                    font.pixelSize: Palette.scaled(10)
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -240,14 +240,14 @@ Item {
                             text: "A mathematical tool, not just a calculator."
                             color: Palette.textPrimary
                             font.family: Palette.displayFont
-                            font.pixelSize: 19
+                            font.pixelSize: Palette.scaled(19)
                             font.weight: Font.DemiBold
                         }
                         Text {
                             text: "TopoLab is designed to make the structure behind each result visible: the set, the topology, and the definitions that connect them."
                             color: Palette.textSecondary
                             font.family: Palette.uiFont
-                            font.pixelSize: 11
+                            font.pixelSize: Palette.scaled(11)
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true
                         }
