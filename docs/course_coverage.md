@@ -18,17 +18,17 @@ This register separates mathematical material already present in the repository,
 | Course item | Current status | Remaining work |
 |---|---|---|
 | Sets, elements, membership | Implemented (finite) | Add guided notation and membership examples |
-| Empty set, singleton, finite/infinite sets | Partial | Distinguish ∅, {∅}, {{∅}}; explain infinite sets |
-| Number systems N, N*, Z, Q, R, C and inclusions | Planned | Add reference panel and examples |
+| Empty set, singleton, finite/infinite sets | Partial | Core now distinguishes ∅, {∅}, {{∅}} exactly; still add the explanation of infinite sets |
+| Number systems N, N*, Z, Q, R, C and inclusions | Implemented (reference/core) | Course-aligned reference and classifier cover exact integers/rationals and carefully labelled approximate real/complex inputs; add the teaching panel |
 | Subsets and inclusion | Implemented (finite) | Add element-by-element proof demonstration |
 | Power set and 2^n cardinality | Implemented (finite) | Add cardinality explanation and size guard |
-| Equality by double inclusion | Partial | Add two-direction proof walkthrough |
+| Equality by double inclusion | Implemented (finite checker) | Checks both inclusions separately and returns witnesses for either failed direction; add the proof walkthrough |
 | Universal set and relative complement | Implemented (finite) | Add explicit ambient-universe teaching examples |
 | Union, intersection, difference, disjointness | Implemented (finite) | Add family operations and guided examples |
 | Arbitrary unions/intersections of families | Partial | Add indexed-family demonstrations and empty-family conventions |
 | Set algebra identities | Implemented (finite) | All 17 identities from §§1.10–1.11 have exact finite checkers with left/right difference witnesses; add proof walkthroughs and UI integration |
 | De Morgan's laws and complement identities | Implemented (finite) | Both De Morgan laws and complement identities are checked relative to an explicit universe; add proof walkthroughs and UI integration |
-| Cartesian products and ordered pairs | Implemented (finite) | Add product cardinality and order-sensitive examples |
+| Cartesian products and ordered pairs | Implemented (finite) | Product construction, order-sensitive examples, and the formula |A×B|=|A||B| are supported in core |
 | Function definition, domain, codomain, range | Implemented (finite core) | Map-law checker validates an explicit total map X → Y; add a dedicated teaching view |
 | Images and preimages | Implemented (finite) | Add domain/codomain-aware examples |
 | Image/preimage identities and inclusions (§1.15) | Implemented (finite) | All 11 binary, indexed-family and inclusion laws have checkers; finite families only in computation |
@@ -217,7 +217,7 @@ This register separates mathematical material already present in the repository,
 ## Implementation milestones
 
 1. **Finite continuous maps and homeomorphisms:** continuity criteria, continuity at a point, restrictions, inverse continuity. (Implemented in v0.8.0; verification pending.)
-2. **Chapter 1 completion:** finite set/map law engines and the §1.18 piecewise-affine example are implemented; remaining work is proof walkthroughs, teaching views, and broader real-function examples.
+2. **Chapter 1 completion:** finite set/map law engines, the number-system reference, double-inclusion witnesses, product cardinality, nested empty-set distinctions, and the §1.18 piecewise-affine example are implemented; remaining work is proof walkthroughs, teaching views, and broader real-function examples.
 3. **Chapter 2 completion:** sequence engine, local bases/first-countability, product topologies, separability, uniform continuity, metric equivalence examples, controller integration.
 4. **Chapter 3 theorem laboratory:** preservation theorems, sequential compactness, product metric/product compactness, Heine–Borel, extreme value theorem, Heine–Cantor, local compactness.
 5. **Exercise coverage:** add Chapter 2 Exercises 15.1–15.5 and Chapter 3 §3.7 Exercises 1–10, plus any separately supplied N3 sheet.
