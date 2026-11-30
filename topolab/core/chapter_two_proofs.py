@@ -198,6 +198,57 @@ _PROOFS = (
         "The preimage of every open W is open in Y, so f|Y is continuous."
     )
 
+    ,
+    TopologyProofWalkthrough(
+        "interior_largest_open_subset", "Definition 2.6",
+        "The interior is the largest open subset",
+        "int(A) is the largest open subset of A.",
+        ("A⊆X.", "(X,τ) is a topological space."),
+        "Express the interior as the union of all open subsets contained in A.",
+        ("Let O be the union of all open subsets of A.",
+         "An arbitrary union of open sets is open, so O is open.",
+         "Every set in the union is contained in A, hence O⊆A.",
+         "Every open subset of A occurs among the sets being unioned, so it is contained in O."),
+        "O is the largest open subset of A; therefore O=int(A)."
+    ),
+    TopologyProofWalkthrough(
+        "closure_smallest_closed_superset", "Definition 3.3",
+        "The closure is the smallest closed superset",
+        "cl(A) is the smallest closed set containing A.",
+        ("A⊆X.", "(X,τ) is a topological space."),
+        "Intersect all closed supersets of A.",
+        ("Let C be the intersection of all closed sets containing A.",
+         "Arbitrary intersections of closed sets are closed.",
+         "Every set in the family contains A, so their intersection contains A.",
+         "The intersection is contained in each closed superset of A."),
+        "C is the smallest closed set containing A, hence C=cl(A)."
+    ),
+    TopologyProofWalkthrough(
+        "isolated_point_subspace_singleton", "Definition 3.10",
+        "Isolated points and open singletons in the subspace",
+        "For x∈A, x is isolated in A iff {x} is open in the subspace A.",
+        ("A⊆X.", "x∈A.", "A has the induced topology."),
+        "Translate the isolation condition through the definition of the subspace topology.",
+        ("If x is isolated, there is an open U⊆X with U∩A={x}.",
+         "By the induced-topology definition, U∩A is open in A, so {x} is open in A.",
+         "Conversely, if {x} is open in A, then {x}=U∩A for some open U in X.",
+         "This U satisfies U∩A={x}, which is the definition of isolation."),
+        "The two conditions are equivalent."
+    ),
+    TopologyProofWalkthrough(
+        "metric_balls_form_basis", "Definition 8.4",
+        "Open balls form a basis for the metric topology",
+        "The open balls of a metric d form a basis for the topology induced by d.",
+        ("(X,d) is a metric space.", "All radii are positive."),
+        "Verify the covering and intersection conditions using the metric axioms.",
+        ("Every x∈X belongs to B(x,r) for any r>0, so the balls cover X.",
+         "Suppose z∈B(x,r)∩B(y,s). Then d(x,z)<r and d(y,z)<s.",
+         "Choose t>0 smaller than both r−d(x,z) and s−d(y,z).",
+         "If w∈B(z,t), the triangle inequality gives d(x,w)≤d(x,z)+d(z,w)<r and likewise d(y,w)<s.",
+         "Thus B(z,t) is contained in B(x,r)∩B(y,s)."),
+        "The open balls satisfy the basis axioms and generate the metric topology."
+    )
+
 )
 
 
