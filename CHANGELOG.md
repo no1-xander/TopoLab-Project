@@ -6,14 +6,14 @@ All notable TopoLab changes are recorded here. Versions follow major.minor.patch
 
 ### Added
 - Replaced the legacy Overview page with a dashboard featuring a primary Space Explorer action and quick access to all six mathematical workspaces.
-- Added a reusable finite-space topology map to Space Explorer. It lays out labelled points on a grid, supports switching among the selected subset, interior, closure, boundary, open sets, and their closed complements, and includes a legend.
+- Added a reusable finite-space topology map to Space Explorer. All non-empty subset/operator/open/closed layers appear together as translucent overlapping membership envelopes; each layer has a visibility checkbox, and all are enabled by default. Empty sets are omitted. Labelled points remain visible over a gently scattered grid.
 - Added a local SVG icon collection and a reusable QML `Icon` component; navigation and action buttons now use bundled icons rather than Unicode glyphs.
 - Added shared spacing and corner-radius tokens to the QML palette.
 - Selected Qt Quick's Basic control style to avoid platform-native Windows control rendering and provide a consistent base for custom styling.
 - Added UI and visualization design notes.
 
 ### Mathematical scope
-- The topology map is a schematic membership visualization for finite spaces. Point positions are layout-only; highlighted point markers encode exact set membership and must not be interpreted as metric neighborhoods or as a geometric definition of openness.
+- The topology map is a schematic membership visualization for finite spaces. Envelope shapes and point positions are visual aids only; they must not be interpreted as metric neighborhoods or as geometric definitions of openness. Membership is encoded by the set labels and points grouped in each layer.
 - The mathematical engine and its finite-space calculations are unchanged.
 
 ### Verification
