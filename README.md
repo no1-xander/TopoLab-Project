@@ -8,7 +8,7 @@ An interactive topology-learning laboratory built with Python, PySide6, and Qt Q
 
 The current technical review is documented in [docs/engine_audit.md](docs/engine_audit.md); course-by-course implementation status remains in [docs/course_coverage.md](docs/course_coverage.md).
 
-The Overview page is now a workspace dashboard with direct actions for every laboratory. Space Explorer includes a finite-space topology map that highlights selected subsets, interior, closure, boundary, open sets, and their closed complements. The map is a schematic membership view: point positions are layout-only and do not represent metric neighborhoods or define openness geometrically. The interface uses a bundled local SVG icon collection and shared spacing tokens. See [docs/visualization_and_ui_direction.md](docs/visualization_and_ui_direction.md).
+The Overview page is now a workspace dashboard with direct actions for every laboratory. Space Explorer includes a finite-space topology map that highlights selected subsets, interior, closure, boundary, open sets, and their closed complements. The map is a schematic membership view: point positions are layout-only and do not represent metric neighborhoods or define openness geometrically. The interface uses a bundled local SVG icon collection and shared spacing tokens. See [docs/visualization_and_ui_direction.md](docs/visualization_and_ui_direction.md) and [docs/windows_packaging.md](docs/windows_packaging.md) for the visual rules and updated standalone-build requirements.
 
 **Important:** this UI milestone is committed but still requires a fresh Windows QML launch and standalone rebuild before release.
 
