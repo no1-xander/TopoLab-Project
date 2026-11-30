@@ -15,7 +15,10 @@ Item {
     signal clicked()
 
     implicitWidth: buttonContent.implicitWidth + horizontalPadding * 2
-    implicitHeight: compact ? 38 : 46
+    implicitHeight: compact ? 40 : 48
+    // Keep the control geometry predictable; text scaling is intentionally capped.
+    property int minimumButtonWidth: compact ? 88 : 112
+    property int maximumButtonWidth: compact ? 260 : 320
     opacity: enabled ? 1.0 : 0.48
 
     Rectangle {
@@ -45,7 +48,7 @@ Item {
                 text: root.label
                 color: Palette.textPrimary
                 font.family: Palette.uiFont
-                font.pixelSize: Palette.scaled(root.compact ? 12 : 13, appearanceController.uiScale)
+                font.pixelSize: Palette.scaled(root.compact ? 13 : 14, appearanceController.uiScale)
                 font.weight: Font.DemiBold
                 anchors.verticalCenter: parent.verticalCenter
             }
