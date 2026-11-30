@@ -68,6 +68,31 @@ QUIZZES = {
 ("Why does a further subsequence preserve convergence in X?",["Every subsequence of a convergent sequence has the same limit","X-coordinate is discarded","Compactness makes it constant","Max ignores X"],0,"Subsequences of convergent sequences retain their limit."),
 ("Why does coordinate convergence imply convergence in d×?",["The maximum of two quantities tending to zero tends to zero","Their sum is one","Only one coordinate converges","The metric is zero"],0,"d× is the maximum of the two coordinate distances.")
 ]
+"ch2-15-1":[
+("Which sets are closed in this topology?",["∅,{c},{b,c},X","∅,{a},{a,b},X","P(X)","Only ∅ and X"],0,"Closed sets are complements in X of the four open sets."),
+("What is cl(A) for A={a,b}?",["{a,b}","{c}","X","∅"],2,"The only closed superset of A is X."),
+("Which point is isolated in A?",["a only","b only","c only","Both a and b"],0,"The open set {a} meets A exactly in {a}.")
+],
+"ch2-15-2":[
+("What is the empty finite intersection of the subbasis S?",["∅","X","{2}","{1,2,3} minus {2}"],1,"By convention, the empty intersection is the whole underlying set X."),
+("Which intersection verifies the nontrivial basis overlap?",["{1,2}∩{2,3}={2}","{1,2}∩X=∅","{2,3}∩X={1}","{1,2}∪{2,3}={2}"],0,"The intersection {2} is itself in the finite-intersection family."),
+("What is the generated topology?",["{∅,{1},{2},{3},X}","{∅,{2},{1,2},{2,3},X}","{∅,X}","P(X)"],1,"The topology consists of all unions of the basis elements.")
+],
+"ch2-15-3":[
+("What is the induced topology on A={a,b}?",["{∅,{a},A}","{∅,{b},A}","P(A)","{∅,A}"],0,"Intersecting the open sets of X with A gives ∅, {a}, and A."),
+("What is f⁻¹({0})?",["{b,c}","{a}","{0}","X"],1,"Only a is mapped to 0."),
+("Why is f|A a homeomorphism?",["It is constant","It is bijective and both it and its inverse are continuous","It is not surjective","A is discrete"],1,"The restriction sends a↦0 and b↦1; the open-set correspondences match in both directions.")
+],
+"ch2-15-4":[
+("Why does the alternating sequence converge to both points?",["The topology is discrete","The only neighborhood of either point is X","The sequence is constant","There are no neighborhoods"],1,"Every term lies in X, the only neighborhood of either point."),
+("Is the indiscrete two-point space Hausdorff?",["Yes, singleton sets are open","No, distinct points have no disjoint open neighborhoods","Yes, because it is finite","Only if the sequence converges"],1,"The only nonempty open set is X."),
+("What contradiction proves uniqueness of limits in a Hausdorff space?",["A sequence must be bounded","Eventually a term lies in two disjoint neighborhoods","Every open set is closed","The sequence becomes constant"],1,"Convergence to both points would force eventual membership in their disjoint neighborhoods.")
+],
+"ch2-15-5":[
+("Why is d∞(x,y)≤d₁(x,y)?",["A maximum coordinate difference is at most the sum of all nonnegative coordinate differences","The sum is always zero","The maximum is n times the sum","Because x=y"],0,"Each coordinate absolute difference is one term in the nonnegative sum."),
+("Which ball inclusion follows from d₁≤n d∞?",["B₁(x,r)⊆B∞(x,r/n)","B∞(x,r/n)⊆B₁(x,r)","B∞(x,r)⊆B₁(x,r/n)","No inclusion"],1,"If d∞<r/n then d₁≤n d∞<r."),
+("If a sequence converges in d∞, why does it converge in d₁?",["d₁≤n d∞","d∞≤d₁","The sequence is finite","The metrics are identical"],0,"The upper inequality forces d₁ distances to tend to zero whenever d∞ distances do.")
+],
 }
 
 
