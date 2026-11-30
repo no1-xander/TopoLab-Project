@@ -69,8 +69,9 @@ The current navigation loads:
 - Exercise & Quiz
 - Metric Laboratory
 - Basis Laboratory
+- Compactness Laboratory
 
-The Compactness Laboratory page is now present in the navigation. It exposes finite-space compactness classification, induced-subspace compactness/closedness, and finite-family FIP verification. General proof walkthroughs remain conceptually distinct from these finite checkers.
+The Compactness Laboratory exposes finite-space compactness classification, induced-subspace compactness/closedness, and finite-family FIP verification. General proof walkthroughs remain conceptually distinct from these finite checkers.
 
 ## 4. Course coverage assessment
 
@@ -117,7 +118,7 @@ The repository contains general proof walkthroughs and symbolic examples for:
 
 The finite checker in `compactness.py` is appropriately documented as finite. In particular, `is_open_cover_compact` returns true for a valid topology on a finite underlying set, while `is_compact` additionally requires Hausdorffness. This matches the course's Definition 3.4.
 
-However, the core is not yet exposed through a dedicated compactness controller/page, and one continuous-image result needs a mathematical correction (see Section 6).
+The finite compactness core is exposed through the registered controller and Compactness Laboratory page. The continuous-image checker correction is recorded in Section 6.
 
 ## 5. Exercise and quiz coverage
 
@@ -151,9 +152,9 @@ The compactness core is now exposed through `topolab/services/compactness_contro
 **Severity:** High — mathematical correctness  
 **Status:** Corrected in 0.18.2; regression test passed in CI
 
-In `continuous_image_compactness_check`, the `image_is_compact` result is currently forced to false whenever the entire codomain is not Hausdorff. The relevant course definition asks whether the **image subspace** is Hausdorff, not whether every point of the ambient codomain can be separated from every other point.
+The original implementation of `continuous_image_compactness_check` incorrectly forced `image_is_compact` to false whenever the entire codomain was not Hausdorff. The relevant course definition asks whether the **image subspace** is Hausdorff, not whether every point of the ambient codomain can be separated from every other point.
 
-For example, a one-point image inside a two-point indiscrete codomain has a one-point subspace topology. A one-point space is Hausdorff and compact, even though the whole codomain is not Hausdorff. The current conditional incorrectly reports that image as noncompact.
+For example, a one-point image inside a two-point indiscrete codomain has a one-point subspace topology. A one-point space is Hausdorff and compact, even though the whole codomain is not Hausdorff. The original conditional incorrectly reported that image as noncompact.
 
 **Correction:** the checker now computes `is_compact_subspace(codomain, selected_image)` directly. The separate `target_is_hausdorff` field remains a report about the ambient codomain. A regression test confirms that a singleton image is compact in its induced topology even when the two-point indiscrete codomain is not Hausdorff.
 
@@ -208,10 +209,10 @@ At the prior 0.18.5 baseline, 323 tests passed on GitHub Actions (Ubuntu, Python
 
 The work should proceed in this order, before major UI/UX redesign:
 
-1. **Compactness edge cases and integration.** E-01, E-02, and E-07 are corrected; the new controller suite is included in the 331-test passing CI run.
-2. **Chapter 1 and Chapter 2 edge-case audit.** Review parser boundaries, empty-set/family conventions, function domain/codomain assumptions, sequence representations, metric validation, and finite-size limits.
-3. **QML runtime verification.** Perform a Windows smoke test covering application startup, navigation to the Compactness Laboratory, invalid-input handling, and representative space/subspace/FIP calculations.
-4. **Engine freeze.** Update the final course-coverage and audit snapshots after remaining mathematical reviews; only then begin the larger UI/UX refinement phase.
+1. **Chapter 1 and Chapter 2 mathematical audit.** Review parser boundaries, empty-set/family conventions, function domain/codomain assumptions, sequence representations, metric validation, and finite-size limits. Record and test any defects found.
+2. **Windows runtime verification.** Perform a smoke test covering application startup, all navigation pages, invalid-input handling, and representative set, topology, metric, and compactness calculations.
+3. **Chapter 3 final review.** Check the proof walkthroughs and finite compactness workflows against the supplied chapter, including assumptions and boundary cases.
+4. **Documentation and engine freeze.** Reconcile the audit and coverage register, publish the final verification baseline, and freeze the engine before beginning the larger UI/UX refinement phase.
 
 ## 9. Readiness decision
 
