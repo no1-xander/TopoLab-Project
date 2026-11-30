@@ -44,9 +44,9 @@ Item {
                 onActivated: { exerciseController.setSheet(["ALL", "N1", "N2", "CH2", "CH3"][currentIndex]); root.resetQuiz() }
             }
             Item { Layout.fillWidth: true }
-            Button { text: "Study"; highlighted: root.mode === "study"; onClicked: { root.mode = "study"; root.resetQuiz() } }
-            Button { text: "Quiz"; highlighted: root.mode === "quiz"; onClicked: { root.mode = "quiz"; root.resetQuiz() } }
-            Button { text: "Example checker"; highlighted: root.mode === "example"; onClicked: { root.mode = "example"; root.resetQuiz() } }
+            HoverButton { text: "Study"; highlighted: root.mode === "study"; onClicked: { root.mode = "study"; root.resetQuiz() } }
+            HoverButton { text: "Quiz"; highlighted: root.mode === "quiz"; onClicked: { root.mode = "quiz"; root.resetQuiz() } }
+            HoverButton { text: "Example checker"; highlighted: root.mode === "example"; onClicked: { root.mode = "example"; root.resetQuiz() } }
         }
         RowLayout {
             Layout.fillWidth: true
@@ -146,7 +146,7 @@ Item {
                                 Text { text: exerciseController.currentQuiz.question || ""; color: Palette.textPrimary; font.pixelSize: Palette.scaled(14, appearanceController.uiScale); font.weight: Font.DemiBold; wrapMode: Text.WordWrap; Layout.fillWidth: true }
                                 Repeater {
                                     model: exerciseController.currentQuiz.options || []
-                                    delegate: Button {
+                                    delegate: HoverButton {
                                         Layout.fillWidth: true
                                         text: ["A. ", "B. ", "C. ", "D. "][index] + modelData
                                         enabled: !root.quizRevealed
@@ -154,7 +154,7 @@ Item {
                                         onClicked: root.selectedOption = index
                                     }
                                 }
-                                Button {
+                                HoverButton {
                                     text: "Check answer"; enabled: root.selectedOption >= 0 && !root.quizRevealed
                                     onClicked: { exerciseController.checkAnswer(root.selectedOption); root.quizRevealed = true }
                                 }
@@ -162,10 +162,10 @@ Item {
                                     visible: root.quizRevealed
                                     text: exerciseController.feedback
                                     color: exerciseController.feedback.startsWith("Correct.") ? Palette.success : Palette.danger
-                                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true
+                                    font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true
                                 }
-                                Text { text: "Attempts: " + exerciseController.progress.attempts + " · Correct: " + exerciseController.progress.correct; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale) }
-                                Button { visible: root.quizRevealed; text: "Try again"; onClicked: root.resetQuiz() }
+                                Text { text: "Attempts: " + exerciseController.progress.attempts + " · Correct: " + exerciseController.progress.correct; color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale) }
+                                HoverButton { visible: root.quizRevealed; text: "Try again"; onClicked: root.resetQuiz() }
                             }
                         }
                         Rectangle {
@@ -180,8 +180,8 @@ Item {
                                 TextField { id: universe; Layout.fillWidth: true; onTextChanged: root.exampleResult = null; placeholderText: "X, e.g. a,b,c,d" }
                                 TextField { id: topology; Layout.fillWidth: true; onTextChanged: root.exampleResult = null; placeholderText: "τ, e.g. ∅;X;a;d;a,d" }
                                 TextField { id: subset; Layout.fillWidth: true; onTextChanged: root.exampleResult = null; placeholderText: "A, e.g. a,b,c" }
-                                Button { text: "Validate and calculate"; onClicked: exampleResult = exerciseController.checkFiniteExample(universe.text, topology.text, subset.text) }
-                                TextArea { Layout.fillWidth: true; height: 175; readOnly: true; wrapMode: TextEdit.Wrap; text: root.resultText(root.exampleResult); placeholderText: "Results will appear here." }
+                                HoverButton { text: "Validate and calculate"; onClicked: exampleResult = exerciseController.checkFiniteExample(universe.text, topology.text, subset.text) }
+                                TextArea { Layout.fillWidth: true; height: 190; readOnly: true; wrapMode: TextEdit.Wrap; font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale); text: root.resultText(root.exampleResult); placeholderText: "Results will appear here." }
                                 Text { text: "Exact finite-space calculations, up to 10 points. Infinite-space examples and free-form proof verification are not claimed."; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true }
                             }
                         }
