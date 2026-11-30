@@ -257,7 +257,7 @@ Item {
                         text: "TOPOLOGY MAP"
                         color: Palette.textPrimary
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(14)
+                        font.pixelSize: Palette.scaled(14, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 0.8
                     }
@@ -265,7 +265,7 @@ Item {
                         text: "See how the subsets of your space overlap."
                         color: Palette.textSecondary
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                 }
@@ -274,7 +274,7 @@ Item {
                     text: root.layerOptions.length + " set layers"
                     color: Palette.textSecondary
                     font.family: Palette.uiFont
-                    font.pixelSize: Palette.scaled(10)
+                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                 }
             }
 
@@ -363,7 +363,7 @@ Item {
                     text: "Elements of X"
                     color: Palette.textSecondary
                     font.family: Palette.uiFont
-                    font.pixelSize: Palette.scaled(10)
+                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                 }
                 Item { Layout.fillWidth: true }
                 Text {
@@ -372,7 +372,7 @@ Item {
                           + " regions shown"
                     color: Palette.textSecondary
                     font.family: Palette.uiFont
-                    font.pixelSize: Palette.scaled(10)
+                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                 }
             }
 
@@ -396,7 +396,7 @@ Item {
                             text: "SET VISIBILITY"
                             color: Palette.textPrimary
                             font.family: Palette.uiFont
-                            font.pixelSize: Palette.scaled(10)
+                            font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                             font.weight: Font.Bold
                             font.letterSpacing: 0.9
                         }
@@ -405,7 +405,7 @@ Item {
                             text: "Toggle any region"
                             color: Palette.textSecondary
                             font.family: Palette.uiFont
-                            font.pixelSize: Palette.scaled(10)
+                            font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                         }
                     }
 
@@ -439,7 +439,7 @@ Item {
                                         anchors.centerIn: parent
                                         text: "✓"
                                         color: "#24150F"
-                                        font.pixelSize: Palette.scaled(11)
+                                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                                         font.weight: Font.Bold
                                         visible: layerToggle.checked
                                     }
@@ -450,7 +450,7 @@ Item {
                                     text: modelData.label
                                     color: layerToggle.checked ? Palette.textPrimary : Palette.textSecondary
                                     font.family: Palette.uiFont
-                                    font.pixelSize: Palette.scaled(10)
+                                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                                     verticalAlignment: Text.AlignVCenter
                                     elide: Text.ElideRight
                                 }
@@ -462,7 +462,7 @@ Item {
                             text: "No non-empty sets to display yet."
                             color: Palette.textSecondary
                             font.family: Palette.uiFont
-                            font.pixelSize: Palette.scaled(11)
+                            font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         }
                     }
                 }
@@ -473,7 +473,7 @@ Item {
                 text: "Schematic membership view: each translucent envelope groups the points belonging to a set. Its shape and position are visual aids only; they do not define openness, closedness, distance, or neighborhoods."
                 color: Palette.textSecondary
                 font.family: Palette.uiFont
-                font.pixelSize: Palette.scaled(10)
+                font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                 wrapMode: Text.WordWrap
             }
         }
