@@ -1,0 +1,82 @@
+import QtQuick
+import QtQuick.Layouts
+import "../theme/Palette.js" as Palette
+
+Item {
+    id: root
+
+    property string label: ""
+    property string value: "∅"
+    property string explanation: ""
+    property color accent: Palette.cyan
+
+    function formulaForSet(source) {
+        var value = String(source || "").trim()
+        if (value === "∅" || value === "{}" || value.length === 0)
+            return "\\varnothing"
+        if (value === "—" || value === "-")
+            return "\\text{not available}"
+        if (value.startsWith("{") && value.endsWith("}"))
+            value = value.slice(1, -1).trim()
+        if (!value.length)
+            return "\\varnothing"
+        var members = value.split(",").map(function (item) {
+            return "\\mathrm{" + item.trim().replace(/_/g, "\\_") + "}"
+        })
+        return "\\left\\{\\, " + members.join(",\\; ") + " \\,\\right\\}"
+    }
+
+    function readableDescription(source) {
+        var value = String(source || "").trim()
+        if (value === "∅" || value === "{}" || value.length === 0)
+            return "The empty set — it contains no elements."
+        if (value.startsWith("{") && value.endsWith("}"))
+            value = value.slice(1, -1).trim()
+        return "Elements: " + value
+    }
+
+    implicitHeight: content.implicitHeight + 24
+    implicitWidth: 180
+
+    Rectangle {
+        anchors.fill: parent
+        radius: 11
+        color: Palette.sidebar
+        border.color: Palette.border
+        border.width: 1
+    }
+
+    ColumnLayout {
+        id: content
+        anchors.fill: parent
+        anchors.margins: 12
+        spacing: 5
+
+        Text {
+            Layout.fillWidth: true
+            text: root.label
+            color: root.accent
+            font.family: Palette.uiFont
+            font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+            font.weight: Font.Bold
+            font.letterSpacing: 0.5
+        }
+
+        MathFormula {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 38
+            expression: root.formulaForSet(root.value)
+            pointSize: Palette.scaled(18, appearanceController.uiScale)
+            formulaColor: Palette.textPrimary
+        }
+
+        Text {
+            Layout.fillWidth: true
+            text: root.explanation.length ? root.explanation : root.readableDescription(root.value)
+            color: Palette.textSecondary
+            font.family: Palette.uiFont
+            font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+            wrapMode: Text.WordWrap
+        }
+    }
+}
