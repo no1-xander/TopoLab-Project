@@ -1,7 +1,8 @@
 import unittest
 
 from topolab.core.sets import (
-    are_disjoint, are_equal, cardinality, cartesian_product,\n    cartesian_product_cardinality, complement,
+    are_disjoint, are_equal, cardinality, cartesian_product,
+    cartesian_product_cardinality, complement,
     compose, difference, image, intersection, intersection_all,
     inverse_bijection, is_bijective, is_injective, is_subset, is_surjective,
     nested_empty_set, power_set, preimage, union, union_all,
