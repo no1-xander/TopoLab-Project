@@ -77,22 +77,32 @@ Item {
         var lines = topologyText.split(/\r?\n/)
         var openIndex = 0
         var closedIndex = 0
+        var seenOpenSets = []
+        var seenClosedSets = []
         for (var i = 0; i < lines.length; ++i) {
             var line = lines[i].trim()
             if (!line.length)
                 continue
             var openMembers = parseSet(line)
             if (openMembers.length > 0) {
-                openIndex += 1
-                appendLayer(next, "Open τ" + openIndex, openMembers, "open")
+                var openKey = openMembers.slice(0).sort().join("|")
+                if (seenOpenSets.indexOf(openKey) < 0) {
+                    seenOpenSets.push(openKey)
+                    openIndex += 1
+                    appendLayer(next, "Open τ" + openIndex, openMembers, "open")
+                }
             }
 
             var complement = universe.filter(function (point) {
                 return openMembers.indexOf(point) < 0
             })
             if (complement.length > 0) {
-                closedIndex += 1
-                appendLayer(next, "Closed F" + closedIndex, complement, "closed")
+                var closedKey = complement.slice(0).sort().join("|")
+                if (seenClosedSets.indexOf(closedKey) < 0) {
+                    seenClosedSets.push(closedKey)
+                    closedIndex += 1
+                    appendLayer(next, "Closed F" + closedIndex, complement, "closed")
+                }
             }
         }
 
@@ -133,102 +143,23 @@ Item {
         }
     }
 
-    function cross(origin, a, b) {
-        return (a.x - origin.x) * (b.y - origin.y)
-             - (a.y - origin.y) * (b.x - origin.x)
-    }
-
-    function convexHull(points) {
-        if (points.length <= 1)
-            return points.slice(0)
-        var sorted = points.slice(0).sort(function (a, b) {
-            return a.x === b.x ? a.y - b.y : a.x - b.x
-        })
-        var lower = []
-        for (var i = 0; i < sorted.length; ++i) {
-            while (lower.length >= 2 &&
-                   cross(lower[lower.length - 2], lower[lower.length - 1], sorted[i]) <= 0)
-                lower.pop()
-            lower.push(sorted[i])
-        }
-        var upper = []
-        for (var j = sorted.length - 1; j >= 0; --j) {
-            while (upper.length >= 2 &&
-                   cross(upper[upper.length - 2], upper[upper.length - 1], sorted[j]) <= 0)
-                upper.pop()
-            upper.push(sorted[j])
-        }
-        lower.pop()
-        upper.pop()
-        return lower.concat(upper)
-    }
-
-    function drawRegion(ctx, points, color) {
-        if (points.length === 0)
-            return
-        ctx.save()
-        ctx.strokeStyle = color
-        ctx.fillStyle = color
-        ctx.lineWidth = 2
-        ctx.lineJoin = "round"
-        ctx.lineCap = "round"
-
-        if (points.length === 1) {
-            ctx.globalAlpha = 0.13
+    // Each marker is attached only to an element that belongs to the set.
+    // Its small offset is decorative; no filled region can imply false membership.
+    function drawRegion(ctx, points, color, layerIndex) {
+        var angle = layerIndex * 2.399963229728653
+        var ringRadius = 10 + Math.floor(layerIndex / 8) * 3.2
+        for (var i = 0; i < points.length; ++i) {
+            var markerX = points[i].x + Math.cos(angle) * ringRadius
+            var markerY = points[i].y + Math.sin(angle) * ringRadius
             ctx.beginPath()
-            ctx.arc(points[0].x, points[0].y, 25, 0, Math.PI * 2)
+            ctx.arc(markerX, markerY, 3.1, 0, Math.PI * 2)
+            ctx.globalAlpha = 0.96
+            ctx.fillStyle = color
             ctx.fill()
-            ctx.globalAlpha = 0.78
-            ctx.stroke()
-        } else if (points.length === 2) {
-            ctx.globalAlpha = 0.12
-            ctx.lineWidth = 42
-            ctx.beginPath()
-            ctx.moveTo(points[0].x, points[0].y)
-            ctx.lineTo(points[1].x, points[1].y)
-            ctx.stroke()
-            ctx.globalAlpha = 0.78
-            ctx.lineWidth = 2
-            ctx.stroke()
-        } else {
-            var hull = convexHull(points)
-            var centerX = 0
-            var centerY = 0
-            for (var h = 0; h < hull.length; ++h) {
-                centerX += hull[h].x
-                centerY += hull[h].y
-            }
-            centerX /= hull.length
-            centerY /= hull.length
-
-            var expanded = []
-            for (var e = 0; e < hull.length; ++e) {
-                var dx = hull[e].x - centerX
-                var dy = hull[e].y - centerY
-                var length = Math.max(1, Math.sqrt(dx * dx + dy * dy))
-                expanded.push({
-                    x: centerX + dx * 1.22 + (dx / length) * 13,
-                    y: centerY + dy * 1.22 + (dy / length) * 13
-                })
-            }
-
-            ctx.beginPath()
-            ctx.moveTo((expanded[expanded.length - 1].x + expanded[0].x) / 2,
-                       (expanded[expanded.length - 1].y + expanded[0].y) / 2)
-            for (var k = 0; k < expanded.length; ++k) {
-                var current = expanded[k]
-                var following = expanded[(k + 1) % expanded.length]
-                ctx.quadraticCurveTo(current.x, current.y,
-                                     (current.x + following.x) / 2,
-                                     (current.y + following.y) / 2)
-            }
-            ctx.closePath()
-            ctx.globalAlpha = 0.12
-            ctx.fill()
-            ctx.globalAlpha = 0.78
+            ctx.lineWidth = 0.9
+            ctx.strokeStyle = "#24150F"
             ctx.stroke()
         }
-        ctx.restore()
     }
 
     onUniverseTextChanged: refreshLayers()
@@ -243,7 +174,8 @@ Item {
         padding: 18
 
         ColumnLayout {
-            anchors.fill: parent
+            Layout.fillWidth: true
+            Layout.fillHeight: true
             spacing: 12
 
             RowLayout {
@@ -262,7 +194,7 @@ Item {
                         font.letterSpacing: 0.8
                     }
                     Text {
-                        text: "See how the subsets of your space overlap."
+                        text: "See which points belong to each visible set."
                         color: Palette.textSecondary
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -331,7 +263,7 @@ Item {
                             if (layer.members.indexOf(elements[m]) >= 0)
                                 members.push(positions[m])
                         }
-                        root.drawRegion(ctx, members, layer.color)
+                        root.drawRegion(ctx, members, layer.color, layerIndex)
                     }
 
                     for (var i = 0; i < elements.length; ++i) {
@@ -346,7 +278,7 @@ Item {
                         ctx.fillStyle = "#FFF5ED"
                         ctx.font = "12px sans-serif"
                         ctx.textAlign = point.x > width * 0.78 ? "right" : "left"
-                        var labelX = point.x > width * 0.78 ? point.x - 12 : point.x + 12
+                        var labelX = point.x > width * 0.78 ? point.x - 18 : point.x + 18
                         ctx.fillText(elements[i], labelX, point.y - 10)
                     }
                 }
@@ -470,7 +402,7 @@ Item {
 
             Text {
                 Layout.fillWidth: true
-                text: "Schematic membership view: each translucent envelope groups the points belonging to a set. Its shape and position are visual aids only; they do not define openness, closedness, distance, or neighborhoods."
+                text: "Membership is shown by the colored markers beside each point; the marker positions are decorative only. The diagram does not define openness, closedness, distance, or neighborhoods."
                 color: Palette.textSecondary
                 font.family: Palette.uiFont
                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
