@@ -54,6 +54,18 @@ class FiniteTopologicalFunctionsTests(unittest.TestCase):
             is_continuous_at(self.domain, self.codomain, self.continuous_map, "c")
         )
 
+    def test_continuity_at_a_point_can_fail(self):
+        indiscrete_domain = FiniteTopologicalSpace(
+            {"a", "b"}, [set(), {"a", "b"}]
+        )
+        mapping = {"a": 0, "b": 1}
+        self.assertTrue(
+            is_continuous_at(indiscrete_domain, self.codomain, mapping, "a")
+        )
+        self.assertFalse(
+            is_continuous_at(indiscrete_domain, self.codomain, mapping, "b")
+        )
+
     def test_map_domain_must_be_exact(self):
         with self.assertRaises(ValueError):
             is_continuous(self.domain, self.codomain, {"a": 1, "b": 1})
