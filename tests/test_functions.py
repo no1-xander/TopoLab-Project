@@ -86,6 +86,7 @@ class FiniteTopologicalFunctionsTests(unittest.TestCase):
             {frozenset(), frozenset({"a"}), frozenset({"a", "c"})},
         )
         self.assertEqual(restricted, {"a": 1, "c": 0})
+        self.assertTrue(is_continuous(subspace, self.codomain, restricted))
 
     def test_restriction_rejects_outside_points(self):
         with self.assertRaises(ValueError):
