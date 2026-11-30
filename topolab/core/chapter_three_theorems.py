@@ -154,8 +154,6 @@ def finite_product_metric(
         validation = space.validate()
         if not validation.is_metric:
             raise ValueError(f"The {name} factor must be a valid metric space.")
-        if not space.points:
-            raise ValueError("Both metric factors must be nonempty.")
     points = frozenset((x, y) for x in first.points for y in second.points)
     distances = {
         (p, q): max(
@@ -190,11 +188,12 @@ def finite_metric_compactness_check(
     if not validation.is_metric:
         raise ValueError("A valid finite metric space is required.")
     if not space.points:
-        raise ValueError("The metric space must be nonempty.")
-    if len(space.points) == 1:
-        diameter = 0.0
-    else:
-        diameter = max(float(value) for value in space.distances.values())
+        return FiniteMetricSequentialCompactness(
+            True, True, True,
+            "The empty metric space is compact and sequentially compact vacuously. "
+            "It is totally bounded and bounded because the relevant covering and "
+            "distance conditions have no points to check.",
+        )
     return FiniteMetricSequentialCompactness(
         True, True, True,
         "Every sequence in a finite set has a value that occurs infinitely often; "
