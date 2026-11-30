@@ -4,25 +4,28 @@ An interactive topology-learning laboratory built with Python, PySide6, and Qt Q
 
 ## Current development status
 
-**Version 0.16.0 — Chapter 1 proofs and Chapter 2 metric theorem laboratory**
+**Version 0.17.0 — Chapter 2 theorem and exercise completion**
 
 The Proof Laboratory is now an Exercise & Quiz Laboratory containing all 14 exercises from the supplied Sheets N1 and N2, with part-by-part study explanations and an objectively keyed multiple-choice check for each exercise.
 
 The Set Toolkit, finite topological-space explorer, finite metric engine, finite topological-map engine, and Chapter 1 identity/interval engines are implemented in Python modules. The course coverage register is maintained in docs/course_coverage.md.
 
 - Checks uniform continuity of finite metric maps by constructing a global δ witness for each requested ε, including the exact finite example from Definition 8.7 / Example 8.8.
-- Finds a smallest dense subset of a finite topological space and records the course criterion for separability of a discrete space.
+- Finds a smallest dense subset of a finite topological space, records the discrete-space separability criterion, and includes the general proof that Q is a countable dense subset of R.
+- Generates the smallest topology containing an arbitrary finite family, and checks finite families of closed sets under unions and intersections.
+- Includes general proof walkthroughs for arbitrary intersections and finite unions of closed sets, generated topologies, restriction of continuous maps, interior, closure, isolated points, and metric-ball bases.
+- Includes symbolic derived-set examples for open intervals and finite subsets of R.
 - Calculates d₁ and d∞ on vectors, verifies d∞≤d₁≤n·d∞, and provides the general proof that these metrics induce the same topology and convergent sequences on Rⁿ.
 
 ### Exercise & Quiz Laboratory
 
-- Browse all 10 exercises from Sheet N1 and all 4 exercises from Sheet N2.
+- Browse all 10 exercises from Sheet N1, all 4 exercises from Sheet N2, and all 5 Chapter 2 exercises (15.1–15.5).
 - Read each original exercise statement and every listed sub-question.
 - Study concise solution explanations for each part.
 - Switch to quiz mode and answer a separate multiple-choice question for each of the 40 supplied subquestions.
 - Receive immediate correction and a specific explanation, including the right option after a mistake.
 - Track per-subquestion attempts and correct answers across sessions.
-- The exercise bank is local and works without an AI service or internet connection. The supplied sheets contain 14 numbered exercises and 40 listed subparts.
+- The exercise bank is local and works without an AI service or internet connection. The supplied exercise sources contain 19 numbered exercises and 55 listed subparts.
 
 **Proof-checking limitation:** written proof text is not yet formally verified. The explanations are study solutions, while quiz questions are checked against explicit answer keys. The application does not label a student's free-form proof mathematically correct. Proof drafts are saved locally per exercise part and restored across restarts. The finite-example checker accepts a user-entered universe, topology, and subset; validates the topology axioms; and calculates open/closed sets, interior, closure, boundary, accumulation/isolated points, and Hausdorff status. It is exact for finite spaces of at most 10 points. It does not verify infinite-space claims or free-form proofs.
 
@@ -69,6 +72,15 @@ Run the test suite in the project environment and launch the application on Wind
 - Provides endpoint-aware affine interval images/preimages and branchwise evaluation for the course piecewise function in §1.18.
 - Includes a reusable proof-walkthrough library with elementwise derivations for the set laws, map identities, composition implications, inverse/preimage distinction, and the §1.18 piecewise interval example.
 - Scope: finite set/map checks and piecewise-affine real functions. The calculators do not constitute a general symbolic solver; the walkthroughs are general mathematical explanations.
+
+### Chapter 2 theorem and exercise completion (v0.17.0)
+
+- Adds the five course exercises 15.1–15.5 with all 15 subparts, study solutions, keyed quizzes, and a dedicated Chapter 2 filter in the exercise interface.
+- Adds finite generation of the topology induced by an arbitrary family and exposes it through the basis controller.
+- Adds a finite closed-family checker for unions and intersections, with empty-family conventions, exposed through the topology controller.
+- Adds general proof walkthroughs for arbitrary intersections and finite unions of closed sets, arbitrary generated topologies, rational density and separability of R, restriction continuity, interior, closure, isolated points, and metric-ball bases.
+- Adds usual-real-space derived-set examples for open intervals and finite subsets.
+- Scope: finite family checkers remain finite verifiers; general results are presented as proof walkthroughs rather than inferred from finite computation.
 
 ### Chapter 2 sequence and topology laboratory (v0.13.0)
 
