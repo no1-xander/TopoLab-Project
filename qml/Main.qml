@@ -190,7 +190,7 @@ ApplicationWindow {
                                 Rectangle { width: 6; height: 6; radius: 3; color: Palette.warning }
                             }
                             Text { text: "Set theory workspace"; color: Palette.textPrimary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); font.weight: Font.DemiBold }
-                            Text { text: "Finite set engine: connected"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11 }, appearanceController.uiScale)
+                            Text { text: "Finite set engine: connected"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale) }
                         }
                     }
                     Text {
@@ -372,8 +372,8 @@ ApplicationWindow {
                         anchors.leftMargin: 27
                         anchors.rightMargin: 27
                         Text { text: "READY"; color: Palette.success; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold; font.letterSpacing: 1 }
-                        Text { text: "·"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11 }, appearanceController.uiScale)
-                        Text { text: "Local session"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10 }, appearanceController.uiScale)
+                        Text { text: "·"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale) }
+                        Text { text: "Local session"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale) }
                         Item { Layout.fillWidth: true }
                         Text { text: "EXERCISE SHEETS N1–N2  /  COURSE PRACTICE"; color: "#8F7567"; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 0.7 }
                     }
