@@ -4,11 +4,11 @@ An interactive topology-learning laboratory built with Python, PySide6, and Qt Q
 
 ## Current development status
 
-**Version 0.8.0 — finite continuity and homeomorphism engine**
+**Version 0.9.0 — Chapter 1 identity and interval engines**
 
 The Proof Laboratory is now an Exercise & Quiz Laboratory containing all 14 exercises from the supplied Sheets N1 and N2, with part-by-part study explanations and an objectively keyed multiple-choice check for each exercise.
 
-The Set Toolkit, finite topological-space explorer, finite metric engine, and finite topological-map engine are implemented in Python modules. The course coverage register is maintained in docs/course_coverage.md.
+The Set Toolkit, finite topological-space explorer, finite metric engine, finite topological-map engine, and Chapter 1 identity/interval engines are implemented in Python modules. The course coverage register is maintained in docs/course_coverage.md.
 
 ### Exercise & Quiz Laboratory
 
@@ -54,6 +54,14 @@ python -m unittest discover -s tests -v
 \`\`\`
 
 Run the test suite in the project environment and launch the application on Windows to verify the Qt/QML runtime before treating a revision as locally verified.
+
+### Chapter 1 identity and real-interval engines (v0.9.0)
+
+- Verifies all 17 set-algebra and complement identities in §§1.10–1.11 on a supplied finite universe, returning exact left/right difference witnesses.
+- Verifies all 11 image/preimage identities and inclusions in §1.15, including finite indexed families and empty-family conventions.
+- Checks the four injectivity/surjectivity implications for composition in §1.17.
+- Provides endpoint-aware affine interval images/preimages and branchwise evaluation for the course piecewise function in §1.18.
+- Scope: finite set/map checks and piecewise-affine real functions. These tools do not constitute a general symbolic solver or a proof of the identities for arbitrary sets.
 
 ### Finite topological functions engine (v0.8.0)
 
