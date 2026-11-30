@@ -89,7 +89,10 @@ class CompactnessTests(unittest.TestCase):
 
     def test_subspace_compactness(self):
         self.assertTrue(is_compact_subspace(self.discrete, {"a", "c"}))
-        self.assertFalse(is_compact_subspace(self.indiscrete, {"a"}))
+        # A singleton subspace is discrete, hence Hausdorff and compact.
+        self.assertTrue(is_compact_subspace(self.indiscrete, {"a"}))
+        # The whole two-point indiscrete subspace is not Hausdorff.
+        self.assertFalse(is_compact_subspace(self.indiscrete, {"a", "b"}))
 
     def test_compact_subset_is_closed_in_hausdorff_space(self):
         self.assertTrue(compact_subset_is_closed(self.discrete, {"a", "b"}))
