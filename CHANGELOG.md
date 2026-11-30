@@ -2,6 +2,21 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
+## 0.19.0 — 2026-11-30
+
+### Added
+- Added `CompactnessController`, registered it with the Qt/QML application, and exposed finite Chapter 3 workflows.
+- Added the Compactness Laboratory page with finite-space classification, induced-subspace analysis, and finite-intersection-property checking.
+- Added controller regression tests, including the empty-family FIP convention and a singleton subspace of a non-Hausdorff ambient space.
+
+### Fixed
+- Synchronized `topolab.__version__` with `pyproject.toml` at 0.19.0.
+- Corrected the QML navigation metadata and included the new compactness page and service in the project manifest.
+
+### Scope and verification
+- The new page labels all computations as finite-instance checks. General compactness theorems remain in the proof library and are not presented as results established by finite enumeration.
+- CI verification for the integrated release is pending; Windows desktop smoke testing remains outstanding.
+
 ## 0.18.4 — 2026-11-30
 
 ### Fixed
