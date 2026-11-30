@@ -50,7 +50,7 @@ python main.py
 ## Run tests
 
 \`\`\`bash
-python -m pip install "pytest>=8,<9"
+python -m pip install -r requirements-dev.txt
 python -m pytest -q
 \`\`\`
 
