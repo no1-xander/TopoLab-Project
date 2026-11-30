@@ -5,34 +5,48 @@ Item {
     id: root
 
     property string label: "Continue"
+    property string iconName: ""
     property bool primary: false
     property bool compact: false
     property bool enabled: true
+    property int horizontalPadding: compact ? 15 : 20
     signal clicked()
 
-    implicitWidth: buttonText.implicitWidth + (compact ? 30 : 42)
+    implicitWidth: buttonContent.implicitWidth + horizontalPadding * 2
     implicitHeight: compact ? 38 : 46
-    opacity: enabled ? 1.0 : 0.5
+    opacity: enabled ? 1.0 : 0.48
 
     Rectangle {
         id: surface
         anchors.fill: parent
-        radius: 11
+        radius: Palette.radiusMedium
         color: root.primary
                ? (mouseArea.pressed ? Palette.terracotta : Palette.terracottaBright)
                : (mouseArea.containsMouse ? Palette.panelRaised : Palette.panel)
         border.width: root.primary ? 0 : 1
         border.color: Palette.border
-        scale: mouseArea.pressed ? 0.98 : 1.0
+        scale: mouseArea.pressed ? 0.985 : 1.0
 
-        Text {
-            id: buttonText
+        Row {
+            id: buttonContent
             anchors.centerIn: parent
-            text: root.label
-            color: Palette.textPrimary
-            font.family: Palette.uiFont
-            font.pixelSize: root.compact ? 12 : 14
-            font.weight: Font.DemiBold
+            spacing: 9
+
+            Icon {
+                name: root.iconName
+                iconSize: root.compact ? 14 : 17
+                visible: root.iconName.length > 0
+                anchors.verticalCenter: parent.verticalCenter
+            }
+
+            Text {
+                text: root.label
+                color: Palette.textPrimary
+                font.family: Palette.uiFont
+                font.pixelSize: root.compact ? 12 : 13
+                font.weight: Font.DemiBold
+                anchors.verticalCenter: parent.verticalCenter
+            }
         }
 
         Behavior on color { ColorAnimation { duration: 130 } }
