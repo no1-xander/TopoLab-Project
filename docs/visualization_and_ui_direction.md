@@ -17,7 +17,7 @@ The point layout is deterministic for a given ordering of the underlying set. A 
 
 ### Mathematical limitation
 
-The map is a schematic membership visualization. Point positions are layout coordinates only. Colored hulls indicate which finite points belong to the selected set; they do not define a metric, a geometric topology, or metric neighborhoods. This distinction is displayed in the application itself.
+The map is a schematic membership visualization. Point positions are layout coordinates only. Individual highlighted point markers indicate exactly which finite points belong to the selected set; they do not define a metric, a geometric topology, or metric neighborhoods. This distinction is displayed in the application itself.
 
 For general topological spaces, openness is defined by membership in the topology, not by whether a drawn region looks geometrically open. Metric-neighborhood visuals should only be added in a metric-specific context where the metric is explicitly available.
 
