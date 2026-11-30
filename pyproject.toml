@@ -1,6 +1,6 @@
 [project]
 name = "topolab"
-version = "0.22.2"
+version = "0.22.3"
 description = "An interactive laboratory for introductory topology"
 readme = "README.md"
 requires-python = ">=3.10"
