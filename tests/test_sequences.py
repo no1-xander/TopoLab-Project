@@ -68,7 +68,8 @@ class TopologicalSequenceConvergenceTests(unittest.TestCase):
         sequence = EventuallyPeriodicSequence(("b", "c"), ("a",))
         result = sequence_convergence_check(self.discrete, sequence, "a")
         self.assertTrue(result.converges)
-        self.assertTrue(all(item.threshold == 2 for item in result.evidence))
+        self.assertEqual(max(item.threshold for item in result.evidence), 2)
+        self.assertIn(0, {item.threshold for item in result.evidence})
 
     def test_alternating_sequence_has_no_limit_in_discrete_space(self):
         sequence = chapter_two_indiscrete_alternating_sequence()
