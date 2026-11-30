@@ -4,11 +4,11 @@ An interactive topology-learning laboratory built with Python, PySide6, and Qt Q
 
 ## Current development status
 
-**Version 0.15.0 — Chapter 1 proofs and Chapter 2 topology laboratory**
+**Version 0.16.0 — Chapter 1 proofs and Chapter 2 metric theorem laboratory**
 
 The Proof Laboratory is now an Exercise & Quiz Laboratory containing all 14 exercises from the supplied Sheets N1 and N2, with part-by-part study explanations and an objectively keyed multiple-choice check for each exercise.
 
-The Set Toolkit, finite topological-space explorer, finite metric engine, finite topological-map engine, and Chapter 1 identity/interval engines are implemented in Python modules. The course coverage register is maintained in docs/course_coverage.md.
+The Set Toolkit, finite topological-space explorer, finite metric engine, finite topological-map engine, and Chapter 1 identity/interval engines are implemented in Python modules. The course coverage register is maintained in docs/course_coverage.md.\n\n- Checks uniform continuity of finite metric maps by constructing a global δ witness for each requested ε, including the exact finite example from Definition 8.7 / Example 8.8.\n- Finds a smallest dense subset of a finite topological space and records the course criterion for separability of a discrete space.\n- Calculates d₁ and d∞ on vectors, verifies d∞≤d₁≤n·d∞, and provides the general proof that these metrics induce the same topology and convergent sequences on Rⁿ.
 
 ### Exercise & Quiz Laboratory
 
