@@ -163,8 +163,16 @@ Item {
                 var ring = memberships.length - k - 1
                 var rx = labelWidth / 2 + 17 + ring * 7
                 var ry = 17 + ring * 5
+                var cx = positions[i].x
+                var cy = positions[i].y
+                var kappa = 0.5522848
                 ctx.beginPath()
-                ctx.ellipse(positions[i].x, positions[i].y, rx, ry, 0, 0, Math.PI * 2)
+                ctx.moveTo(cx - rx, cy)
+                ctx.bezierCurveTo(cx - rx, cy - kappa * ry, cx - kappa * rx, cy - ry, cx, cy - ry)
+                ctx.bezierCurveTo(cx + kappa * rx, cy - ry, cx + rx, cy - kappa * ry, cx + rx, cy)
+                ctx.bezierCurveTo(cx + rx, cy + kappa * ry, cx + kappa * rx, cy + ry, cx, cy + ry)
+                ctx.bezierCurveTo(cx - kappa * rx, cy + ry, cx - rx, cy + kappa * ry, cx - rx, cy)
+                ctx.closePath()
                 ctx.lineWidth = 2.3
                 ctx.strokeStyle = memberships[k].color
                 ctx.globalAlpha = 0.9
