@@ -2,6 +2,19 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
+## 0.22.3 — 2026-12-01
+
+### Fixed
+- Space Explorer clears dependent results whenever the underlying set, topology, subset, or selected point changes, preventing stale calculations from being mistaken for current results.
+- Guarded optional controller result lists and normalized validation-error visibility to a real Boolean.
+- Removed anchors from layout-managed nested columns in Space Explorer and the topology diagram.
+- Compactness, Metric, Set Toolkit, and the finite-example checker clear old results when their input data changes; Compactness result visibility bindings now evaluate to explicit Booleans.
+- Reworked the topology map to mark only actual member points instead of filling convex envelopes that could visually include non-members. Duplicate open and closed layers are suppressed, and the explanatory note now describes the marker encoding.
+- Added an in-app recovery panel and accurate page-load status when a workspace fails to load; corrected the engine-status indicator and updated the course footer.
+
+### Verification
+- Static source review of all seven pages and nine shared QML components, plus icon/asset reference checks. The Python regression workflow is separate from Windows QML runtime and visual verification. No executable rebuild is included.
+
 ## 0.22.2 — 2026-12-01
 
 ### Fixed
