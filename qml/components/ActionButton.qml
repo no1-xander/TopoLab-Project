@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
 import "."
@@ -11,7 +12,8 @@ Item {
     property bool primary: false
     property bool compact: false
     property string tooltip: ""
-    property bool enabled: true
+    // Use Item's inherited enabled property so callers can disable this control
+    // without shadowing Qt Quick's built-in property.
     property int horizontalPadding: compact ? 15 : 20
     signal clicked()
 
