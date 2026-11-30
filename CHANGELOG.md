@@ -8,7 +8,15 @@ All notable TopoLab changes are recorded here. Versions follow major.minor.patch
 - The QML sidebar version label now reads the Qt application version instead of displaying a stale hard-coded 0.7.0 value.
 
 ### Verification scope
-- CI verification is pending.
+- GitHub Actions passed: 323 tests on the 0.18.4 release commit.
+
+## 0.18.5 — 2026-11-30
+
+### Documentation
+- Updated the Engine Audit and course coverage register with the corrected compactness behavior, empty metric-space support, current release, and 323-test CI result.
+
+### Verification scope
+- Documentation synchronization only; the underlying corrections were verified in 0.18.4.
 
 ## 0.18.3 — 2026-11-30
 
