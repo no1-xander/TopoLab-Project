@@ -39,7 +39,7 @@ Item {
                 padding: Palette.cardPadding
 
                 ColumnLayout {
-                    anchors.fill: parent
+                    Layout.fillWidth: true
                     spacing: 10
 
                     Text {
@@ -81,6 +81,13 @@ Item {
                         onActiveFocusChanged: {
                             if (activeFocus)
                                 mathPad.targetField = universeInput
+                        }
+
+                        onTextChanged: {
+                            root.validationResult = ({})
+                            root.analysisResult = ({})
+                            root.pointResult = ({})
+                            root.hausdorffResult = ({})
                         }
                     }
 
@@ -153,6 +160,13 @@ Item {
                             if (activeFocus)
                                 mathPad.targetField = topologyInput
                         }
+
+                        onTextChanged: {
+                            root.validationResult = ({})
+                            root.analysisResult = ({})
+                            root.pointResult = ({})
+                            root.hausdorffResult = ({})
+                        }
                     }
 
                     Button {
@@ -209,8 +223,7 @@ Item {
 
                     Text {
                         Layout.fillWidth: true
-                        visible: validationResult.errors
-                                 && validationResult.errors.length > 0
+                        visible: (validationResult.errors || []).length > 0
 
                         text: validationResult.errors
                               ? validationResult.errors.join("\n")
@@ -272,6 +285,8 @@ Item {
                             if (activeFocus)
                                 mathPad.targetField = subsetInput
                         }
+
+                        onTextChanged: root.analysisResult = ({})
                     }
 
                     Button {
@@ -454,6 +469,8 @@ Item {
                             if (activeFocus)
                                 mathPad.targetField = pointInput
                         }
+
+                        onTextChanged: root.pointResult = ({})
                     }
 
                     Button {
@@ -495,7 +512,7 @@ Item {
                         visible: root.pointResult.ok === true
 
                         text: "Neighborhoods of " + root.pointResult.point +
-                              ":\n" + root.pointResult.neighborhoods.join("\n")
+                              ":\n" + (root.pointResult.neighborhoods || []).join("\n")
 
                         color: Palette.success
                         font.family: Palette.uiFont
