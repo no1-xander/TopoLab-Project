@@ -4,9 +4,9 @@ An interactive topology-learning laboratory built with Python, PySide6, and Qt Q
 
 ## Current development status
 
-**Version 0.17.0 — Chapter 2 theorem and exercise completion**
+**Version 0.18.0 — Chapter 3 compactness theorem laboratory**
 
-The Proof Laboratory is now an Exercise & Quiz Laboratory containing all 19 exercises from Sheet N1, Sheet N2, and the Chapter 2 course exercise section, with part-by-part study explanations and an objectively keyed multiple-choice check for each exercise.
+The Proof Laboratory is now an Exercise & Quiz Laboratory containing all 29 exercises from Sheet N1, Sheet N2, and Chapters 2–3, with part-by-part study explanations and an objectively keyed multiple-choice check for each exercise.
 
 The Set Toolkit, finite topological-space explorer, finite metric engine, finite topological-map engine, and Chapter 1 identity/interval engines are implemented in Python modules. The course coverage register is maintained in docs/course_coverage.md.
 
@@ -15,17 +15,20 @@ The Set Toolkit, finite topological-space explorer, finite metric engine, finite
 - Generates the smallest topology containing an arbitrary finite family, and checks finite families of closed sets under unions and intersections.
 - Includes general proof walkthroughs for arbitrary intersections and finite unions of closed sets, generated topologies, restriction of continuous maps, interior, closure, isolated points, and metric-ball bases.
 - Includes symbolic derived-set examples for open intervals and finite subsets of R.
+- Adds general Chapter 3 proof walkthroughs for the finite-intersection property, compact-subspace preservation, compact subsets of Hausdorff spaces, Theorem 3.13, finite products, Heine–Borel, the extreme value theorem, Heine–Cantor, and local compactness.
+- Classifies the six real-line examples from Chapter 3, demonstrates the distinction between compactness and open-cover compactness, and records the source examples of locally compact spaces.
+- Constructs finite max-product metrics and checks finite continuous-image, intersection, homeomorphism, and local-compactness results.
 - Calculates d₁ and d∞ on vectors, verifies d∞≤d₁≤n·d∞, and provides the general proof that these metrics induce the same topology and convergent sequences on Rⁿ.
 
 ### Exercise & Quiz Laboratory
 
-- Browse all 10 exercises from Sheet N1, all 4 exercises from Sheet N2, and all 5 Chapter 2 exercises (15.1–15.5).
+- Browse all 10 exercises from Sheet N1, all 4 exercises from Sheet N2, and all 5 Chapter 2 exercises (15.1–15.5), and all 10 Chapter 3 §3.7 exercises.
 - Read each original exercise statement and every listed sub-question.
 - Study concise solution explanations for each part.
-- Switch to quiz mode and answer a separate multiple-choice question for each of the 55 supplied subquestions.
+- Switch to quiz mode and answer a separate multiple-choice question for each of the 65 supplied subquestions.
 - Receive immediate correction and a specific explanation, including the right option after a mistake.
 - Track per-subquestion attempts and correct answers across sessions.
-- The exercise bank is local and works without an AI service or internet connection. The supplied exercise sources contain 19 numbered exercises and 55 listed subparts.
+- The exercise bank is local and works without an AI service or internet connection. The supplied exercise sources contain 29 numbered exercises and 65 listed subparts.
 
 **Proof-checking limitation:** written proof text is not yet formally verified. The explanations are study solutions, while quiz questions are checked against explicit answer keys. The application does not label a student's free-form proof mathematically correct. Proof drafts are saved locally per exercise part and restored across restarts. The finite-example checker accepts a user-entered universe, topology, and subset; validates the topology axioms; and calculates open/closed sets, interior, closure, boundary, accumulation/isolated points, and Hausdorff status. It is exact for finite spaces of at most 10 points. It does not verify infinite-space claims or free-form proofs.
 
@@ -72,6 +75,14 @@ Run the test suite in the project environment and launch the application on Wind
 - Provides endpoint-aware affine interval images/preimages and branchwise evaluation for the course piecewise function in §1.18.
 - Includes a reusable proof-walkthrough library with elementwise derivations for the set laws, map identities, composition implications, inverse/preimage distinction, and the §1.18 piecewise interval example.
 - Scope: finite set/map checks and piecewise-affine real functions. The calculators do not constitute a general symbolic solver; the walkthroughs are general mathematical explanations.
+
+### Chapter 3 compactness theorem laboratory (v0.18.0)
+
+- Adds the Chapter 3 proof library for compactness, FIP, preservation results, sequential compactness, product compactness, Heine–Borel, extreme values, Heine–Cantor, and local compactness.
+- Adds symbolic classifications for the six Heine–Borel examples, open-cover compactness distinctions, local compactness examples, the source extreme-value example, and closed boxes.
+- Adds a finite max-product metric, finite compactness criteria, finite continuous-image/intersection/homeomorphism checkers, and compact-neighborhood witnesses.
+- Adds all ten §3.7 exercises with study explanations, keyed quizzes, and a dedicated Chapter 3 filter.
+- Scope: general theorem explanations are kept separate from finite checkers; finite computations do not claim to decide arbitrary infinite-space compactness.
 
 ### Chapter 2 theorem and exercise completion (v0.17.0)
 
