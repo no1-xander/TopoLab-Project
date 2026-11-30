@@ -35,6 +35,6 @@ Item {
         text: "Formula could not be rendered"
         color: Palette.warning
         font.family: Palette.uiFont
-        font.pixelSize: 11
+        font.pixelSize: Palette.scaled(11)
     }
 }
