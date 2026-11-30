@@ -4,7 +4,7 @@ An interactive topology-learning laboratory built with Python, PySide6, and Qt Q
 
 ## Current development status
 
-**Version 0.8.0 — finite continuity and homeomorphism engine (milestone branch)**
+**Version 0.8.0 — finite continuity and homeomorphism engine**
 
 The Proof Laboratory is now an Exercise & Quiz Laboratory containing all 14 exercises from the supplied Sheets N1 and N2, with part-by-part study explanations and an objectively keyed multiple-choice check for each exercise.
 
