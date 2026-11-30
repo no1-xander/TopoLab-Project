@@ -81,7 +81,7 @@ Item {
                 text: "MATHPAD"
                 color: Palette.textPrimary
                 font.family: Palette.uiFont
-                font.pixelSize: Palette.scaled(12)
+                font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                 font.weight: Font.Bold
                 font.letterSpacing: 1.2
             }
@@ -93,7 +93,7 @@ Item {
             Text {
                 text: "MATHEMATICAL INPUT"
                 color: Palette.textSecondary
-                font.pixelSize: Palette.scaled(10)
+                font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                 font.letterSpacing: 0.8
             }
         }
@@ -124,7 +124,7 @@ Item {
                                ? Palette.parchment
                                : Palette.textSecondary
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(12)
+                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                         font.weight: Font.DemiBold
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
@@ -166,7 +166,7 @@ Item {
                         text: parent.text
                         color: Palette.textPrimary
                         font.family: Palette.displayFont
-                        font.pixelSize: Palette.scaled(19)
+                        font.pixelSize: Palette.scaled(19, appearanceController.uiScale)
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }
@@ -190,7 +190,7 @@ Item {
                   : "Choose a symbol to insert it at the cursor."
             color: Palette.textSecondary
             font.family: Palette.uiFont
-            font.pixelSize: Palette.scaled(11)
+            font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
             wrapMode: Text.WordWrap
         }
     }
