@@ -134,7 +134,7 @@ def neighborhoods(
 def is_accumulation_point(
     space: FiniteTopologicalSpace,
     subset: FiniteSet,
-    point: str
+    point: Hashable
 ) -> bool:
     """
     Check whether every neighborhood of point
