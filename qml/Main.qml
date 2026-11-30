@@ -10,7 +10,7 @@ ApplicationWindow {
     visible: true
     width: 1440
     height: 920
-    minimumWidth: 1080
+    minimumWidth: 980
     minimumHeight: 700
     title: "TopoLab — Interactive Topology Laboratory"
     color: Palette.canvas
@@ -103,7 +103,7 @@ ApplicationWindow {
                         Layout.bottomMargin: 9
                     }
 
-                    NavItem { Layout.fillWidth: true; label: "Overview"; glyph: "⌂"; active: window.activePage === 0; onActivated: window.activePage = 0 }
+                    NavItem { Layout.fillWidth: true; label: "Overview"; iconName: "home"; active: window.activePage === 0; onActivated: window.activePage = 0 }
 
                     Text {
                         text: "MATHEMATICAL TOOLS"
@@ -116,12 +116,12 @@ ApplicationWindow {
                         Layout.bottomMargin: 9
                     }
 
-                    NavItem { Layout.fillWidth: true; label: "Space explorer"; glyph: "◎"; active: window.activePage === 1; onActivated: window.activePage = 1 }
-                    NavItem { Layout.fillWidth: true; label: "Basis laboratory"; glyph: "⊆"; active: window.activePage === 5; onActivated: window.activePage = 5 }
-                    NavItem { Layout.fillWidth: true; label: "Set toolkit"; glyph: "∪"; active: window.activePage === 2; onActivated: window.activePage = 2 }
-                    NavItem { Layout.fillWidth: true; label: "Exercise & quiz"; glyph: "∴"; active: window.activePage === 3; onActivated: window.activePage = 3 }
-                    NavItem { Layout.fillWidth: true; label: "Metric laboratory"; glyph: "⊙"; active: window.activePage === 4; onActivated: window.activePage = 4 }
-                    NavItem { Layout.fillWidth: true; label: "Compactness laboratory"; glyph: "◉"; active: window.activePage === 6; onActivated: window.activePage = 6 }
+                    NavItem { Layout.fillWidth: true; label: "Space explorer"; iconName: "network"; active: window.activePage === 1; onActivated: window.activePage = 1 }
+                    NavItem { Layout.fillWidth: true; label: "Basis laboratory"; iconName: "grid"; active: window.activePage === 5; onActivated: window.activePage = 5 }
+                    NavItem { Layout.fillWidth: true; label: "Set toolkit"; iconName: "layers"; active: window.activePage === 2; onActivated: window.activePage = 2 }
+                    NavItem { Layout.fillWidth: true; label: "Exercise & quiz"; iconName: "book-open"; active: window.activePage === 3; onActivated: window.activePage = 3 }
+                    NavItem { Layout.fillWidth: true; label: "Metric laboratory"; iconName: "ruler"; active: window.activePage === 4; onActivated: window.activePage = 4 }
+                    NavItem { Layout.fillWidth: true; label: "Compactness laboratory"; iconName: "compass"; active: window.activePage === 6; onActivated: window.activePage = 6 }
 
                     Item { Layout.fillHeight: true }
 
@@ -211,7 +211,7 @@ ApplicationWindow {
                                 anchors.fill: parent
                                 anchors.leftMargin: 10
                                 anchors.rightMargin: 10
-                                Text { text: "⌕"; color: Palette.textSecondary; font.pixelSize: 19 }
+                                Icon { name: "search"; iconSize: 16; iconOpacity: 0.75 }
                                 Text { text: "Search workspace"; color: "#90796C"; font.pixelSize: 12; Layout.fillWidth: true }
                                 Text { text: "⌘ K"; color: "#90796C"; font.pixelSize: 10 }
                             }
@@ -221,7 +221,7 @@ ApplicationWindow {
                             width: 35; height: 35; radius: 11
                             color: Palette.panelRaised
                             border.color: Palette.border; border.width: 1
-                            Text { anchors.centerIn: parent; text: "?"; color: Palette.parchmentMuted; font.pixelSize: 16; font.weight: Font.DemiBold }
+                            Icon { anchors.centerIn: parent; name: "help-circle"; iconSize: 17; iconOpacity: 0.85 }
                         }
                     }
 
@@ -240,6 +240,15 @@ ApplicationWindow {
                     Layout.margins: 25
                     source: window.pageFiles[window.activePage]
                     asynchronous: false
+                }
+
+                Connections {
+                    target: pageLoader.item
+                    ignoreUnknownSignals: true
+                    function onNavigateRequested(pageIndex) {
+                        if (pageIndex >= 0 && pageIndex < window.pageFiles.length)
+                            window.activePage = pageIndex
+                    }
                 }
 
                 Rectangle {
