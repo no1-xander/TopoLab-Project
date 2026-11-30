@@ -2,6 +2,18 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
+## 0.18.0 — 2026-11-30
+
+### Added
+- General Chapter 3 proof walkthroughs for the finite-intersection property, closed subspaces, compact subsets of Hausdorff spaces, continuous images, finite unions and intersections, homeomorphism invariance, Theorem 3.13, total boundedness, finite products, Heine–Borel, extreme values, Heine–Cantor, and local compactness.
+- Symbolic classifications for the six real-line examples, compactness/open-cover-compactness counterexamples, local compactness examples, the extreme-value example, and closed boxes.
+- Finite max-product metric construction and finite checkers for continuous images, finite intersections, homeomorphism invariance, and compact neighborhoods.
+- All ten Chapter 3 §3.7 exercises with study explanations, keyed quizzes, and a dedicated exercise filter.
+
+### Verification scope
+- Theorem proofs are presented as general mathematical walkthroughs. Finite checkers verify only explicitly supplied finite spaces and maps; symbolic examples do not enumerate infinite spaces.
+
+
 ## 0.17.0 — 2026-11-30
 
 ### Added
