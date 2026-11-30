@@ -27,7 +27,10 @@ var danger = "#E18B7B"
 var uiFont = "Plus Jakarta Sans"
 var displayFont = "Newsreader"
 
-// Shared type scale in QML pixels.
+// Shared type scale in QML pixels. The user can adjust it from the toolbar.
+var uiScale = 1.0
+function scaled(value) { return Math.max(8, Math.round(value * uiScale)) }
+
 var labelSize = 10
 var bodySize = 13
 var bodyLargeSize = 15
