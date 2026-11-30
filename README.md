@@ -6,7 +6,7 @@ An interactive topology-learning laboratory built with Python, PySide6, and Qt Q
 
 **Version 0.17.0 — Chapter 2 theorem and exercise completion**
 
-The Proof Laboratory is now an Exercise & Quiz Laboratory containing all 14 exercises from the supplied Sheets N1 and N2, with part-by-part study explanations and an objectively keyed multiple-choice check for each exercise.
+The Proof Laboratory is now an Exercise & Quiz Laboratory containing all 19 exercises from Sheet N1, Sheet N2, and the Chapter 2 course exercise section, with part-by-part study explanations and an objectively keyed multiple-choice check for each exercise.
 
 The Set Toolkit, finite topological-space explorer, finite metric engine, finite topological-map engine, and Chapter 1 identity/interval engines are implemented in Python modules. The course coverage register is maintained in docs/course_coverage.md.
 
@@ -22,7 +22,7 @@ The Set Toolkit, finite topological-space explorer, finite metric engine, finite
 - Browse all 10 exercises from Sheet N1, all 4 exercises from Sheet N2, and all 5 Chapter 2 exercises (15.1–15.5).
 - Read each original exercise statement and every listed sub-question.
 - Study concise solution explanations for each part.
-- Switch to quiz mode and answer a separate multiple-choice question for each of the 40 supplied subquestions.
+- Switch to quiz mode and answer a separate multiple-choice question for each of the 55 supplied subquestions.
 - Receive immediate correction and a specific explanation, including the right option after a mistake.
 - Track per-subquestion attempts and correct answers across sessions.
 - The exercise bank is local and works without an AI service or internet connection. The supplied exercise sources contain 19 numbered exercises and 55 listed subparts.
