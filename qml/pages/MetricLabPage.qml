@@ -45,7 +45,7 @@ Item {
                         text: "01 / UNDERLYING SET"
                         color: Palette.cyan
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
                     }
@@ -61,7 +61,7 @@ Item {
                         text: "02 / DISTANCE TABLE"
                         color: Palette.cyan
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
                     }
@@ -70,7 +70,7 @@ Item {
                         text: "Enter every ordered pair exactly once, one per line: x, y, d(x,y). The table must include both d(x,y) and d(y,x)."
                         color: Palette.textSecondary
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(12)
+                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                     TextArea {
@@ -82,7 +82,7 @@ Item {
                         wrapMode: TextEdit.NoWrap
                         color: Palette.textPrimary
                         font.family: "Consolas"
-                        font.pixelSize: Palette.scaled(13)
+                        font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
                         background: Rectangle {
                             color: Palette.sidebar
                             radius: 9
@@ -102,7 +102,7 @@ Item {
                                 text: "BALL CENTRE"
                                 color: Palette.textSecondary
                                 font.family: Palette.uiFont
-                                font.pixelSize: Palette.scaled(10)
+                                font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                                 font.weight: Font.Bold
                             }
                             TextField {
@@ -119,7 +119,7 @@ Item {
                                 text: "RADIUS r > 0"
                                 color: Palette.textSecondary
                                 font.family: Palette.uiFont
-                                font.pixelSize: Palette.scaled(10)
+                                font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                                 font.weight: Font.Bold
                             }
                             TextField {
@@ -163,7 +163,7 @@ Item {
                         text: "03 / AXIOM VERIFICATION"
                         color: Palette.cyan
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
                     }
@@ -172,7 +172,7 @@ Item {
                         text: root.metricResult.message || "Run the verification to inspect the result."
                         color: root.metricResult.ok ? Palette.success : Palette.textSecondary
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(13)
+                        font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                     Text {
@@ -181,7 +181,7 @@ Item {
                         text: (root.metricResult.errors || []).join("\n")
                         color: Palette.warning
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(12)
+                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                     Text {
@@ -192,7 +192,7 @@ Item {
                               + "    M3 checks: " + root.metricResult.triangleChecks
                         color: Palette.textSecondary
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                     }
                 }
             }
@@ -207,7 +207,7 @@ Item {
                         text: "04 / METRIC BALLS"
                         color: Palette.cyan
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
                     }
@@ -216,14 +216,14 @@ Item {
                         spacing: 12
                         ColumnLayout {
                             Layout.fillWidth: true
-                            Text { text: "OPEN BALL"; color: Palette.textSecondary; font.family: Palette.uiFont; font.pixelSize: Palette.scaled(10); font.weight: Font.Bold }
-                            Text { text: root.metricResult.openBall || "—"; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.scaled(18 })
+                            Text { text: "OPEN BALL"; color: Palette.textSecondary; font.family: Palette.uiFont; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
+                            Text { text: root.metricResult.openBall || "—"; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.scaled(18 }, appearanceController.uiScale)
                             MathFormula { Layout.fillWidth: true; Layout.preferredHeight: 32; expression: "d(x,y)<r"; pointSize: 16 }
                         }
                         ColumnLayout {
                             Layout.fillWidth: true
-                            Text { text: "CLOSED BALL"; color: Palette.textSecondary; font.family: Palette.uiFont; font.pixelSize: Palette.scaled(10); font.weight: Font.Bold }
-                            Text { text: root.metricResult.closedBall || "—"; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.scaled(18 })
+                            Text { text: "CLOSED BALL"; color: Palette.textSecondary; font.family: Palette.uiFont; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
+                            Text { text: root.metricResult.closedBall || "—"; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.scaled(18 }, appearanceController.uiScale)
                             MathFormula { Layout.fillWidth: true; Layout.preferredHeight: 32; expression: "d(x,y)\\leq r"; pointSize: 16 }
                         }
                     }
@@ -240,7 +240,7 @@ Item {
                         text: "05 / INDUCED METRIC TOPOLOGY"
                         color: Palette.cyan
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
                     }
@@ -250,7 +250,7 @@ Item {
                         text: "For a finite metric space, each singleton is open. Therefore the induced metric topology is the discrete topology P(X)."
                         color: Palette.textSecondary
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(12)
+                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                     Repeater {
@@ -261,7 +261,7 @@ Item {
                             text: modelData
                             color: Palette.textPrimary
                             font.family: Palette.displayFont
-                            font.pixelSize: Palette.scaled(14)
+                            font.pixelSize: Palette.scaled(14, appearanceController.uiScale)
                         }
                     }
                     Text {
@@ -270,7 +270,7 @@ Item {
                         text: root.metricResult.epsilonNetNote || ""
                         color: Palette.success
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(12)
+                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                 }
