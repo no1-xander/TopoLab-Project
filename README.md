@@ -4,9 +4,13 @@ An interactive topology-learning laboratory built with Python, PySide6, and Qt Q
 
 ## Current development status
 
-**Version 0.18.1 — Engine audit and verification phase**
+**Version 0.20.0 — Dashboard and finite-space visualization milestone**
 
 The current technical review is documented in [docs/engine_audit.md](docs/engine_audit.md); course-by-course implementation status remains in [docs/course_coverage.md](docs/course_coverage.md).
+
+The Overview page is now a workspace dashboard with direct actions for every laboratory. Space Explorer includes a finite-space topology map that highlights selected subsets, interior, closure, boundary, open sets, and their closed complements. The map is a schematic membership view: point positions are layout-only and do not represent metric neighborhoods or define openness geometrically. The interface uses a bundled local SVG icon collection and shared spacing tokens. See [docs/visualization_and_ui_direction.md](docs/visualization_and_ui_direction.md).
+
+**Important:** this UI milestone is committed but still requires a fresh Windows QML launch and standalone rebuild before release.
 
 The Proof Laboratory is now an Exercise & Quiz Laboratory containing all 29 exercises from Sheet N1, Sheet N2, and Chapters 2–3, with part-by-part study explanations and an objectively keyed multiple-choice check for each exercise.
 
