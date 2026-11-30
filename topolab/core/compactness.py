@@ -7,10 +7,13 @@ infinite spaces from finite input.
 """
 from dataclasses import dataclass
 from itertools import combinations
+from collections.abc import Hashable, Mapping
 from typing import Iterable
 
 from .finite_spaces import FiniteSet, FiniteTopologicalSpace
 from .operators import is_closed, is_hausdorff
+from .functions import continuity_check, is_homeomorphism
+from .sets import image
 
 
 @dataclass(frozen=True)
@@ -162,3 +165,133 @@ def finite_union_is_compact(
     if not union.issubset(space.universe):
         raise ValueError("Every subset in the union must be contained in X.")
     return is_compact_subspace(space, union)
+
+
+@dataclass(frozen=True)
+class ContinuousImageCompactnessCheck:
+    is_continuous: bool
+    image: frozenset
+    image_open_cover_compact: bool
+    target_is_hausdorff: bool
+    image_is_compact: bool
+
+
+def continuous_image_compactness_check(
+    domain: FiniteTopologicalSpace,
+    codomain: FiniteTopologicalSpace,
+    mapping: Mapping,
+    subset: Iterable | None = None,
+) -> ContinuousImageCompactnessCheck:
+    """Finite-instance checker for the continuous-image compactness theorem."""
+    _require_topology(domain)
+    _require_topology(codomain)
+    continuity = continuity_check(domain, codomain, mapping)
+    if not continuity.is_continuous:
+        raise ValueError("The map must be continuous on the whole domain.")
+    selected = domain.universe if subset is None else frozenset(subset)
+    if not selected.issubset(domain.universe):
+        raise ValueError("The selected compact subset must lie in the domain.")
+    selected_image = image(mapping, selected)
+    target_hausdorff = is_hausdorff(codomain)
+    return ContinuousImageCompactnessCheck(
+        True, selected_image, True, target_hausdorff,
+        is_compact_subspace(codomain, selected_image) if target_hausdorff else False,
+    )
+
+
+def finite_intersection_is_compact(
+    space: FiniteTopologicalSpace,
+    subsets: Iterable[Iterable],
+) -> frozenset:
+    """Check the nonempty finite-intersection compactness result in a Hausdorff space."""
+    _require_topology(space)
+    if not is_hausdorff(space):
+        raise ValueError("The compact-intersection result requires a Hausdorff ambient space.")
+    members = tuple(frozenset(item) for item in subsets)
+    if any(not item.issubset(space.universe) for item in members):
+        raise ValueError("Every compact subset must be contained in X.")
+    intersection = (
+        frozenset.intersection(*members) if members
+        else space.universe
+    )
+    if not intersection:
+        raise ValueError("The course remark assumes the intersection is nonempty.")
+    if not is_compact_subspace(space, intersection):
+        raise RuntimeError("The finite Hausdorff compact-intersection conclusion failed.")
+    return intersection
+
+
+def compactness_preserved_by_homeomorphism(
+    domain: FiniteTopologicalSpace,
+    codomain: FiniteTopologicalSpace,
+    mapping: Mapping,
+) -> tuple[bool, bool]:
+    """Return compactness of both spaces after verifying a finite homeomorphism."""
+    _require_topology(domain)
+    _require_topology(codomain)
+    if not is_homeomorphism(domain, codomain, mapping):
+        raise ValueError("The supplied map must be a homeomorphism.")
+    return is_compact(domain), is_compact(codomain)
+
+
+def closed_subset_compact_in_compact_space(
+    space: FiniteTopologicalSpace,
+    subset: Iterable,
+) -> bool:
+    """Check the closed-subset corollary, requiring a compact ambient space."""
+    _require_topology(space)
+    if not is_compact(space):
+        raise ValueError("The ambient space must be compact.")
+    selected = frozenset(subset)
+    if not selected.issubset(space.universe):
+        raise ValueError("The selected subset must be contained in X.")
+    if not is_closed(space, selected):
+        raise ValueError("The selected subset must be closed in X.")
+    return is_compact_subspace(space, selected)
+
+
+@dataclass(frozen=True)
+class LocalCompactnessWitness:
+    point: Hashable
+    open_neighborhood: frozenset
+    compact_neighborhood: frozenset
+
+
+@dataclass(frozen=True)
+class FiniteLocalCompactnessCheck:
+    is_locally_compact: bool
+    witnesses: tuple[LocalCompactnessWitness, ...]
+    points_without_witnesses: frozenset
+
+
+def finite_local_compactness_check(
+    space: FiniteTopologicalSpace,
+) -> FiniteLocalCompactnessCheck:
+    """Find compact-neighborhood witnesses for every point of a finite space."""
+    _require_topology(space)
+    points = tuple(space.universe)
+    all_subsets = tuple(
+        frozenset(selection)
+        for size in range(len(points) + 1)
+        for selection in combinations(points, size)
+    )
+    witnesses = []
+    missing = set()
+    for point in points:
+        found = None
+        for compact_set in all_subsets:
+            if point not in compact_set or not is_compact_subspace(space, compact_set):
+                continue
+            for open_set in space.open_sets:
+                if point in open_set and open_set.issubset(compact_set):
+                    found = LocalCompactnessWitness(point, open_set, compact_set)
+                    break
+            if found is not None:
+                break
+        if found is None:
+            missing.add(point)
+        else:
+            witnesses.append(found)
+    return FiniteLocalCompactnessCheck(
+        not missing, tuple(witnesses), frozenset(missing)
+    )
