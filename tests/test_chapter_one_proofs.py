@@ -25,7 +25,7 @@ class ChapterOneProofLibraryTests(unittest.TestCase):
 
     def test_section_filter_preserves_course_structure(self):
         set_laws = available_proof_walkthroughs("§1.10")
-        self.assertEqual(len(set_laws), 8)
+        self.assertEqual(len(set_laws), 10)
         self.assertTrue(all(proof.section == "§1.10" for proof in set_laws))
 
     def test_de_morgan_proof_uses_complement_definition(self):
