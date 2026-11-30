@@ -1,6 +1,6 @@
 [project]
 name = "topolab"
-version = "0.18.5"
+version = "0.19.0"
 description = "An interactive laboratory for introductory topology"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -12,7 +12,7 @@ files = [
     "topolab/app.py",
     "topolab/services/math_renderer.py",
     "topolab/services/set_controller.py",
-    "topolab/services/metric_controller.py",
+    "topolab/services/metric_controller.py",\n    "topolab/services/compactness_controller.py",
     "topolab/services/exercise_controller.py",
     "topolab/services/draft_store.py",
     "topolab/data/exercise_bank.py",
@@ -36,7 +36,7 @@ files = [
     "topolab/core/metric_equivalence.py",
     "topolab/core/map_laws.py",
     "topolab/core/interval_functions.py",
-    "qml/Main.qml",
+    "qml/Main.qml",\n    "qml/pages/CompactnessLabPage.qml",
     "qml/theme/Palette.js",
     "qml/components/MathFormula.qml",
 ]
