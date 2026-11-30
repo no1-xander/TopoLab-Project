@@ -1,6 +1,6 @@
 [project]
 name = "topolab"
-version = "0.21.0"
+version = "0.22.0"
 description = "An interactive laboratory for introductory topology"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -15,6 +15,7 @@ files = [
     "topolab/services/metric_controller.py",
     "topolab/services/compactness_controller.py",
     "topolab/services/navigation_controller.py",
+    "topolab/services/appearance_controller.py",
     "topolab/services/exercise_controller.py",
     "topolab/services/draft_store.py",
     "topolab/data/exercise_bank.py",
