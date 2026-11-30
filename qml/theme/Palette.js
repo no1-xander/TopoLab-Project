@@ -31,8 +31,10 @@ var displayFont = "Newsreader"
 var labelSize = 10
 var bodySize = 13
 var bodyLargeSize = 15
-var titleSize = 31
-var formulaSize = 22
+var titleSize = 32
+var formulaSize = 23
+var sectionTitleSize = 18
+var helperSize = 12
 
 // Shared spacing and shape tokens for consistent, responsive QML layouts.
 var space1 = 4
@@ -43,6 +45,9 @@ var space5 = 20
 var space6 = 24
 var space7 = 28
 var space8 = 32
+var pageGap = 20
+var cardPadding = 20
+var controlHeight = 44
 
 var radiusSmall = 8
 var radiusMedium = 12
