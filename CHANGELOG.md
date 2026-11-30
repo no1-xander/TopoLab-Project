@@ -2,6 +2,23 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
+## 0.20.0 — 2026-11-30
+
+### Added
+- Replaced the legacy Overview page with a dashboard featuring a primary Space Explorer action and quick access to all six mathematical workspaces.
+- Added a reusable finite-space topology map to Space Explorer. It lays out labelled points on a grid, supports switching among the selected subset, interior, closure, boundary, open sets, and their closed complements, and includes a legend.
+- Added a local SVG icon collection and a reusable QML `Icon` component; navigation and action buttons now use bundled icons rather than Unicode glyphs.
+- Added shared spacing and corner-radius tokens to the QML palette.
+- Added UI and visualization design notes.
+
+### Mathematical scope
+- The topology map is a schematic membership visualization for finite spaces. Point positions are layout-only; highlighted point markers encode exact set membership and must not be interpreted as metric neighborhoods or as a geometric definition of openness.
+- The mathematical engine and its finite-space calculations are unchanged.
+
+### Verification
+- The prior 0.19.0 Windows standalone executable launched and passed the user's manual navigation/button smoke test.
+- This 0.20.0 QML update has not yet been rebuilt or tested locally. Rebuild and test after pulling before treating it as a release.
+
 ## 0.19.0 — 2026-11-30
 
 ### Added
