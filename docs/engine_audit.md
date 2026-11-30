@@ -4,7 +4,7 @@
 **Repository:** `no1-xander/TopoLab-Project`  
 **Audited branch:** `main`  
 **Current release:** `0.19.0`  
-**Functional implementation commit (331 tests passed):** `984fecd7b4dbb76aa7b2bf338d297fad0dc84b99`
+**Functional implementation commit (331 tests passed):** `884ab77495bcc4a84e6c3fd16cac8ea4287a3e9c`
 
 ## 1. Executive summary
 
@@ -202,7 +202,7 @@ Finite topology and metric algorithms are useful for exact examples and countere
 
 ## 7. Verification baseline
 
-At the prior 0.18.5 baseline, 323 tests passed on GitHub Actions (Ubuntu, Python 3.12). The 0.19.0 integration adds eight controller tests. GitHub Actions run `46506482441` completed successfully on commit `984fecd7b4dbb76aa7b2bf338d297fad0dc84b99`; **331 tests passed** on Ubuntu with Python 3.12. The Windows desktop smoke test remains outstanding; Linux CI does not establish that the application starts and behaves correctly on the target Windows laptop.
+At the prior 0.18.5 baseline, 323 tests passed on GitHub Actions (Ubuntu, Python 3.12). The 0.19.0 integration adds eight controller tests. GitHub Actions run `46506961503` completed successfully on commit `984fecd7b4dbb76aa7b2bf338d297fad0dc84b99`; **331 tests passed** on Ubuntu with Python 3.12. The Windows desktop smoke test remains outstanding; Linux CI does not establish that the application starts and behaves correctly on the target Windows laptop.
 
 ## 8. Recommended engine-completion roadmap
 
