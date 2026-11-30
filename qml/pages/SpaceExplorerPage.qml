@@ -395,8 +395,8 @@ Item {
             // Finite-space visual map
             TopologyDiagram {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 430
-                Layout.minimumHeight: 360
+                Layout.preferredHeight: 480
+                Layout.minimumHeight: 430
                 visible: root.validationResult.isTopology === true
                 universeText: universeInput.text
                 topologyText: topologyInput.text
