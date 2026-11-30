@@ -1,0 +1,43 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import "../theme/Palette.js" as Palette
+
+Button {
+    id: root
+
+    hoverEnabled: true
+    focusPolicy: Qt.StrongFocus
+    implicitHeight: 42
+    padding: 14
+    spacing: 8
+    opacity: enabled ? 1.0 : 0.52
+
+    contentItem: Text {
+        text: root.text
+        color: root.enabled ? Palette.textPrimary : Palette.textSecondary
+        font.family: Palette.uiFont
+        font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+        font.weight: Font.DemiBold
+        horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
+        elide: Text.ElideRight
+    }
+
+    background: Rectangle {
+        radius: 9
+        color: !root.enabled ? Palette.panel
+             : root.down ? Palette.terracotta
+             : root.highlighted ? Palette.terracotta
+             : root.hovered ? Palette.panelSoft
+             : Palette.panelRaised
+        border.width: root.activeFocus || root.hovered ? 1.4 : 1
+        border.color: root.activeFocus ? Palette.cyan
+                    : root.highlighted || root.down ? Palette.terracottaBright
+                    : root.hovered ? Palette.terracottaBright
+                    : Palette.border
+        Behavior on color { ColorAnimation { duration: 125 } }
+        Behavior on border.color { ColorAnimation { duration: 125 } }
+        Behavior on border.width { NumberAnimation { duration: 100 } }
+    }
+}
