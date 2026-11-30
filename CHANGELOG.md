@@ -14,6 +14,7 @@ All notable TopoLab changes are recorded here. Versions follow major.minor.patch
 ### Audit findings carried forward
 - Chapter 3 compactness algorithms and proof walkthroughs exist, but a dedicated compactness controller and QML laboratory are not yet integrated.
 - The continuous-image compactness checker needs a correction for images that are Hausdorff as subspaces of a non-Hausdorff codomain.
+- Empty metric spaces are rejected by two compactness utilities even though the general compactness statements include the empty case; the input policy needs a decision.
 - Windows desktop smoke testing remains outstanding.
 
 ### Verification scope
