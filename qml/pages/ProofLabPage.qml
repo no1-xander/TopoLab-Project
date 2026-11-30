@@ -58,7 +58,7 @@ Item {
                 radius: 10; color: Palette.panel; border.color: Palette.border
                 ColumnLayout {
                     anchors.fill: parent; anchors.margins: 10
-                    Text { text: "EXERCISE INDEX"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10); font.weight: Font.Bold }
+                    Text { text: "EXERCISE INDEX"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
                     ListView {
                         Layout.fillWidth: true; Layout.fillHeight: true; clip: true
                         model: exerciseController.exercises
@@ -68,8 +68,8 @@ Item {
                             onClicked: { exerciseController.selectExercise(modelData.id); root.resetQuiz() }
                             contentItem: Column {
                                 spacing: 3
-                                Text { text: modelData.sheet + " · EXERCISE " + modelData.number; color: Palette.cyan; font.pixelSize: Palette.scaled(10); font.weight: Font.Bold }
-                                Text { text: modelData.title; color: Palette.textPrimary; font.pixelSize: Palette.scaled(12); wrapMode: Text.WordWrap }
+                                Text { text: modelData.sheet + " · EXERCISE " + modelData.number; color: Palette.cyan; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
+                                Text { text: modelData.title; color: Palette.textPrimary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap }
                             }
                         }
                     }
@@ -85,16 +85,16 @@ Item {
                         width: parent.width; spacing: 10
                         Text {
                             text: exerciseController.currentExercise.sheet + " · EXERCISE " + exerciseController.currentExercise.number
-                            color: Palette.cyan; font.pixelSize: Palette.scaled(10); font.weight: Font.Bold
+                            color: Palette.cyan; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold
                         }
                         Text {
                             text: exerciseController.currentExercise.title
-                            color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.scaled(23)
+                            color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.scaled(23, appearanceController.uiScale)
                             wrapMode: Text.WordWrap; Layout.fillWidth: true
                         }
                         Text {
                             text: exerciseController.currentExercise.topic
-                            color: Palette.textSecondary; font.pixelSize: Palette.scaled(12); wrapMode: Text.WordWrap; Layout.fillWidth: true
+                            color: Palette.textSecondary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true
                         }
                         Rectangle {
                             Layout.fillWidth: true; radius: 8; color: Palette.panelRaised; border.color: Palette.border
@@ -103,7 +103,7 @@ Item {
                                 id: statement
                                 anchors.fill: parent; anchors.margins: 11
                                 text: exerciseController.currentExercise.statement
-                                color: Palette.textPrimary; font.pixelSize: Palette.scaled(14); wrapMode: Text.WordWrap
+                                color: Palette.textPrimary; font.pixelSize: Palette.scaled(14, appearanceController.uiScale); wrapMode: Text.WordWrap
                             }
                         }
                         Repeater {
@@ -114,10 +114,10 @@ Item {
                                 Column {
                                     id: partContent
                                     anchors.fill: parent; anchors.margins: 10; spacing: 6
-                                    Text { text: (index + 1) + ". " + modelData; color: Palette.textPrimary; font.pixelSize: Palette.scaled(13); wrapMode: Text.WordWrap; width: parent.width }
-                                    Text { text: "SOLUTION EXPLANATION"; color: Palette.cyan; font.pixelSize: Palette.scaled(9); font.weight: Font.Bold }
-                                    Text { text: (exerciseController.currentExercise.solutions || [])[index] || ""; color: Palette.textSecondary; font.pixelSize: Palette.scaled(12); wrapMode: Text.WordWrap; width: parent.width }
-                                    Text { text: "YOUR PROOF DRAFT · SAVED LOCALLY"; color: Palette.cyan; font.pixelSize: Palette.scaled(9); font.weight: Font.Bold }
+                                    Text { text: (index + 1) + ". " + modelData; color: Palette.textPrimary; font.pixelSize: Palette.scaled(13, appearanceController.uiScale); wrapMode: Text.WordWrap; width: parent.width }
+                                    Text { text: "SOLUTION EXPLANATION"; color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.weight: Font.Bold }
+                                    Text { text: (exerciseController.currentExercise.solutions || [])[index] || ""; color: Palette.textSecondary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap; width: parent.width }
+                                    Text { text: "YOUR PROOF DRAFT · SAVED LOCALLY"; color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.weight: Font.Bold }
                                     TextArea {
                                         width: parent.width; height: 78
                                         text: exerciseController.draftFor(exerciseController.currentExercise.id, index)
@@ -125,7 +125,7 @@ Item {
                                         wrapMode: TextEdit.Wrap
                                         onTextChanged: exerciseController.saveDraft(exerciseController.currentExercise.id, index, text)
                                     }
-                                    Text { text: "Saved on this device. The draft is not automatically proof-checked."; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10); wrapMode: Text.WordWrap; width: parent.width }
+                                    Text { text: "Saved on this device. The draft is not automatically proof-checked."; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); wrapMode: Text.WordWrap; width: parent.width }
                                 }
                             }
                         }
@@ -136,14 +136,14 @@ Item {
                             ColumnLayout {
                                 id: quizContent
                                 anchors.fill: parent; anchors.margins: 12; spacing: 8
-                                Text { text: "PRACTISE A SUBQUESTION"; color: Palette.cyan; font.pixelSize: Palette.scaled(10); font.weight: Font.Bold }
+                                Text { text: "PRACTISE A SUBQUESTION"; color: Palette.cyan; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
                                 ComboBox {
                                     Layout.fillWidth: true
                                     model: exerciseController.currentExercise.parts || []
                                     currentIndex: exerciseController.currentPartIndex
                                     onActivated: { exerciseController.setCurrentPart(currentIndex); root.resetQuiz() }
                                 }
-                                Text { text: exerciseController.currentQuiz.question || ""; color: Palette.textPrimary; font.pixelSize: Palette.scaled(14); font.weight: Font.DemiBold; wrapMode: Text.WordWrap; Layout.fillWidth: true }
+                                Text { text: exerciseController.currentQuiz.question || ""; color: Palette.textPrimary; font.pixelSize: Palette.scaled(14, appearanceController.uiScale); font.weight: Font.DemiBold; wrapMode: Text.WordWrap; Layout.fillWidth: true }
                                 Repeater {
                                     model: exerciseController.currentQuiz.options || []
                                     delegate: Button {
@@ -162,9 +162,9 @@ Item {
                                     visible: root.quizRevealed
                                     text: exerciseController.feedback
                                     color: exerciseController.feedback.startsWith("Correct.") ? Palette.success : Palette.danger
-                                    font.pixelSize: Palette.scaled(12); wrapMode: Text.WordWrap; Layout.fillWidth: true
+                                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true
                                 }
-                                Text { text: "Attempts: " + exerciseController.progress.attempts + " · Correct: " + exerciseController.progress.correct; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11 })
+                                Text { text: "Attempts: " + exerciseController.progress.attempts + " · Correct: " + exerciseController.progress.correct; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11 }, appearanceController.uiScale)
                                 Button { visible: root.quizRevealed; text: "Try again"; onClicked: root.resetQuiz() }
                             }
                         }
@@ -175,14 +175,14 @@ Item {
                             ColumnLayout {
                                 id: exampleContent
                                 anchors.fill: parent; anchors.margins: 12; spacing: 8
-                                Text { text: "FINITE TOPOLOGICAL SPACE"; color: Palette.cyan; font.pixelSize: Palette.scaled(10); font.weight: Font.Bold }
-                                Text { text: "X: comma-separated labels. τ: separate open sets with semicolons; use ∅ for empty and X for the whole set. A: comma-separated subset."; color: Palette.textSecondary; font.pixelSize: Palette.scaled(12); wrapMode: Text.WordWrap; Layout.fillWidth: true }
+                                Text { text: "FINITE TOPOLOGICAL SPACE"; color: Palette.cyan; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
+                                Text { text: "X: comma-separated labels. τ: separate open sets with semicolons; use ∅ for empty and X for the whole set. A: comma-separated subset."; color: Palette.textSecondary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true }
                                 TextField { id: universe; Layout.fillWidth: true; placeholderText: "X, e.g. a,b,c,d" }
                                 TextField { id: topology; Layout.fillWidth: true; placeholderText: "τ, e.g. ∅;X;a;d;a,d" }
                                 TextField { id: subset; Layout.fillWidth: true; placeholderText: "A, e.g. a,b,c" }
                                 Button { text: "Validate and calculate"; onClicked: exampleResult = exerciseController.checkFiniteExample(universe.text, topology.text, subset.text) }
                                 TextArea { Layout.fillWidth: true; height: 175; readOnly: true; wrapMode: TextEdit.Wrap; text: root.resultText(root.exampleResult); placeholderText: "Results will appear here." }
-                                Text { text: "Exact finite-space calculations, up to 10 points. Infinite-space examples and free-form proof verification are not claimed."; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10); wrapMode: Text.WordWrap; Layout.fillWidth: true }
+                                Text { text: "Exact finite-space calculations, up to 10 points. Infinite-space examples and free-form proof verification are not claimed."; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true }
                             }
                         }
                     }
