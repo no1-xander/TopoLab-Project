@@ -1,6 +1,6 @@
 [project]
 name = "topolab"
-version = "0.16.0"
+version = "0.17.0"
 description = "An interactive laboratory for introductory topology"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -25,6 +25,7 @@ files = [
     "topolab/core/chapter_one_proofs.py",
     "topolab/core/sequences.py",
     "topolab/core/chapter_two_proofs.py",
+    "topolab/core/chapter_two_theorems.py",
     "topolab/core/topology_relations.py",
     "topolab/core/product_topology.py",
     "topolab/core/symbolic_topologies.py",
