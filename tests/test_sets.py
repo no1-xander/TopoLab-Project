@@ -1,10 +1,10 @@
 import unittest
 
 from topolab.core.sets import (
-    are_disjoint, are_equal, cardinality, cartesian_product, complement,
+    are_disjoint, are_equal, cardinality, cartesian_product,\n    cartesian_product_cardinality, complement,
     compose, difference, image, intersection, intersection_all,
     inverse_bijection, is_bijective, is_injective, is_subset, is_surjective,
-    power_set, preimage, union, union_all,
+    nested_empty_set, power_set, preimage, union, union_all,
 )
 
 
@@ -60,6 +60,24 @@ class TestFiniteSetOperations(unittest.TestCase):
 
     def test_cardinality_counts_distinct_elements(self):
         self.assertEqual(cardinality([1, 1, 2, 3]), 3)
+
+    def test_cartesian_product_cardinality_formula(self):
+        self.assertEqual(cartesian_product_cardinality({1, 2}, {"a", "b", "c"}), 6)
+        self.assertEqual(cartesian_product_cardinality(set(), {1, 2}), 0)
+
+    def test_nested_empty_set_distinctions(self):
+        empty, singleton_empty, nested = (
+            nested_empty_set(0), nested_empty_set(1), nested_empty_set(2)
+        )
+        self.assertEqual(empty, frozenset())
+        self.assertEqual(singleton_empty, frozenset({frozenset()}))
+        self.assertEqual(nested, frozenset({frozenset({frozenset()})}))
+        self.assertNotEqual(empty, singleton_empty)
+        self.assertNotEqual(singleton_empty, nested)
+
+    def test_nested_empty_set_rejects_invalid_depth(self):
+        with self.assertRaises(ValueError):
+            nested_empty_set(-1)
 
 
 class TestFiniteFunctions(unittest.TestCase):
