@@ -3,10 +3,10 @@
 
 from dataclasses import dataclass
 from itertools import combinations
-from typing import Iterable
+from collections.abc import Hashable, Iterable
 
 
-FiniteSet = frozenset[str]
+FiniteSet = frozenset[Hashable]
 
 
 @dataclass(frozen=True)
@@ -25,8 +25,8 @@ class FiniteTopologicalSpace:
 
     def __init__(
         self,
-        elements: Iterable[str],
-        open_sets: Iterable[Iterable[str]],
+        elements: Iterable[Hashable],
+        open_sets: Iterable[Iterable[Hashable]],
     ) -> None:
         self.universe: FiniteSet = frozenset(elements)
         self.open_sets: frozenset[FiniteSet] = frozenset(
@@ -94,5 +94,5 @@ class FiniteTopologicalSpace:
         if not subset:
             return "∅"
 
-        elements = ", ".join(sorted(subset))
+        elements = ", ".join(str(element) for element in sorted(subset, key=repr))
         return "{" + elements + "}"
