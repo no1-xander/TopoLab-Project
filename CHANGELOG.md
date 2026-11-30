@@ -2,6 +2,16 @@
 
 All notable TopoLab changes are recorded here. Versions follow major.minor.patch.
 
+## 0.22.2 — 2026-12-01
+
+### Fixed
+- Imported Qt Quick Controls in `ActionButton.qml` so its attached `ToolTip` properties resolve and the component can load.
+- Removed the duplicate `enabled` declaration from `ActionButton`; it now uses the inherited Qt Quick item property, avoiding a property-cache override warning while preserving disable behavior.
+- Replaced the missing `info.svg` reference in the application-info control with the bundled `help-circle.svg` icon.
+
+### Verification
+- Source-level QML fixes committed for local Windows launch testing. The Space Explorer and topology-diagram warnings/errors reported separately are not included in this focused Overview-page fix. No executable rebuild is included.
+
 ## 0.22.1 — 2026-12-01
 
 ### Fixed
