@@ -77,7 +77,8 @@ Run the test suite in the project environment and launch the application on Wind
 - Includes step-by-step proof walkthroughs for Hausdorff uniqueness of limits (Theorem 5.3), first-countability of finite spaces, and sequential characterization of continuity (Theorem 6.5).
 - Compares finer/coarser finite topologies and constructs the finite cofinite topology (which equals the discrete topology on a finite set).
 - Constructs finite product topologies from the basis of open rectangles U×V and keeps the underlying Cartesian product distinct from its topology. Product exploration is capped at 10 points.
-- Provides symbolic models for the usual topology on R using open intervals and local basis refinement, and for the cofinite open-set rule on infinite sets.\n- Checks cl(A)=A∪A′, both interior/closure complement identities from Sheet N1 Exercise 7, and the equivalent boundary formula cl(A)∩cl(X\\A); includes matching proof walkthroughs.
+- Provides symbolic models for the usual topology on R using open intervals and local basis refinement, and for the cofinite open-set rule on infinite sets.
+- Checks cl(A)=A∪A′, both interior/closure complement identities from Sheet N1 Exercise 7, and the equivalent boundary formula cl(A)∩cl(X\\A); includes matching proof walkthroughs.
 - Scope: finite topological spaces and eventually periodic sequence representations. The finite engine captures all finite-space convergence behavior through recurring values; it is not a general symbolic sequence algebra system.
 
 ### Finite topological functions engine (v0.8.0)
