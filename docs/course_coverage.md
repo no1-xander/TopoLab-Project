@@ -70,7 +70,7 @@ This register separates mathematical material already present in the repository,
 | Arbitrary intersections of closed sets | Partial | Add family-level verification and theorem proof |
 | Finite unions of closed sets | Partial | Add family-level verification and theorem proof |
 | Adherent points and closure | Implemented (finite) | Add neighborhood-based proof explanation |
-| Boundary ∂A = cl(A) minus int(A) | Implemented (finite + proof walkthrough) | Definition is implemented; equivalent form ∂A=cl(A)∩cl(X\\A) is checked and proved |
+| Boundary ∂A = cl(A) minus int(A) | Implemented (finite + proof walkthrough) | Definition is implemented; equivalent form ∂A=cl(A)∩cl(X\A) is checked and proved |
 | Accumulation points | Implemented (finite) | Add examples in finite and usual real spaces |
 | Theorem cl(A) = A ∪ A' | Partial | Add proof walkthrough and identity checker |
 | Isolated points | Implemented (finite) | Add subspace-singleton equivalence explanation |
