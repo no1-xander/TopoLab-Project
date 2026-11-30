@@ -15,7 +15,7 @@ Item {
     signal activated()
 
     implicitWidth: 224
-    implicitHeight: 47
+    implicitHeight: 48
     opacity: enabled ? 1.0 : 0.48
 
     Rectangle {
@@ -55,7 +55,7 @@ Item {
                 text: root.label
                 color: root.active ? Palette.textPrimary : Palette.textSecondary
                 font.family: Palette.uiFont
-                font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                font.pixelSize: Palette.scaled(14, appearanceController.uiScale)
                 font.weight: root.active ? Font.DemiBold : Font.Medium
                 verticalAlignment: Text.AlignVCenter
                 elide: Text.ElideRight
