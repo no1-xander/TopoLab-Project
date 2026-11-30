@@ -67,7 +67,7 @@ Rectangle {
             text: root.detail
             color: Palette.textSecondary
             font.family: Palette.uiFont
-            font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+            font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale)
             wrapMode: Text.WordWrap
             Layout.fillWidth: true
         }
