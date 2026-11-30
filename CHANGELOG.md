@@ -7,7 +7,7 @@ All notable TopoLab changes are recorded here. Versions follow major.minor.patch
 ### Added
 - Finite checks for the closure/accumulation theorem cl(A)=A∪A′.
 - Both interior/closure complement identities from Sheet N1 Exercise 7.
-- Equivalent boundary characterization ∂A=cl(A)∩cl(X\\A).
+- Equivalent boundary characterization ∂A=cl(A)∩cl(X\A).
 - General proof walkthroughs for the closure decomposition, complement identities, and boundary characterization.
 
 ## 0.14.0 — 2026-11-30
