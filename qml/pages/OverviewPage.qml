@@ -45,7 +45,8 @@ Item {
                 outlineColor: "#76503F"
 
                 RowLayout {
-                    anchors.fill: parent
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
                     spacing: 24
 
                     ColumnLayout {
@@ -230,7 +231,7 @@ Item {
                 Layout.fillWidth: true
                 padding: 18
                 RowLayout {
-                    anchors.fill: parent
+                    Layout.fillWidth: true
                     spacing: 14
                     Icon { name: "sparkles"; iconSize: 28 }
                     ColumnLayout {
