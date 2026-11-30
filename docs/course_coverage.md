@@ -4,6 +4,8 @@
 
 This register separates mathematical material already present in the repository, finite computational implementations, and theorem explanations or infinite-space demonstrations still required. A finite checker is not a substitute for a proof of a theorem about arbitrary spaces.
 
+**Engine audit:** see [docs/engine_audit.md](engine_audit.md) for the 2026-11-30 implementation, mathematical-correctness, verification, and QML-integration review. The audit identifies the outstanding Chapter 3 integration gap and a continuous-image compactness checker correction.
+
 ## Status key
 
 - **Implemented (finite):** a finite mathematical core exists; it may not yet be connected to QML.
