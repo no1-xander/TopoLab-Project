@@ -145,7 +145,7 @@ Item {
 
     // Each marker is attached only to an element that belongs to the set.
     // Its small offset is decorative; no filled region can imply false membership.
-    function drawRegion(ctx, points, color, layerIndex) {
+    function drawMembershipMarkers(ctx, points, color, layerIndex) {
         var angle = layerIndex * 2.399963229728653
         var ringRadius = 10 + Math.floor(layerIndex / 8) * 3.2
         for (var i = 0; i < points.length; ++i) {
@@ -263,7 +263,7 @@ Item {
                             if (layer.members.indexOf(elements[m]) >= 0)
                                 members.push(positions[m])
                         }
-                        root.drawRegion(ctx, members, layer.color, layerIndex)
+                        root.drawMembershipMarkers(ctx, members, layer.color, layerIndex)
                     }
 
                     for (var i = 0; i < elements.length; ++i) {
@@ -301,7 +301,7 @@ Item {
                 Text {
                     text: root.parseUniverse().length + " points · "
                           + root.layerOptions.filter(function (layer) { return layer.visible }).length
-                          + " regions shown"
+                          + " sets shown"
                     color: Palette.textSecondary
                     font.family: Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
@@ -334,7 +334,7 @@ Item {
                         }
                         Item { Layout.fillWidth: true }
                         Text {
-                            text: "Toggle any region"
+                            text: "Toggle membership markers"
                             color: Palette.textSecondary
                             font.family: Palette.uiFont
                             font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
