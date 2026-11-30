@@ -14,6 +14,7 @@ files = [
     "topolab/services/set_controller.py",
     "topolab/services/metric_controller.py",
     "topolab/services/compactness_controller.py",
+    "topolab/services/navigation_controller.py",
     "topolab/services/exercise_controller.py",
     "topolab/services/draft_store.py",
     "topolab/data/exercise_bank.py",
