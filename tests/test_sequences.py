@@ -38,7 +38,7 @@ class EventuallyPeriodicSequenceTests(unittest.TestCase):
         sequence = EventuallyPeriodicSequence(("a", "b", "c"), ("b", "c"))
         result = eventual_membership(sequence, {"b", "c"})
         self.assertTrue(result.eventually_belongs)
-        self.assertEqual(result.threshold, 3)
+        self.assertEqual(result.threshold, 1)
         self.assertFalse(result.recurring_values_outside)
 
     def test_eventual_membership_fails_if_cycle_leaves_subset(self):
