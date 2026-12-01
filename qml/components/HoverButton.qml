@@ -28,7 +28,7 @@ Button {
         radius: 9
         color: !root.enabled ? Palette.panel
              : root.down ? Palette.terracotta
-             : root.highlighted ? Palette.terracotta
+             : root.highlighted ? (root.hovered ? Palette.terracottaHover : Palette.terracotta)
              : root.hovered ? Palette.panelSoft
              : Palette.panelRaised
         border.width: root.activeFocus || root.hovered ? 1.4 : 1
