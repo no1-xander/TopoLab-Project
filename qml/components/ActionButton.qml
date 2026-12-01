@@ -17,6 +17,10 @@ Item {
     property int horizontalPadding: compact ? 15 : 20
     signal clicked()
 
+    activeFocusOnTab: true
+    Keys.onReturnPressed: root.clicked()
+    Keys.onSpacePressed: root.clicked()
+
     // Keep the control geometry predictable as the interface text changes size.
     property int minimumButtonWidth: compact ? 88 : 112
     property int maximumButtonWidth: compact ? 260 : 320
@@ -33,8 +37,8 @@ Item {
         color: root.primary
                ? (mouseArea.pressed ? Palette.terracotta : Palette.terracottaBright)
                : (mouseArea.containsMouse ? Palette.panelRaised : Palette.panel)
-        border.width: root.primary ? 0 : 1
-        border.color: root.primary ? "transparent" : (mouseArea.containsMouse ? Palette.terracottaBright : Palette.border)
+        border.width: root.activeFocus ? 2 : root.primary ? 0 : 1
+        border.color: root.activeFocus ? Palette.cyan : root.primary ? "transparent" : (mouseArea.containsMouse ? Palette.terracottaBright : Palette.border)
         scale: mouseArea.pressed ? 0.985 : 1.0
 
         Row {
