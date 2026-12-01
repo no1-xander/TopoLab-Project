@@ -461,7 +461,7 @@ Item {
                                 Flow {
                                     id: closedSetsFlow
                                     Layout.fillWidth: true
-                                    spacing: 8
+                                    spacing: 12
                                     flow: Flow.LeftToRight
                                     Layout.preferredHeight: childrenRect.height
 
