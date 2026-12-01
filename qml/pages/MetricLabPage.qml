@@ -265,7 +265,7 @@ Item {
                             text: modelData
                             color: Palette.textPrimary
                             font.family: Palette.displayFont
-                            font.pixelSize: Palette.scaled(14, appearanceController.uiScale)
+                            font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale)
                         }
                     }
                     Text {
