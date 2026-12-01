@@ -515,8 +515,8 @@ ApplicationWindow {
                     onClicked: appearanceController.setUiScale(1.0)
                     background: Rectangle {
                         radius: 7
-                        color: Palette.panelRaised
-                        border.color: Palette.border
+                        color: parent.down ? Palette.panelSoft : parent.hovered ? Palette.panelSoft : Palette.panelRaised
+                        border.color: parent.activeFocus ? Palette.cyan : parent.hovered ? Palette.terracottaBright : Palette.border
                     }
                     contentItem: Text {
                         text: parent.text
@@ -648,7 +648,9 @@ ApplicationWindow {
             delegate: HoverButton {
                 background: Rectangle {
                     radius: 8
-                    color: Palette.terracotta
+                    color: parent.down ? Palette.terracotta : parent.hovered ? Palette.terracottaBright : Palette.terracotta
+                    border.color: parent.activeFocus ? Palette.cyan : "transparent"
+                    border.width: parent.activeFocus ? 1.4 : 0
                 }
                 contentItem: Text {
                     text: parent.text
