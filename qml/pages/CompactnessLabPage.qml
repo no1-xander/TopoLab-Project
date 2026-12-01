@@ -149,7 +149,7 @@ Item {
                     Text { visible: root.subsetResult.ok === true; text: "Induced topology τ_A"; color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale); font.weight: Font.Bold }
                     Repeater {
                         model: root.subsetResult.inducedTopology || []
-                        delegate: Text { required property string modelData; text: modelData; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.scaled(14, appearanceController.uiScale) }
+                        delegate: Text { required property string modelData; text: modelData; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale) }
                     }
                     Text { Layout.fillWidth: true; visible: root.subsetResult.ok === true; text: "Closed in X: " + (root.subsetResult.isClosed ? "YES" : "NO") + "     Compact as a subspace: " + (root.subsetResult.isCompact ? "YES" : "NO"); color: Palette.textPrimary; font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale) }
                     Text { Layout.fillWidth: true; visible: root.subsetResult.ok === true; text: "Compact-subset-is-closed theorem applies: " + (root.subsetResult.compactClosedTheoremApplies ? "YES (ambient X is Hausdorff)" : "NO (ambient X is not Hausdorff)"); color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale); wrapMode: Text.WordWrap }
