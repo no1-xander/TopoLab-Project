@@ -39,7 +39,7 @@ Item {
         anchors.fill: parent
         radius: Palette.radiusMedium
         color: root.primary
-               ? (mouseArea.pressed ? Palette.terracotta : Palette.terracottaBright)
+               ? (mouseArea.pressed ? Palette.terracotta : mouseArea.containsMouse ? Palette.terracottaHover : Palette.terracottaBright)
                : (mouseArea.containsMouse ? Palette.panelRaised : Palette.panel)
         border.width: root.activeFocus ? 2 : root.primary ? 0 : 1
         border.color: root.activeFocus ? Palette.cyan : root.primary ? "transparent" : (mouseArea.containsMouse ? Palette.terracottaBright : Palette.border)
