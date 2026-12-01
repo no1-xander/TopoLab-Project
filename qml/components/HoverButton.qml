@@ -7,7 +7,7 @@ Button {
     id: root
 
     hoverEnabled: true
-    focusPolicy: Qt.StrongFocus
+    activeFocusOnTab: true
     implicitHeight: 42
     padding: 14
     spacing: 8
