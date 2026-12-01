@@ -18,8 +18,12 @@ Item {
     signal clicked()
 
     activeFocusOnTab: true
-    Keys.onReturnPressed: root.clicked()
-    Keys.onSpacePressed: root.clicked()
+    Keys.onPressed: function(event) {
+        if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter || event.key === Qt.Key_Space) {
+            root.clicked()
+            event.accepted = true
+        }
+    }
 
     // Keep the control geometry predictable as the interface text changes size.
     property int minimumButtonWidth: compact ? 88 : 112
