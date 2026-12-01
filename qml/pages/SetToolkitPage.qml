@@ -218,7 +218,7 @@ Item {
                         text: root.resultData.result || "Your result will appear here."
                         color: Palette.textPrimary
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(14, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale)
                         background: Rectangle {
                             color: Palette.sidebar
                             radius: 10
