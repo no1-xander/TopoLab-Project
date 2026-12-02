@@ -16,6 +16,7 @@ from topolab.services.exercise_controller import ExerciseController
 from topolab.services.compactness_controller import CompactnessController
 from topolab.services.navigation_controller import NavigationController
 from topolab.services.appearance_controller import AppearanceController
+from topolab.services.language_controller import LanguageController
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 QML_ENTRY_POINT = PROJECT_ROOT / "qml" / "Main.qml"
@@ -59,6 +60,7 @@ def main() -> int:
     engine = QQmlApplicationEngine()
     navigation_controller = NavigationController()
     appearance_controller = AppearanceController()
+    language_controller = LanguageController()
     math_renderer = MathRenderer()
     topology_controller = TopologyController()
     basis_controller = BasisController()
@@ -70,6 +72,7 @@ def main() -> int:
     engine.rootContext().setContextProperty("mathRenderer", math_renderer)
     engine.rootContext().setContextProperty("navigationController", navigation_controller)
     engine.rootContext().setContextProperty("appearanceController", appearance_controller)
+    engine.rootContext().setContextProperty("languageController", language_controller)
     engine.rootContext().setContextProperty(
         "topologyController", topology_controller
     )
