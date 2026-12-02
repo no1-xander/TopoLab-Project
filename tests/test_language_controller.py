@@ -36,3 +36,17 @@ def test_unknown_or_mathematical_input_is_preserved(tmp_path):
 
     assert controller.translate("A ⊆ X") == "A ⊆ X"
     assert controller.translate("user-entered text") == "user-entered text"
+
+
+def test_arabic_mixed_direction_text_isolated_and_font_scale_is_adjusted(tmp_path):
+    controller = LanguageController()
+    controller._settings = QSettings(str(tmp_path / "preferences.ini"), QSettings.IniFormat)
+    controller._language = "en"
+    controller._load_language()
+    assert controller.fontScale == 1.0
+
+    controller.setLanguage("ar")
+    mixed = controller.translate("Enter X and a topology τ. Validate the axioms, choose a subset, then see how its interior, closure and boundary relate.")
+    assert "\\u2066" in mixed and "\\u2069" in mixed
+    assert controller.fontScale == 1.06
+    assert controller.translate("A ⊆ X") == "A ⊆ X"
