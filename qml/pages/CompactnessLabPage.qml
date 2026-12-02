@@ -40,9 +40,9 @@ Item {
 
             PageHeading {
                 Layout.fillWidth: true
-                eyebrow: "CHAPTER 03 / COMPACT SPACES"
+                eyebrow: languageController.languageCode && languageController.translate("CHAPTER 03 / COMPACT SPACES")
                 title: languageController.languageCode && languageController.translate("Compactness laboratory")
-                description: "Investigate compactness in finite topological spaces, construct induced subspaces, and test the finite-intersection property."
+                description: languageController.languageCode && languageController.translate("Investigate compactness in finite topological spaces, construct induced subspaces, and test the finite-intersection property.")
             }
 
             PanelCard {
@@ -51,7 +51,7 @@ Item {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 11
-                    Text { text: languageController.languageCode && languageController.translate("01 / DEFINE THE TOPOLOGICAL SPACE"); color: Palette.cyan; font.family: Palette.uiFont; font.pixelSize: Palette.scaled(11, appearanceController.uiScale); font.weight: Font.Bold; font.letterSpacing: 1.1 }
+                    Text { text: languageController.languageCode && languageController.translate("01 / DEFINE THE TOPOLOGICAL SPACE"); color: Palette.cyan; font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont; font.pixelSize: Palette.scaled(11, appearanceController.uiScale); font.weight: Font.Bold; font.letterSpacing: 1.1 }
                     Text { text: languageController.languageCode && languageController.translate("Underlying set X"); color: Palette.textPrimary; font.pixelSize: Palette.scaled(14, appearanceController.uiScale); font.weight: Font.DemiBold }
                     TextField {
             LayoutMirroring.enabled: false
@@ -155,7 +155,7 @@ Item {
                     Text { visible: root.subsetResult.ok === true; text: languageController.languageCode && languageController.translate("Induced topology τ_A"); color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale); font.weight: Font.Bold }
                     Repeater {
                         model: root.subsetResult.inducedTopology || []
-                        delegate: Text { required property string modelData; text: modelData; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale) }
+                        delegate: Text { required property string modelData; text: modelData; color: Palette.textPrimary; font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont; font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale) }
                     }
                     Text { Layout.fillWidth: true; visible: root.subsetResult.ok === true; text: languageController.languageCode && languageController.translate("Closed in X: ") + (root.subsetResult.isClosed ? "YES" : "NO") + "     Compact as a subspace: " + (root.subsetResult.isCompact ? "YES" : "NO"); color: Palette.textPrimary; font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale) }
                     Text { Layout.fillWidth: true; visible: root.subsetResult.ok === true; text: languageController.languageCode && languageController.translate("Compact-subset-is-closed theorem applies: ") + (root.subsetResult.compactClosedTheoremApplies ? "YES (ambient X is Hausdorff)" : "NO (ambient X is not Hausdorff)"); color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale); wrapMode: Text.WordWrap }
