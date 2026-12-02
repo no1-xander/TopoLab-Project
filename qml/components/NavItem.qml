@@ -58,7 +58,7 @@ Item {
                 text: root.label
                 color: root.active ? Palette.textPrimary : Palette.textSecondary
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                font.pixelSize: Palette.scaled(14, appearanceController.uiScale)
+                font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale)
                 font.weight: root.active ? Font.DemiBold : Font.Medium
                 verticalAlignment: Text.AlignVCenter
                 elide: Text.ElideRight
