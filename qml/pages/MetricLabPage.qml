@@ -53,7 +53,7 @@ Item {
                     }
                     TextField {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                         id: pointsField
                         Layout.fillWidth: true
                         text: "a, b, c"
@@ -80,7 +80,7 @@ Item {
                     }
                     TextArea {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                         id: distancesField
                         Layout.fillWidth: true
                         Layout.preferredHeight: 210
@@ -115,7 +115,7 @@ Item {
                             }
                             TextField {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                                 id: centerField
                                 Layout.fillWidth: true
                                 text: "a"
@@ -135,7 +135,7 @@ Item {
                             }
                             TextField {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                                 id: radiusField
                                 Layout.fillWidth: true
                                 text: "1"
