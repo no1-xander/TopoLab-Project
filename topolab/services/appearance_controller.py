@@ -5,7 +5,7 @@ from PySide6.QtCore import QObject, Property, QSettings, Signal, Slot
 
 
 class AppearanceController(QObject):
-    """Store and expose interface text scale and language preference."""
+    """Store and expose the user's interface text scale."""
 
     uiScaleChanged = Signal()
 
