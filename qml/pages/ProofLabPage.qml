@@ -20,13 +20,14 @@ Item {
     }
     function resultText(r) {
         if (!r) return ""
-        if (!r.valid) return r.message + "\n" + (r.errors || []).join("\n")
-        return r.message + "\n\n" + languageController.languageCode && languageController.translate("Open sets: ") + (r.openSets || []).join(", ")
-            + "\n" + languageController.languageCode && languageController.translate("Closed sets: ") + (r.closedSets || []).join(", ")
-            + "\nint(A) = " + r.interior + "\ncl(A) = " + r.closure
-            + "\n∂A = " + r.boundary + "\nA′ = " + r.accumulationPoints
-            + "\n" + languageController.languageCode && languageController.translate("Isolated points: ") + r.isolatedPoints
-            + "\n" + languageController.languageCode && languageController.translate("Hausdorff: ") + languageController.languageCode && languageController.translate(r.hausdorff ? "Yes" : "No")
+        if (!r.valid) return languageController.translate(r.message) + "\\n" + languageController.translate((r.errors || []).join("\\n"))
+        return languageController.translate(r.message)
+            + "\\n\\n" + languageController.translate("Open sets: ") + (r.openSets || []).join(", ")
+            + "\\n" + languageController.translate("Closed sets: ") + (r.closedSets || []).join(", ")
+            + "\\nint(A) = " + r.interior + "\\ncl(A) = " + r.closure
+            + "\\n∂A = " + r.boundary + "\\nA′ = " + r.accumulationPoints
+            + "\\n" + languageController.translate("Isolated points: ") + r.isolatedPoints
+            + "\\n" + languageController.translate("Hausdorff: ") + languageController.translate(r.hausdorff ? "Yes" : "No")
     }
 
     ColumnLayout {
@@ -42,7 +43,7 @@ Item {
             Layout.fillWidth: true
             ComboBox {
                 id: sheetPicker
-                model: ["All exercises", "Sheet N1", "Sheet N2", "Sheet N3 · Complete Spaces", "Chapter 2 · 15.1–15.5", "Chapter 3 · §3.7 (1–10)"]
+                model: ["All exercises", "Sheet N1", "Sheet N2", "Sheet N3 · Complete Spaces", "Chapter 2 · 15.1–15.5", "Chapter 3 · §3.7 (1–10)"].map(function(item) { return languageController.translate(item) })
                 onActivated: { exerciseController.setSheet(["ALL", "N1", "N2", "N3", "CH2", "CH3"][currentIndex]); root.resetQuiz() }
             }
             Item { Layout.fillWidth: true }
@@ -80,7 +81,7 @@ Item {
                             onClicked: { exerciseController.selectExercise(modelData.id); root.resetQuiz() }
                             contentItem: Column {
                                 spacing: 3
-                                Text { text: modelData.sheet + " · EXERCISE " + modelData.number; color: Palette.cyan; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
+                                Text { text: languageController.translate(modelData.sheet) + " · " + languageController.translate("EXERCISE") + " " + modelData.number; color: Palette.cyan; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
                                 Text { text: languageController.languageCode && languageController.translate(modelData.title); color: Palette.textPrimary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap }
                             }
                         }
@@ -97,7 +98,7 @@ Item {
                     ColumnLayout {
                         width: parent.width; spacing: 10
                         Text {
-                            text: exerciseController.currentExercise.sheet + " · EXERCISE " + exerciseController.currentExercise.number
+                            text: languageController.translate(exerciseController.currentExercise.sheet) + " · " + languageController.translate("EXERCISE") + " " + exerciseController.currentExercise.number
                             color: Palette.cyan; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold
                         }
                         Text {
@@ -127,7 +128,7 @@ Item {
                                 Column {
                                     id: partContent
                                     anchors.fill: parent; anchors.margins: 10; spacing: 6
-                                    Text { text: (index + 1) + ". " + modelData; color: Palette.textPrimary; font.pixelSize: Palette.scaled(13, appearanceController.uiScale); wrapMode: Text.WordWrap; width: parent.width }
+                                    Text { text: (index + 1) + ". " + languageController.translate(modelData); color: Palette.textPrimary; font.pixelSize: Palette.scaled(13, appearanceController.uiScale); wrapMode: Text.WordWrap; width: parent.width }
                                     Text { text: languageController.languageCode && languageController.translate("SOLUTION EXPLANATION"); color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.weight: Font.Bold }
                                     Text { text: languageController.languageCode && languageController.translate((exerciseController.currentExercise.solutions || [])[index] || ""); color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale); wrapMode: Text.WordWrap; width: parent.width }
                                     Text { text: languageController.languageCode && languageController.translate("YOUR PROOF DRAFT · SAVED LOCALLY"); color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.weight: Font.Bold }
@@ -154,7 +155,7 @@ Item {
                                 Text { text: languageController.languageCode && languageController.translate("PRACTISE A SUBQUESTION"); color: Palette.cyan; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
                                 ComboBox {
                                     Layout.fillWidth: true
-                                    model: exerciseController.currentExercise.parts || []
+                                    model: (exerciseController.currentExercise.parts || []).map(function(item) { return languageController.translate(item) })
                                     currentIndex: exerciseController.currentPartIndex
                                     onActivated: { exerciseController.setCurrentPart(currentIndex); root.resetQuiz() }
                                 }
@@ -163,7 +164,7 @@ Item {
                                     model: exerciseController.currentQuiz.options || []
                                     delegate: HoverButton {
                                         Layout.fillWidth: true
-                                        text: ["A. ", "B. ", "C. ", "D. "][index] + modelData
+                                        text: ["A. ", "B. ", "C. ", "D. "][index] + languageController.translate(modelData)
                                         enabled: !root.quizRevealed
                                         highlighted: root.selectedOption === index
                                         onClicked: root.selectedOption = index
@@ -175,7 +176,7 @@ Item {
                                 }
                                 Text {
                                     visible: root.quizRevealed
-                                    text: languageController.languageCode && languageController.translate(exerciseController.feedback)
+                                    text: languageController.translate(exerciseController.feedback)
                                     color: exerciseController.feedback.startsWith("Correct.") ? Palette.success : Palette.danger
                                     font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true
                                 }
