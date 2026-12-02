@@ -42,7 +42,7 @@ Rectangle {
                 text: root.eyebrow.toUpperCase()
                 color: Palette.textSecondary
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 font.letterSpacing: 1.1
                 font.weight: Font.DemiBold
             }
@@ -51,7 +51,7 @@ Rectangle {
                 text: root.glyph
                 color: root.accent
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                font.pixelSize: Palette.scaled(19, appearanceController.uiScale)
+                font.pixelSize: Palette.scaled(19, appearanceController.uiScale * languageController.fontScale)
             }
         }
 
@@ -59,7 +59,7 @@ Rectangle {
             text: root.value
             color: Palette.textPrimary
             font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
-            font.pixelSize: Palette.scaled(28, appearanceController.uiScale)
+            font.pixelSize: Palette.scaled(28, appearanceController.uiScale * languageController.fontScale)
             font.weight: Font.Medium
         }
 
@@ -67,7 +67,7 @@ Rectangle {
             text: root.detail
             color: Palette.textSecondary
             font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-            font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale)
+            font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale)
             wrapMode: Text.WordWrap
             Layout.fillWidth: true
         }
