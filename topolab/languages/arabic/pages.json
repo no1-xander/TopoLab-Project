@@ -260,6 +260,15 @@
     "CHAPTER 03 / COMPACT SPACES": "الفصل 03 / الفضاءات المتراصة",
     "Investigate compactness in finite topological spaces, construct induced subspaces, and test the finite-intersection property.": "استكشف التراص في الفضاءات الطوبولوجية المنتهية، وأنشئ فضاءات جزئية مستحثة، واختبر خاصية التقاطع المنتهي.",
     "Navigation item": "عنصر تنقّل",
-    "Your language preference is saved and applied immediately.": "يُحفظ اختيار اللغة ويُطبّق فورًا."
+    "Your language preference is saved and applied immediately.": "يُحفظ اختيار اللغة ويُطبّق فورًا.",
+    "Results will appear here.": "ستظهر النتائج هنا.",
+    "Correct: ": "الإجابات الصحيحة: ",
+    "Open sets: ": "المجموعات المفتوحة: ",
+    "Closed sets: ": "المجموعات المغلقة: ",
+    "Isolated points: ": "النقاط المعزولة: ",
+    "Hausdorff: ": "هاوسدورف: ",
+    "Yes": "نعم",
+    "No": "لا",
+    "Built with Python, PySide6 and Qt Quick": "مبني باستخدام Python وPySide6 وQt Quick"
   }
 }
