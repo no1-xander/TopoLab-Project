@@ -60,7 +60,7 @@ Item {
 
                     TextField {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                         id: universeInput
 
                         Layout.fillWidth: true
@@ -137,7 +137,7 @@ Item {
 
                     TextArea {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                         id: basisInput
 
                         Layout.fillWidth: true
@@ -318,7 +318,7 @@ Item {
 
                     TextArea {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                         id: subbasisInput
 
                         Layout.fillWidth: true
