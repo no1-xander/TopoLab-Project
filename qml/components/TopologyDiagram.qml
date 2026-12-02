@@ -54,7 +54,7 @@ Item {
         if (!members || members.length === 0)
             return
         target.push({
-            label: label + "  " + formatSet(members),
+            label: languageController.translate(label + "  " + formatSet(members)),
             members: members,
             kind: kind,
             color: regionColors[target.length % regionColors.length],
@@ -211,31 +211,46 @@ Item {
                     Layout.fillWidth: true
                     spacing: 3
                     Text {
-                        text: "TOPOLOGY MAP"
+                        text: languageController.translate("TOPOLOGY MAP")
                         color: Palette.textPrimary
-                        font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(14, appearanceController.uiScale)
+                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 0.8
                     }
                     Text {
-                        text: "Colored outlines show membership in each visible set."
+                        text: languageController.translate("Colored outlines show membership in each visible set.")
                         color: Palette.textSecondary
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
                 }
 
                 Text {
-                    text: root.layerOptions.length + " set layers"
+                    text: root.layerOptions.length + " " + languageController.translate("set layers")
                     color: Palette.textSecondary
                     font.family: Palette.uiFont
-                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 }
             }
 
-            Canvas {
+            Item {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 330
+                Layout.minimumHeight: 240
+                Text {
+                    anchors.centerIn: parent
+                    visible: root.parseUniverse().length === 0
+                    width: parent.width - 40
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.WordWrap
+                    text: languageController.translate("Enter a finite underlying set to populate the map.")
+                    color: Palette.textSecondary
+                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
+                }
+                Canvas {
                 id: diagramCanvas
                 Layout.fillWidth: true
                 Layout.preferredHeight: 330
@@ -268,8 +283,6 @@ Item {
                         ctx.fillStyle = "#CBB5A7"
                         ctx.font = "13px sans-serif"
                         ctx.textAlign = "center"
-                        ctx.fillText("Enter a finite underlying set to populate the map.",
-                                      width / 2, height / 2)
                         return
                     }
 
@@ -292,6 +305,7 @@ Item {
 
                 onWidthChanged: requestPaint()
                 onHeightChanged: requestPaint()
+                }
             }
 
             RowLayout {
@@ -302,16 +316,16 @@ Item {
                     text: "Elements of X"
                     color: Palette.textSecondary
                     font.family: Palette.uiFont
-                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 }
                 Item { Layout.fillWidth: true }
                 Text {
-                    text: root.parseUniverse().length + " points · "
+                    text: root.parseUniverse().length + languageController.translate(" points · ")
                           + root.layerOptions.filter(function (layer) { return layer.visible }).length
-                          + " sets shown"
+                          + languageController.translate(" sets shown")
                     color: Palette.textSecondary
                     font.family: Palette.uiFont
-                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 }
             }
 
@@ -332,19 +346,19 @@ Item {
                     RowLayout {
                         Layout.fillWidth: true
                         Text {
-                            text: "SET VISIBILITY"
+                            text: languageController.translate("SET VISIBILITY")
                             color: Palette.textPrimary
                             font.family: Palette.uiFont
-                            font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                            font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.Bold
                             font.letterSpacing: 0.9
                         }
                         Item { Layout.fillWidth: true }
                         Text {
-                            text: "Toggle set outlines"
+                            text: languageController.translate("Toggle set outlines")
                             color: Palette.textSecondary
                             font.family: Palette.uiFont
-                            font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                            font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                         }
                     }
 
@@ -386,7 +400,7 @@ Item {
                                         anchors.centerIn: parent
                                         text: "✓"
                                         color: "#24150F"
-                                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                                         font.weight: Font.Bold
                                         visible: layerToggle.checked
                                     }
@@ -397,7 +411,7 @@ Item {
                                     text: modelData.label
                                     color: layerToggle.checked ? Palette.textPrimary : Palette.textSecondary
                                     font.family: Palette.uiFont
-                                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                                     verticalAlignment: Text.AlignVCenter
                                     elide: Text.ElideRight
                                 }
@@ -406,10 +420,10 @@ Item {
 
                         Text {
                             visible: root.layerOptions.length === 0
-                            text: "No non-empty sets to display. The empty set has no elements to draw."
+                            text: languageController.translate("No non-empty sets to display. The empty set has no elements to draw.")
                             color: Palette.textSecondary
                             font.family: Palette.uiFont
-                            font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                            font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         }
                     }
                 }
@@ -417,10 +431,10 @@ Item {
 
             Text {
                 Layout.fillWidth: true
-                text: "Each colored outline wraps only an element that belongs to that set. These badges show membership—not geometric neighborhoods. The empty set is required by every topology but is omitted here because it contains no elements."
+                text: languageController.translate("Each colored outline wraps only an element that belongs to that set. These badges show membership—not geometric neighborhoods. The empty set is required by every topology but is omitted here because it contains no elements.")
                 color: Palette.textSecondary
                 font.family: Palette.uiFont
-                font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 wrapMode: Text.WordWrap
             }
         }
