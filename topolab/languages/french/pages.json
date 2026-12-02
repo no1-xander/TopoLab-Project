@@ -274,6 +274,8 @@
     "MATHEMATICAL INPUT": "SAISIE MATHÉMATIQUE",
     "Sets": "Ensembles",
     "Editing": "Édition",
-    "Clear": "Effacer"
+    "Clear": "Effacer",
+    "TopoLab — Interactive Topology Laboratory": "TopoLab — Laboratoire interactif de topologie",
+    "  ·  Built with Python, PySide6 and Qt Quick": "  ·  Développé avec Python, PySide6 et Qt Quick"
   }
 }
