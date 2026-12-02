@@ -707,7 +707,7 @@ ApplicationWindow {
             }
 
             Text {
-                text: languageController.languageCode && languageController.translate("Version ") + Qt.application.version + "  ·  Built with Python, PySide6 and Qt Quick"
+                text: languageController.languageCode && languageController.translate("Version ") + Qt.application.version + (languageController.languageCode && languageController.translate("  ·  Built with Python, PySide6 and Qt Quick"))
                 color: Palette.textSecondary
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                 font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
