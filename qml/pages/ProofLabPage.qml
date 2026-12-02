@@ -6,6 +6,8 @@ import "../components"
 
 Item {
     id: root
+    LayoutMirroring.enabled: languageController.isRtl
+    LayoutMirroring.childrenInherit: true
     property int selectedOption: -1
     property bool quizRevealed: false
     property string mode: "study"
@@ -39,15 +41,16 @@ Item {
         RowLayout {
             Layout.fillWidth: true
             ComboBox {
+            LayoutMirroring.enabled: false
                 id: sheetPicker
                 model: ["All exercises", "Sheet N1", "Sheet N2", "Sheet N3 · Complete Spaces", "Chapter 2 · 15.1–15.5", "Chapter 3 · §3.7 (1–10)"]
                 onActivated: { exerciseController.setSheet(["ALL", "N1", "N2", "N3", "CH2", "CH3"][currentIndex]); root.resetQuiz() }
             }
             Item { Layout.fillWidth: true }
-            HoverButton { text: "Study"; highlighted: root.mode === "study"; onClicked: { root.mode = "study"; root.resetQuiz() } }
-            HoverButton { text: "Theory"; highlighted: root.mode === "theory"; onClicked: { root.mode = "theory"; root.resetQuiz() } }
-            HoverButton { text: "Quiz"; highlighted: root.mode === "quiz"; onClicked: { root.mode = "quiz"; root.resetQuiz() } }
-            HoverButton { text: "Example checker"; highlighted: root.mode === "example"; onClicked: { root.mode = "example"; root.resetQuiz() } }
+            HoverButton { text: languageController.translate("Study"); highlighted: root.mode === "study"; onClicked: { root.mode = "study"; root.resetQuiz() } }
+            HoverButton { text: languageController.translate("Theory"); highlighted: root.mode === "theory"; onClicked: { root.mode = "theory"; root.resetQuiz() } }
+            HoverButton { text: languageController.translate("Quiz"); highlighted: root.mode === "quiz"; onClicked: { root.mode = "quiz"; root.resetQuiz() } }
+            HoverButton { text: languageController.translate("Example checker"); highlighted: root.mode === "example"; onClicked: { root.mode = "example"; root.resetQuiz() } }
         }
         RowLayout {
             Layout.fillWidth: true
@@ -60,7 +63,7 @@ Item {
                 radius: 10; color: Palette.panel; border.color: Palette.border
                 ColumnLayout {
                     anchors.fill: parent; anchors.margins: 10
-                    Text { text: "EXERCISE INDEX"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
+                    Text { text: languageController.translate("EXERCISE INDEX"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
                     ListView {
                         Layout.fillWidth: true; Layout.fillHeight: true; clip: true
                         model: exerciseController.exercises
@@ -126,17 +129,18 @@ Item {
                                     id: partContent
                                     anchors.fill: parent; anchors.margins: 10; spacing: 6
                                     Text { text: (index + 1) + ". " + modelData; color: Palette.textPrimary; font.pixelSize: Palette.scaled(13, appearanceController.uiScale); wrapMode: Text.WordWrap; width: parent.width }
-                                    Text { text: "SOLUTION EXPLANATION"; color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.weight: Font.Bold }
+                                    Text { text: languageController.translate("SOLUTION EXPLANATION"); color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.weight: Font.Bold }
                                     Text { text: (exerciseController.currentExercise.solutions || [])[index] || ""; color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale); wrapMode: Text.WordWrap; width: parent.width }
-                                    Text { text: "YOUR PROOF DRAFT · SAVED LOCALLY"; color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.weight: Font.Bold }
+                                    Text { text: languageController.translate("YOUR PROOF DRAFT · SAVED LOCALLY"); color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.weight: Font.Bold }
                                     TextArea {
+            LayoutMirroring.enabled: false
                                         width: parent.width; height: 78
                                         text: exerciseController.draftFor(exerciseController.currentExercise.id, index)
                                         placeholderText: "Write your proof or reasoning here…"
                                         wrapMode: TextEdit.Wrap
                                         onTextChanged: exerciseController.saveDraft(exerciseController.currentExercise.id, index, text)
                                     }
-                                    Text { text: "Saved on this device. The draft is not automatically proof-checked."; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); wrapMode: Text.WordWrap; width: parent.width }
+                                    Text { text: languageController.translate("Saved on this device. The draft is not automatically proof-checked."); color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); wrapMode: Text.WordWrap; width: parent.width }
                                 }
                             }
                         }
@@ -147,8 +151,9 @@ Item {
                             ColumnLayout {
                                 id: quizContent
                                 anchors.fill: parent; anchors.margins: 12; spacing: 8
-                                Text { text: "PRACTISE A SUBQUESTION"; color: Palette.cyan; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
+                                Text { text: languageController.translate("PRACTISE A SUBQUESTION"); color: Palette.cyan; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
                                 ComboBox {
+            LayoutMirroring.enabled: false
                                     Layout.fillWidth: true
                                     model: exerciseController.currentExercise.parts || []
                                     currentIndex: exerciseController.currentPartIndex
@@ -166,7 +171,7 @@ Item {
                                     }
                                 }
                                 HoverButton {
-                                    text: "Check answer"; enabled: root.selectedOption >= 0 && !root.quizRevealed
+                                    text: languageController.translate("Check answer"); enabled: root.selectedOption >= 0 && !root.quizRevealed
                                     onClicked: { exerciseController.checkAnswer(root.selectedOption); root.quizRevealed = true }
                                 }
                                 Text {
@@ -175,8 +180,8 @@ Item {
                                     color: exerciseController.feedback.startsWith("Correct.") ? Palette.success : Palette.danger
                                     font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true
                                 }
-                                Text { text: "Attempts: " + exerciseController.progress.attempts + " · Correct: " + exerciseController.progress.correct; color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale) }
-                                HoverButton { visible: root.quizRevealed; text: "Try again"; onClicked: root.resetQuiz() }
+                                Text { text: languageController.translate("Attempts: ") + exerciseController.progress.attempts + " · Correct: " + exerciseController.progress.correct; color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale) }
+                                HoverButton { visible: root.quizRevealed; text: languageController.translate("Try again"); onClicked: root.resetQuiz() }
                             }
                         }
                         Rectangle {
@@ -186,14 +191,14 @@ Item {
                             ColumnLayout {
                                 id: exampleContent
                                 anchors.fill: parent; anchors.margins: 12; spacing: 8
-                                Text { text: "FINITE TOPOLOGICAL SPACE"; color: Palette.cyan; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
-                                Text { text: "X: comma-separated labels. τ: separate open sets with semicolons; use ∅ for empty and X for the whole set. A: comma-separated subset."; color: Palette.textSecondary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true }
+                                Text { text: languageController.translate("FINITE TOPOLOGICAL SPACE"); color: Palette.cyan; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
+                                Text { text: languageController.translate("X: comma-separated labels. τ: separate open sets with semicolons; use ∅ for empty and X for the whole set. A: comma-separated subset."); color: Palette.textSecondary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true }
                                 TextField { id: universe; Layout.fillWidth: true; onTextChanged: root.exampleResult = null; placeholderText: "X, e.g. a,b,c,d" }
                                 TextField { id: topology; Layout.fillWidth: true; onTextChanged: root.exampleResult = null; placeholderText: "τ, e.g. ∅;X;a;d;a,d" }
                                 TextField { id: subset; Layout.fillWidth: true; onTextChanged: root.exampleResult = null; placeholderText: "A, e.g. a,b,c" }
-                                HoverButton { text: "Validate and calculate"; onClicked: exampleResult = exerciseController.checkFiniteExample(universe.text, topology.text, subset.text) }
+                                HoverButton { text: languageController.translate("Validate and calculate"); onClicked: exampleResult = exerciseController.checkFiniteExample(universe.text, topology.text, subset.text) }
                                 TextArea { Layout.fillWidth: true; height: 190; readOnly: true; wrapMode: TextEdit.Wrap; font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale); text: root.resultText(root.exampleResult); placeholderText: "Results will appear here." }
-                                Text { text: "Exact finite-space calculations, up to 10 points. Infinite-space examples and free-form proof verification are not claimed."; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true }
+                                Text { text: languageController.translate("Exact finite-space calculations, up to 10 points. Infinite-space examples and free-form proof verification are not claimed."); color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true }
                             }
                         }
                     }
@@ -214,13 +219,13 @@ Item {
                     width: parent.width
                     spacing: 12
                     Text {
-                        text: "COMPLETE METRIC SPACES · THEORY"
+                        text: languageController.translate("COMPLETE METRIC SPACES · THEORY")
                         color: Palette.cyan
                         font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                         font.weight: Font.Bold
                     }
                     Text {
-                        text: "Core definitions and eight theorem proof walkthroughs for Exercise Sheet N3."
+                        text: languageController.translate("Core definitions and eight theorem proof walkthroughs for Exercise Sheet N3.")
                         color: Palette.textSecondary
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
@@ -260,7 +265,7 @@ Item {
                                     Layout.fillWidth: true
                                 }
                                 Text {
-                                    text: "ASSUMPTIONS"
+                                    text: languageController.translate("ASSUMPTIONS")
                                     color: Palette.cyan
                                     font.pixelSize: Palette.scaled(9, appearanceController.uiScale)
                                     font.weight: Font.Bold
@@ -272,7 +277,7 @@ Item {
                                     Layout.fillWidth: true
                                 }
                                 Text {
-                                    text: "PROOF STRATEGY"
+                                    text: languageController.translate("PROOF STRATEGY")
                                     color: Palette.cyan
                                     font.pixelSize: Palette.scaled(9, appearanceController.uiScale)
                                     font.weight: Font.Bold
@@ -284,7 +289,7 @@ Item {
                                     Layout.fillWidth: true
                                 }
                                 Text {
-                                    text: "PROOF WALKTHROUGH"
+                                    text: languageController.translate("PROOF WALKTHROUGH")
                                     color: Palette.cyan
                                     font.pixelSize: Palette.scaled(9, appearanceController.uiScale)
                                     font.weight: Font.Bold
@@ -299,7 +304,7 @@ Item {
                                     }
                                 }
                                 Text {
-                                    text: "CONCLUSION"
+                                    text: languageController.translate("CONCLUSION")
                                     color: Palette.cyan
                                     font.pixelSize: Palette.scaled(9, appearanceController.uiScale)
                                     font.weight: Font.Bold
