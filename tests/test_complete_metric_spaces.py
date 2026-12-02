@@ -19,7 +19,7 @@ def line_metric(points):
     )
 
 
-class CompleteMetricProofLibraryTests:
+class TestCompleteMetricProofLibrary:
     def test_all_sheet_theorems_have_complete_walkthroughs(self):
         proofs = available_complete_metric_proofs()
         assert len(proofs) == 8
@@ -41,7 +41,7 @@ class CompleteMetricProofLibraryTests:
             get_complete_metric_proof("not-a-theorem")
 
 
-class FiniteMetricSequenceEngineTests:
+class TestFiniteMetricSequenceEngine:
     def test_constant_repeating_tail_is_cauchy(self):
         result = check_metric_sequence_cauchy(
             line_metric({0, 1, 2}),
