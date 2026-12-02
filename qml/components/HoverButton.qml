@@ -17,7 +17,7 @@ Button {
         text: root.text
         color: root.enabled ? Palette.textPrimary : Palette.textSecondary
         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-        font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+        font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
         font.weight: Font.DemiBold
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
