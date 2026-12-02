@@ -51,6 +51,12 @@ class LanguageController(QObject):
         ui = self._pages.get("ui", {})
         return str(ui.get(source, source))
 
+    @Slot(str, str, result=str)
+    def term(self, category: str, key: str) -> str:
+        """Return a localized mathematical term without changing notation."""
+        group = self._terms.get(category, {})
+        return str(group.get(key, key))
+
     @Slot(str)
     def setLanguage(self, language: str) -> None:
         normalized = str(language).lower()
