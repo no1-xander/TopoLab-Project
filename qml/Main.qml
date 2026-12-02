@@ -121,12 +121,12 @@ ApplicationWindow {
                             width: 39; height: 39; radius: 12
                             color: Palette.terracotta
                             border.color: "#D17A58"; border.width: 1
-                            Text { anchors.centerIn: parent; text: "τ"; color: Palette.textPrimary; font.pixelSize: Palette.scaled(27, appearanceController.uiScale); font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont }
+                            Text { anchors.centerIn: parent; text: "τ"; color: Palette.textPrimary; font.pixelSize: Palette.scaled(27, appearanceController.uiScale * languageController.fontScale); font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont }
                         }
                         ColumnLayout {
                             spacing: 1
-                            Text { Layout.fillWidth: true; text: "TopoLab"; color: Palette.textPrimary; font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont; font.pixelSize: Palette.scaled(22, appearanceController.uiScale); font.weight: Font.DemiBold; font.letterSpacing: 0.2; elide: Text.ElideRight }
-                            Text { Layout.fillWidth: true; text: languageController.languageCode && languageController.translate("INTERACTIVE TOPOLOGY LAB"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.letterSpacing: 0.8; elide: Text.ElideRight }
+                            Text { Layout.fillWidth: true; text: "TopoLab"; color: Palette.textPrimary; font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont; font.pixelSize: Palette.scaled(22, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold; font.letterSpacing: 0.2; elide: Text.ElideRight }
+                            Text { Layout.fillWidth: true; text: languageController.languageCode && languageController.translate("INTERACTIVE TOPOLOGY LAB"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(9, appearanceController.uiScale * languageController.fontScale); font.letterSpacing: 0.8; elide: Text.ElideRight }
                         }
                     }
 
@@ -141,7 +141,7 @@ ApplicationWindow {
                     Text {
                         text: languageController.languageCode && languageController.translate("WORKSPACE")
                         color: "#8F7567"
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.5
                         Layout.leftMargin: 8
@@ -153,7 +153,7 @@ ApplicationWindow {
                     Text {
                         text: languageController.languageCode && languageController.translate("MATHEMATICAL TOOLS")
                         color: "#8F7567"
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.5
                         Layout.leftMargin: 8
@@ -189,18 +189,18 @@ ApplicationWindow {
                             anchors.margins: 11
                             spacing: 4
                             RowLayout {
-                                Text { text: languageController.languageCode && languageController.translate("ENGINE STATUS"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 1.1; font.weight: Font.Bold }
+                                Text { text: languageController.languageCode && languageController.translate("ENGINE STATUS"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale); font.letterSpacing: 1.1; font.weight: Font.Bold }
                                 Item { Layout.fillWidth: true }
                                 Rectangle { width: 6; height: 6; radius: 3; color: Palette.success }
                             }
-                            Text { text: languageController.languageCode && languageController.translate("Interactive math workspace"); color: Palette.textPrimary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); font.weight: Font.DemiBold }
-                            Text { text: languageController.languageCode && languageController.translate("Finite-space engine: ready"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale) }
+                            Text { text: languageController.languageCode && languageController.translate("Interactive math workspace"); color: Palette.textPrimary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold }
+                            Text { text: languageController.languageCode && languageController.translate("Finite-space engine: ready"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale) }
                         }
                     }
                     Text {
                         text: languageController.languageCode && languageController.translate("TOPOLAB  ·  VERSION ") + Qt.application.version
                         color: "#80685C"
-                        font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                         font.letterSpacing: 0.8
                         Layout.topMargin: 13
                         Layout.leftMargin: 3
@@ -239,14 +239,14 @@ ApplicationWindow {
                                 text: window.pageTitles[window.activePage]
                                 color: Palette.textPrimary
                                 font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
-                                font.pixelSize: Palette.scaled(22, appearanceController.uiScale)
+                                font.pixelSize: Palette.scaled(22, appearanceController.uiScale * languageController.fontScale)
                                 font.weight: Font.DemiBold
                                 elide: Text.ElideRight
                             }
                             Text {
                                 text: window.pageSubtitles[window.activePage]
                                 color: Palette.textSecondary
-                                font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                                font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                                 elide: Text.ElideRight
                             }
                         }
@@ -274,7 +274,7 @@ ApplicationWindow {
                             contentItem: Text {
                                 text: "‹"
                                 color: Palette.textPrimary
-                                font.pixelSize: Palette.scaled(27, appearanceController.uiScale)
+                                font.pixelSize: Palette.scaled(27, appearanceController.uiScale * languageController.fontScale)
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
                             }
@@ -297,7 +297,7 @@ ApplicationWindow {
                             contentItem: Text {
                                 text: "›"
                                 color: Palette.textPrimary
-                                font.pixelSize: Palette.scaled(27, appearanceController.uiScale)
+                                font.pixelSize: Palette.scaled(27, appearanceController.uiScale * languageController.fontScale)
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
                             }
@@ -346,7 +346,7 @@ ApplicationWindow {
                                     text: languageController.languageCode && languageController.translate("Application info")
                                     color: Palette.textPrimary
                                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                                     font.weight: Font.DemiBold
                                 }
                             }
@@ -392,7 +392,7 @@ ApplicationWindow {
                                 text: languageController.languageCode && languageController.translate("This workspace could not be loaded.")
                                 color: Palette.textPrimary
                                 font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
-                                font.pixelSize: Palette.scaled(24, appearanceController.uiScale)
+                                font.pixelSize: Palette.scaled(24, appearanceController.uiScale * languageController.fontScale)
                                 font.weight: Font.DemiBold
                                 wrapMode: Text.WordWrap
                                 Layout.fillWidth: true
@@ -401,7 +401,7 @@ ApplicationWindow {
                                 text: languageController.languageCode && languageController.translate("TopoLab is still running. Check the application terminal for the QML error, then return to Overview or try another workspace.")
                                 color: Palette.textSecondary
                                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                                font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                                font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                                 wrapMode: Text.WordWrap
                                 Layout.fillWidth: true
                             }
@@ -439,14 +439,14 @@ ApplicationWindow {
                             color: pageLoader.status === Loader.Error ? Palette.danger
                                    : pageLoader.status === Loader.Ready ? Palette.success
                                    : Palette.warning
-                            font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                            font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.Bold
                             font.letterSpacing: 1
                         }
-                        Text { text: "·"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale) }
-                        Text { text: languageController.languageCode && languageController.translate("Local session"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale) }
+                        Text { text: "·"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale) }
+                        Text { text: languageController.languageCode && languageController.translate("Local session"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale) }
                         Item { Layout.fillWidth: true }
-                        Text { text: languageController.languageCode && languageController.translate("COURSE WORKSPACE  /  CHAPTERS 1–3"); color: "#8F7567"; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 0.7 }
+                        Text { text: languageController.languageCode && languageController.translate("COURSE WORKSPACE  /  CHAPTERS 1–3"); color: "#8F7567"; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale); font.letterSpacing: 0.7 }
                     }
                 }
             }
@@ -478,14 +478,14 @@ ApplicationWindow {
                     text: languageController.languageCode && languageController.translate("Settings")
                     color: Palette.textPrimary
                     font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
-                    font.pixelSize: Palette.scaled(17, appearanceController.uiScale)
+                    font.pixelSize: Palette.scaled(17, appearanceController.uiScale * languageController.fontScale)
                     font.weight: Font.DemiBold
                 }
                 Item { Layout.fillWidth: true }
                 Text {
                     text: "⚙"
                     color: Palette.terracottaBright
-                    font.pixelSize: Palette.scaled(17, appearanceController.uiScale)
+                    font.pixelSize: Palette.scaled(17, appearanceController.uiScale * languageController.fontScale)
                 }
             }
 
@@ -499,7 +499,7 @@ ApplicationWindow {
                 text: languageController.languageCode && languageController.translate("Font size")
                 color: Palette.textPrimary
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.DemiBold
             }
 
@@ -509,14 +509,14 @@ ApplicationWindow {
                     text: languageController.languageCode && languageController.translate("Interface text size")
                     color: Palette.textSecondary
                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                    font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                    font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                 }
                 Item { Layout.fillWidth: true }
                 Text {
                     text: Math.round(window.uiScale * 100) + "%"
                     color: Palette.cyan
                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                     font.weight: Font.Bold
                 }
             }
@@ -537,14 +537,14 @@ ApplicationWindow {
                     text: languageController.languageCode && languageController.translate("Compact")
                     color: Palette.textSecondary
                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 }
                 Item { Layout.fillWidth: true }
                 Text {
                     text: languageController.languageCode && languageController.translate("Large")
                     color: Palette.textSecondary
                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 }
                 HoverButton {
                     text: languageController.languageCode && languageController.translate("Reset")
@@ -558,7 +558,7 @@ ApplicationWindow {
                         text: parent.text
                         color: Palette.textPrimary
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }
@@ -575,7 +575,7 @@ ApplicationWindow {
                 text: languageController.languageCode && languageController.translate("Language")
                 color: Palette.textPrimary
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.DemiBold
             }
 
@@ -595,7 +595,7 @@ ApplicationWindow {
                 text: languageController.languageCode && languageController.translate("Your language preference is saved and applied immediately.")
                 color: Palette.textSecondary
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 wrapMode: Text.WordWrap
             }
 
@@ -653,7 +653,7 @@ ApplicationWindow {
                         text: "τ"
                         color: Palette.textPrimary
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
-                        font.pixelSize: Palette.scaled(31, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(31, appearanceController.uiScale * languageController.fontScale)
                     }
                 }
 
@@ -664,14 +664,14 @@ ApplicationWindow {
                         text: "TopoLab"
                         color: Palette.textPrimary
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
-                        font.pixelSize: Palette.scaled(25, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(25, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
                     Text {
                         text: languageController.languageCode && languageController.translate("INTERACTIVE TOPOLOGY LABORATORY")
                         color: Palette.cyan
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.scaled(9, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(9, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
                     }
@@ -683,7 +683,7 @@ ApplicationWindow {
                 text: window.appDescription
                 color: Palette.textSecondary
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                font.pixelSize: Palette.scaled(Palette.bodyLargeSize, appearanceController.uiScale)
+                font.pixelSize: Palette.scaled(Palette.bodyLargeSize, appearanceController.uiScale * languageController.fontScale)
                 wrapMode: Text.WordWrap
             }
 
@@ -697,7 +697,7 @@ ApplicationWindow {
                 text: languageController.languageCode && languageController.translate("CREATED BY")
                 color: Palette.cyan
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                font.pixelSize: Palette.scaled(Palette.labelSize, appearanceController.uiScale)
+                font.pixelSize: Palette.scaled(Palette.labelSize, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.Bold
                 font.letterSpacing: 1.2
             }
@@ -706,7 +706,7 @@ ApplicationWindow {
                 text: window.creatorName
                 color: Palette.textPrimary
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
-                font.pixelSize: Palette.scaled(21, appearanceController.uiScale)
+                font.pixelSize: Palette.scaled(21, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.DemiBold
             }
 
@@ -714,7 +714,7 @@ ApplicationWindow {
                 text: languageController.languageCode && languageController.translate("Version ") + Qt.application.version + (languageController.languageCode && languageController.translate("  ·  Built with Python, PySide6 and Qt Quick"))
                 color: Palette.textSecondary
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                 wrapMode: Text.WordWrap
                 Layout.fillWidth: true
             }
@@ -736,7 +736,7 @@ ApplicationWindow {
                     text: parent.text
                     color: Palette.textPrimary
                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                     font.weight: Font.DemiBold
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
