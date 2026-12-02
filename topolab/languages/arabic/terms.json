@@ -1,0 +1,61 @@
+{
+  "language": "ar",
+  "direction": "rtl",
+  "topology": {
+    "topology": "طوبولوجيا",
+    "topological_space": "فضاء طوبولوجي",
+    "open_set": "مجموعة مفتوحة",
+    "closed_set": "مجموعة مغلقة",
+    "neighborhood": "جوار",
+    "interior": "داخل المجموعة",
+    "closure": "الملاصقة",
+    "closure_standard": "إغلاق المجموعة",
+    "closure_note": "تُعتمد «الملاصقة» وفق المصطلح الذي يستعمله الأستاذ، مع إبقاء «إغلاق المجموعة» مرادفًا توضيحيًا.",
+    "adherent_point": "نقطة ملاصقة",
+    "boundary": "حدّ المجموعة",
+    "accumulation_point": "نقطة تراكم",
+    "basis": "أساس",
+    "subbasis": "أساس جزئي",
+    "generated_topology": "الطوبولوجيا المولّدة",
+    "discrete_topology": "الطوبولوجيا المنفصلة",
+    "indiscrete_topology": "الطوبولوجيا التافهة",
+    "hausdorff_space": "فضاء هاوسدورف",
+    "continuous_map": "تطبيق متصل",
+    "homeomorphism": "تماثل طوبولوجي",
+    "compact_space": "فضاء متراص",
+    "open_cover": "تغطية مفتوحة",
+    "finite_subcover": "تغطية جزئية منتهية",
+    "finite_intersection_property": "خاصية التقاطع المنتهي"
+  },
+  "set_theory": {
+    "set": "مجموعة",
+    "element": "عنصر",
+    "element_of": "عنصر من",
+    "subset": "مجموعة جزئية",
+    "empty_set": "المجموعة الخالية",
+    "complement": "المتممة",
+    "union": "الاتحاد",
+    "intersection": "التقاطع",
+    "power_set": "مجموعة الأجزاء"
+  },
+  "metric_spaces": {
+    "metric": "مسافة",
+    "metric_space": "فضاء متري",
+    "open_ball": "كرة مفتوحة",
+    "closed_ball": "كرة مغلقة",
+    "bounded": "محدود",
+    "complete": "تام",
+    "complete_metric_space": "فضاء متري تام",
+    "cauchy_sequence": "متتالية كوشي",
+    "convergent_sequence": "متتالية متقاربة",
+    "limit": "نهاية",
+    "subsequence": "متتالية جزئية"
+  },
+  "mathematical_notation": {
+    "preserve_latin_symbols": true,
+    "preserve_equations": true,
+    "preserve_set_notation": true,
+    "preserve_code_and_user_input": true,
+    "examples": ["X", "A", "a", "b", "c", "x ∈ A", "A ⊆ X", "int(A)", "cl(A)", "∂A", "τ"]
+  }
+}
