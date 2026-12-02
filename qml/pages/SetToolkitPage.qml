@@ -56,8 +56,6 @@ Item {
                         font.letterSpacing: 1.2
                     }
                     ComboBox {
-            LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
                         id: operationBox
                         Layout.fillWidth: true
                         model: [
@@ -101,7 +99,7 @@ Item {
                             }
                             TextField {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                                 id: firstSetField
                                 Layout.fillWidth: true
                                 text: "a, b"
@@ -124,7 +122,7 @@ Item {
                             }
                             TextField {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                                 id: secondSetField
                                 Layout.fillWidth: true
                                 text: "b, c"
@@ -146,7 +144,7 @@ Item {
                             }
                             TextField {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                                 id: universeField
                                 Layout.fillWidth: true
                                 text: "a, b, c, d"
@@ -221,7 +219,7 @@ Item {
                     }
                     TextArea {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.max(110, contentHeight + 28)
                         readOnly: true
