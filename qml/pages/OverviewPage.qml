@@ -6,15 +6,17 @@ import "../components"
 
 Item {
     id: root
+    LayoutMirroring.enabled: languageController.isRtl
+    LayoutMirroring.childrenInherit: true
 
     signal navigateRequested(int pageIndex)
 
     property var actions: [
-        { title: "Space explorer", detail: "Build a finite space and inspect its topology.", icon: "network", page: 1, tag: "START HERE" },
-        { title: "Set toolkit", detail: "Work with subsets, operations and set identities.", icon: "layers", page: 2, tag: "SETS" },
-        { title: "Exercise & quiz", detail: "Practice the course with guided questions.", icon: "book-open", page: 3, tag: "PRACTICE" },
-        { title: "Metric laboratory", detail: "Explore distances, balls and metric topologies.", icon: "ruler", page: 4, tag: "METRICS" },
-        { title: "Basis laboratory", detail: "Test bases, subbases and generated topologies.", icon: "grid", page: 5, tag: "STRUCTURE" },
+        { title: languageController.translate("Space explorer"), detail: languageController.translate("Build a finite space and inspect its topology."), icon: "network", page: 1, tag: languageController.translate("START HERE") },
+        { title: languageController.translate("Set toolkit"), detail: languageController.translate("Work with subsets, operations and set identities."), icon: "layers", page: 2, tag: languageController.translate("SETS") },
+        { title: languageController.translate("Exercise & quiz"), detail: "Practice the course with guided questions.", icon: "book-open", page: 3, tag: "PRACTICE" },
+        { title: languageController.translate("Metric laboratory"), detail: "Explore distances, balls and metric topologies.", icon: "ruler", page: 4, tag: "METRICS" },
+        { title: languageController.translate("Basis laboratory"), detail: "Test bases, subbases and generated topologies.", icon: "grid", page: 5, tag: "STRUCTURE" },
         { title: "Compactness lab", detail: "Study compactness and finite-intersection ideas.", icon: "compass", page: 6, tag: "CHAPTER 3" }
     ]
 
@@ -53,7 +55,7 @@ Item {
                         Layout.fillWidth: true
                         spacing: 10
                         Text {
-                            text: "BEGIN WITH A SPACE"
+                            text: languageController.translate("BEGIN WITH A SPACE")
                             color: Palette.cyan
                             font.family: Palette.uiFont
                             font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
@@ -61,7 +63,7 @@ Item {
                             font.letterSpacing: 1.5
                         }
                         Text {
-                            text: "Explore the topology of a set."
+                            text: languageController.translate("Explore the topology of a set.")
                             color: Palette.textPrimary
                             font.family: Palette.displayFont
                             font.pixelSize: Palette.scaled(29, appearanceController.uiScale)
@@ -70,7 +72,7 @@ Item {
                             Layout.fillWidth: true
                         }
                         Text {
-                            text: "Enter X and a topology τ. Validate the axioms, choose a subset, then see how its interior, closure and boundary relate."
+                            text: languageController.translate("Enter X and a topology τ. Validate the axioms, choose a subset, then see how its interior, closure and boundary relate.")
                             color: Palette.textSecondary
                             font.family: Palette.uiFont
                             font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
@@ -78,7 +80,7 @@ Item {
                             Layout.fillWidth: true
                         }
                         ActionButton {
-                            label: "Open space explorer"
+                            label: languageController.translate("Open space explorer")
                             iconName: "arrow-up-right"
                             primary: true
                             onClicked: root.navigateRequested(1)
@@ -126,7 +128,7 @@ Item {
                 Layout.fillWidth: true
                 spacing: 8
                 Text {
-                    text: "QUICK ACTIONS"
+                    text: languageController.translate("QUICK ACTIONS")
                     color: Palette.textPrimary
                     font.family: Palette.uiFont
                     font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
@@ -135,7 +137,7 @@ Item {
                 }
                 Item { Layout.fillWidth: true }
                 Text {
-                    text: "Choose a workspace"
+                    text: languageController.translate("Choose a workspace")
                     color: Palette.textSecondary
                     font.family: Palette.uiFont
                     font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -238,14 +240,14 @@ Item {
                         Layout.fillWidth: true
                         spacing: 4
                         Text {
-                            text: "A mathematical tool, not just a calculator."
+                            text: languageController.translate("A mathematical tool, not just a calculator.")
                             color: Palette.textPrimary
                             font.family: Palette.displayFont
                             font.pixelSize: Palette.scaled(19, appearanceController.uiScale)
                             font.weight: Font.DemiBold
                         }
                         Text {
-                            text: "TopoLab is designed to make the structure behind each result visible: the set, the topology, and the definitions that connect them."
+                            text: languageController.translate("TopoLab is designed to make the structure behind each result visible: the set, the topology, and the definitions that connect them.")
                             color: Palette.textSecondary
                             font.family: Palette.uiFont
                             font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
