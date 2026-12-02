@@ -12,10 +12,10 @@ ApplicationWindow {
     height: 920
     minimumWidth: 980
     minimumHeight: 700
-    title: "TopoLab — Interactive Topology Laboratory"
+    title: languageController.translate("TopoLab — Interactive Topology Laboratory")
     color: Palette.canvas
     property string creatorName: "Salah Eddine Bouragba"
-    property string appDescription: "An interactive laboratory for learning and exploring topology."
+    property string appDescription: languageController.translate("An interactive laboratory for learning and exploring topology.")
     property real uiScale: appearanceController.uiScale
 
     property int activePage: 0
@@ -58,22 +58,22 @@ ApplicationWindow {
         activePage = next
     }
     property var pageTitles: [
-        "Overview",
-        "Space explorer",
-        "Set toolkit",
-        "Exercise & quiz",
-        "Metric laboratory",
-        "Basis laboratory",
-        "Compactness laboratory"
+        languageController.translate("Overview"),
+        languageController.translate("Space explorer"),
+        languageController.translate("Set toolkit"),
+        languageController.translate("Exercise & quiz"),
+        languageController.translate("Metric laboratory"),
+        languageController.translate("Basis laboratory"),
+        languageController.translate("Compactness laboratory")
     ]
     property var pageSubtitles: [
-        "A workspace for mathematical exploration",
-        "Define X and inspect a proposed topology",
-        "Build the set operations used throughout topology",
-        "Study course exercises and test your understanding",
-        "Explore distances, balls, and metric topologies",
-        "Validate bases, explore subbases, and generate topologies",
-        "Study compactness, induced subspaces, and the finite-intersection property",
+        languageController.translate("A workspace for mathematical exploration"),
+        languageController.translate("Define X and inspect a proposed topology"),
+        languageController.translate("Build the set operations used throughout topology"),
+        languageController.translate("Study course exercises and test your understanding"),
+        languageController.translate("Explore distances, balls, and metric topologies"),
+        languageController.translate("Validate bases, explore subbases, and generate topologies"),
+        languageController.translate("Study compactness, induced subspaces, and the finite-intersection property"),
     ]
     property var pageFiles: [
         "pages/OverviewPage.qml",
@@ -91,6 +91,7 @@ ApplicationWindow {
 
         RowLayout {
             anchors.fill: parent
+            layoutDirection: languageController.isRtl ? Qt.RightToLeft : Qt.LeftToRight
             spacing: 0
 
             // Left navigation rail.
@@ -136,7 +137,7 @@ ApplicationWindow {
                     }
 
                     Text {
-                        text: "WORKSPACE"
+                        text: languageController.translate("WORKSPACE")
                         color: "#8F7567"
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
@@ -148,7 +149,7 @@ ApplicationWindow {
                     NavItem { Layout.fillWidth: true; label: "Overview"; iconName: "home"; active: window.activePage === 0; onActivated: window.navigateTo(0) }
 
                     Text {
-                        text: "MATHEMATICAL TOOLS"
+                        text: languageController.translate("MATHEMATICAL TOOLS")
                         color: "#8F7567"
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
@@ -186,12 +187,12 @@ ApplicationWindow {
                             anchors.margins: 11
                             spacing: 4
                             RowLayout {
-                                Text { text: "ENGINE STATUS"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 1.1; font.weight: Font.Bold }
+                                Text { text: languageController.translate("ENGINE STATUS"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 1.1; font.weight: Font.Bold }
                                 Item { Layout.fillWidth: true }
                                 Rectangle { width: 6; height: 6; radius: 3; color: Palette.success }
                             }
-                            Text { text: "Interactive math workspace"; color: Palette.textPrimary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); font.weight: Font.DemiBold }
-                            Text { text: "Finite-space engine: ready"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale) }
+                            Text { text: languageController.translate("Interactive math workspace"); color: Palette.textPrimary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); font.weight: Font.DemiBold }
+                            Text { text: languageController.translate("Finite-space engine: ready"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale) }
                         }
                     }
                     Text {
@@ -257,7 +258,7 @@ ApplicationWindow {
                             enabled: window.canGoBack
                             onClicked: window.goBack()
                             ToolTip.visible: hovered
-                            ToolTip.text: "Go back (Alt+Left / Mouse 4)"
+                            ToolTip.text: languageController.translate("Go back (Alt+Left / Mouse 4)")
                             background: Rectangle {
                                 radius: 10
                                 color: parent.down ? Palette.panelSoft : (parent.hovered && parent.enabled ? Palette.panelRaised : "transparent")
@@ -280,7 +281,7 @@ ApplicationWindow {
                             enabled: window.canGoForward
                             onClicked: window.goForward()
                             ToolTip.visible: hovered
-                            ToolTip.text: "Go forward (Alt+Right / Mouse 5)"
+                            ToolTip.text: languageController.translate("Go forward (Alt+Right / Mouse 5)")
                             background: Rectangle {
                                 radius: 10
                                 color: parent.down ? Palette.panelSoft : (parent.hovered && parent.enabled ? Palette.panelRaised : "transparent")
@@ -306,7 +307,7 @@ ApplicationWindow {
                             Layout.minimumHeight: 38
                             Layout.maximumHeight: 38
                             ToolTip.visible: hovered
-                            ToolTip.text: "Settings"
+                            ToolTip.text: languageController.translate("Settings")
                             onClicked: settingsPopup.open()
                             background: Rectangle {
                                 radius: 10
@@ -314,10 +315,13 @@ ApplicationWindow {
                                 border.color: parent.hovered ? Palette.terracottaBright : Palette.border
                                 border.width: 1
                             }
-                            contentItem: Icon {
-                                name: "settings"
-                                iconSize: 19
-                                anchors.centerIn: parent
+                            contentItem: Text {
+                                text: "⚙"
+                                color: Palette.textPrimary
+                                font.family: "Segoe UI Symbol"
+                                font.pixelSize: 20
+                                horizontalAlignment: Text.AlignHCenter
+                                verticalAlignment: Text.AlignVCenter
                             }
                         }
 
@@ -340,7 +344,7 @@ ApplicationWindow {
                                 spacing: 9
                                 Icon { name: "help-circle"; iconSize: 17; iconOpacity: 0.95 }
                                 Text {
-                                    text: "Application info"
+                                    text: languageController.translate("Application info")
                                     color: Palette.textPrimary
                                     font.family: Palette.uiFont
                                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
@@ -440,9 +444,9 @@ ApplicationWindow {
                             font.letterSpacing: 1
                         }
                         Text { text: "·"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale) }
-                        Text { text: "Local session"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale) }
+                        Text { text: languageController.translate("Local session"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale) }
                         Item { Layout.fillWidth: true }
-                        Text { text: "COURSE WORKSPACE  /  CHAPTERS 1–3"; color: "#8F7567"; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 0.7 }
+                        Text { text: languageController.translate("COURSE WORKSPACE  /  CHAPTERS 1–3"); color: "#8F7567"; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 0.7 }
                     }
                 }
             }
@@ -500,7 +504,7 @@ ApplicationWindow {
             RowLayout {
                 Layout.fillWidth: true
                 Text {
-                    text: "Interface text size"
+                    text: languageController.translate("Interface text size")
                     color: Palette.textSecondary
                     font.family: Palette.uiFont
                     font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -528,20 +532,20 @@ ApplicationWindow {
             RowLayout {
                 Layout.fillWidth: true
                 Text {
-                    text: "Compact"
+                    text: languageController.translate("Compact")
                     color: Palette.textSecondary
                     font.family: Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                 }
                 Item { Layout.fillWidth: true }
                 Text {
-                    text: "Large"
+                    text: languageController.translate("Large")
                     color: Palette.textSecondary
                     font.family: Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                 }
                 HoverButton {
-                    text: "Reset"
+                    text: languageController.translate("Reset")
                     onClicked: appearanceController.setUiScale(1.0)
                     background: Rectangle {
                         radius: 7
@@ -577,16 +581,16 @@ ApplicationWindow {
                 id: languageSelector
                 Layout.fillWidth: true
                 model: ["🇬🇧  English", "🇫🇷  Français", "🇩🇿  العربية"]
-                currentIndex: appearanceController.languageCode === "fr" ? 1
-                              : appearanceController.languageCode === "ar" ? 2 : 0
+                currentIndex: languageController.languageCode === "fr" ? 1
+                              : languageController.languageCode === "ar" ? 2 : 0
                 onActivated: {
-                    appearanceController.setLanguage(index === 1 ? "fr" : index === 2 ? "ar" : "en")
+                    languageController.setLanguage(index === 1 ? "fr" : index === 2 ? "ar" : "en")
                 }
             }
 
             Text {
                 Layout.fillWidth: true
-                text: "Your language preference is saved; interface translations are being connected."
+                text: languageController.translate("Your language preference is saved; interface translations are being connected.")
                 color: Palette.textSecondary
                 font.family: Palette.uiFont
                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
@@ -596,8 +600,8 @@ ApplicationWindow {
             Connections {
                 target: appearanceController
                 function onLanguageChanged() {
-                    languageSelector.currentIndex = appearanceController.languageCode === "fr" ? 1
-                                                    : appearanceController.languageCode === "ar" ? 2 : 0
+                    languageSelector.currentIndex = languageController.languageCode === "fr" ? 1
+                                                    : languageController.languageCode === "ar" ? 2 : 0
                 }
             }
         }
@@ -617,7 +621,7 @@ ApplicationWindow {
         parent: Overlay.overlay
         anchors.centerIn: parent
         modal: true
-        title: "About TopoLab"
+        title: languageController.translate("About TopoLab")
         width: Math.min(440, window.width - 40)
         padding: 24
 
@@ -660,7 +664,7 @@ ApplicationWindow {
                         font.weight: Font.DemiBold
                     }
                     Text {
-                        text: "INTERACTIVE TOPOLOGY LABORATORY"
+                        text: languageController.translate("INTERACTIVE TOPOLOGY LABORATORY")
                         color: Palette.cyan
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(9, appearanceController.uiScale)
@@ -686,7 +690,7 @@ ApplicationWindow {
             }
 
             Text {
-                text: "CREATED BY"
+                text: languageController.translate("CREATED BY")
                 color: Palette.cyan
                 font.family: Palette.uiFont
                 font.pixelSize: Palette.scaled(Palette.labelSize, appearanceController.uiScale)
