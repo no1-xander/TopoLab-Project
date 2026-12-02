@@ -137,7 +137,7 @@ Item {
 
                     TextArea {
             LayoutMirroring.enabled: false
-            horizontalAlignment: TextInput.AlignLeft
+            horizontalAlignment: TextEdit.AlignLeft
                         id: basisInput
 
                         Layout.fillWidth: true
@@ -318,7 +318,7 @@ Item {
 
                     TextArea {
             LayoutMirroring.enabled: false
-            horizontalAlignment: TextInput.AlignLeft
+            horizontalAlignment: TextEdit.AlignLeft
                         id: subbasisInput
 
                         Layout.fillWidth: true
