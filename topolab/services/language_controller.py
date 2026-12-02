@@ -67,12 +67,12 @@ class LanguageController(QObject):
             return source
         ui = self._pages.get("ui", {})
         translated = str(ui.get(source, source))
-        if self._language != "ar" or not any("\\u0600" <= char <= "\\u06ff" for char in translated):
+        if self._language != "ar" or not any("\u0600" <= char <= "\u06ff" for char in translated):
             return translated
         # Unicode LRI/PDI isolate Latin words, identifiers, and compact formula runs
         # inside Arabic paragraphs without changing the underlying mathematical text.
-        lri, pdi = "\\u2066", "\\u2069"
-        pattern = re.compile(r"[A-Za-z0-9][A-Za-z0-9_./:+<>=≤≥∈∉⊆⊂∪∩{}()\\[\\],;|%*^'’−-]*")
+        lri, pdi = "\u2066", "\u2069"
+        pattern = re.compile(r"[A-Za-z0-9][A-Za-z0-9_./:+<>=≤≥∈∉⊆⊂∪∩{}(),;|%*^'’−-]*")
         return pattern.sub(lambda match: lri + match.group(0) + pdi, translated)
 
     @Slot(str, str, result=str)
