@@ -84,7 +84,7 @@ Item {
                 text: languageController.languageCode && languageController.translate("MATHPAD")
                 color: Palette.textPrimary
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.Bold
                 font.letterSpacing: 1.2
             }
@@ -96,7 +96,7 @@ Item {
             Text {
                 text: languageController.languageCode && languageController.translate("MATHEMATICAL INPUT")
                 color: Palette.textSecondary
-                font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 font.letterSpacing: 0.8
             }
         }
@@ -127,7 +127,7 @@ Item {
                                ? Palette.parchment
                                : Palette.textSecondary
                         font.family: Palette.uiFont
-                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
@@ -172,7 +172,7 @@ Item {
                         text: parent.text
                         color: Palette.textPrimary
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
-                        font.pixelSize: Palette.scaled(19, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(19, appearanceController.uiScale * languageController.fontScale)
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }
@@ -198,7 +198,7 @@ Item {
                   : "Choose a symbol to insert it at the cursor."
             color: Palette.textSecondary
             font.family: Palette.uiFont
-            font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+            font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
             wrapMode: Text.WordWrap
         }
     }
