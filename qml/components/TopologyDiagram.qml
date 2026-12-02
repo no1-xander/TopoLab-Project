@@ -193,6 +193,11 @@ Item {
     onAnalysisResultChanged: refreshLayers()
     Component.onCompleted: refreshLayers()
 
+    Connections {
+        target: languageController
+        function onLanguageChanged() { root.refreshLayers() }
+    }
+
     PanelCard {
         id: diagramCard
         anchors.fill: parent
@@ -221,7 +226,7 @@ Item {
                     Text {
                         text: languageController.translate("Colored outlines show membership in each visible set.")
                         color: Palette.textSecondary
-                        font.family: Palette.uiFont
+                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
@@ -230,7 +235,7 @@ Item {
                 Text {
                     text: root.layerOptions.length + " " + languageController.translate("set layers")
                     color: Palette.textSecondary
-                    font.family: Palette.uiFont
+                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 }
             }
@@ -252,9 +257,8 @@ Item {
                 }
                 Canvas {
                 id: diagramCanvas
-                Layout.fillWidth: true
-                Layout.preferredHeight: 330
-                Layout.minimumHeight: 240
+                anchors.fill: parent
+                LayoutMirroring.enabled: false
                 antialiasing: true
 
                 onPaint: {
@@ -313,9 +317,9 @@ Item {
                 spacing: 8
                 Rectangle { width: 9; height: 9; radius: 5; color: "#F3E6DC" }
                 Text {
-                    text: "Elements of X"
+                    text: languageController.translate("Elements of X")
                     color: Palette.textSecondary
-                    font.family: Palette.uiFont
+                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 }
                 Item { Layout.fillWidth: true }
@@ -324,7 +328,7 @@ Item {
                           + root.layerOptions.filter(function (layer) { return layer.visible }).length
                           + languageController.translate(" sets shown")
                     color: Palette.textSecondary
-                    font.family: Palette.uiFont
+                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 }
             }
@@ -348,7 +352,7 @@ Item {
                         Text {
                             text: languageController.translate("SET VISIBILITY")
                             color: Palette.textPrimary
-                            font.family: Palette.uiFont
+                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                             font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.Bold
                             font.letterSpacing: 0.9
@@ -357,7 +361,7 @@ Item {
                         Text {
                             text: languageController.translate("Toggle set outlines")
                             color: Palette.textSecondary
-                            font.family: Palette.uiFont
+                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                             font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                         }
                     }
@@ -410,7 +414,7 @@ Item {
                                     leftPadding: layerToggle.indicator.width + layerToggle.spacing
                                     text: modelData.label
                                     color: layerToggle.checked ? Palette.textPrimary : Palette.textSecondary
-                                    font.family: Palette.uiFont
+                                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                                     verticalAlignment: Text.AlignVCenter
                                     elide: Text.ElideRight
@@ -422,7 +426,7 @@ Item {
                             visible: root.layerOptions.length === 0
                             text: languageController.translate("No non-empty sets to display. The empty set has no elements to draw.")
                             color: Palette.textSecondary
-                            font.family: Palette.uiFont
+                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                             font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         }
                     }
@@ -433,7 +437,7 @@ Item {
                 Layout.fillWidth: true
                 text: languageController.translate("Each colored outline wraps only an element that belongs to that set. These badges show membership—not geometric neighborhoods. The empty set is required by every topology but is omitted here because it contains no elements.")
                 color: Palette.textSecondary
-                font.family: Palette.uiFont
+                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 wrapMode: Text.WordWrap
             }
