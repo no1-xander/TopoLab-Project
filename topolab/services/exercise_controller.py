@@ -2,6 +2,7 @@
 from pathlib import Path
 from PySide6.QtCore import QObject, Property, Signal, Slot
 from topolab.core.example_validation import check_finite_topology_example
+from topolab.core.complete_metric_spaces import available_complete_metric_proofs
 from topolab.data.exercise_bank import get_exercises
 from topolab.data.quiz_bank import get_quiz
 from topolab.services.draft_store import DraftStore
@@ -27,6 +28,23 @@ class ExerciseController(QObject):
     @Property("QVariantList", notify=exercisesChanged)
     def exercises(self):
         return self._exercises
+
+    @Property("QVariantList", constant=True)
+    def completeMetricLessons(self):
+        """General theorem lessons for the Complete Spaces exercise sheet."""
+        return [
+            {
+                "identifier": proof.identifier,
+                "source": proof.source,
+                "title": proof.title,
+                "statement": proof.statement,
+                "assumptions": list(proof.assumptions),
+                "strategy": proof.strategy,
+                "steps": list(proof.steps),
+                "conclusion": proof.conclusion,
+            }
+            for proof in available_complete_metric_proofs()
+        ]
 
     @Property("QVariantMap", notify=currentChanged)
     def currentExercise(self):
