@@ -2,7 +2,7 @@
 
 ## v0.24.0 — Complete Metric Spaces (development branch; not released)
 
-**Status:** Implemented on `feature/complete-metric-spaces`; automated CI and Windows QML verification are pending. This is not v1.0.0 and has not been published as a release.
+**Status:** Implemented on `feature/complete-metric-spaces`; GitHub Actions passed all 345 tests. A fresh Windows QML launch and visual verification are still pending. This is not v1.0.0 and has not been published as a release.
 
 ### Added
 - `topolab/core/complete_metric_spaces.py`: eight general proof walkthroughs and exact Cauchy/convergence/boundedness/completeness checks for eventually periodic sequences in finite metric spaces.
@@ -17,7 +17,8 @@
 - No standalone Complete Spaces lecture PDF was supplied; lesson material is based on the definitions and results required by Sheet N3, with source assumptions stated explicitly.
 
 ### Verification
-- Pending GitHub Actions test run and Windows Qt/QML launch. Do not treat this development revision as a stable release until both checks and user review are complete.
+- GitHub Actions regression suite: **345 passed** (Python 3.12).
+- Windows Qt/QML launch and visual review: pending. Do not treat this development revision as a stable release until user review is complete.
 
 ---
 
