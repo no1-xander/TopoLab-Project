@@ -56,6 +56,35 @@
     "preserve_equations": true,
     "preserve_set_notation": true,
     "preserve_code_and_user_input": true,
-    "examples": ["X", "A", "a", "b", "c", "x ∈ A", "A ⊆ X", "int(A)", "cl(A)", "∂A", "τ"]
+    "examples": [
+      "X",
+      "A",
+      "a",
+      "b",
+      "c",
+      "x ∈ A",
+      "A ⊆ X",
+      "int(A)",
+      "cl(A)",
+      "∂A",
+      "τ"
+    ]
+  },
+  "functions": {
+    "function": "تطبيق",
+    "map": "تطبيق",
+    "mapping": "تطبيق",
+    "image": "صورة",
+    "image_of_a_set": "صورة مجموعة",
+    "preimage": "صورة عكسية",
+    "inverse_image": "الصورة العكسية",
+    "domain": "مجال الانطلاق",
+    "codomain": "مجال الوصول",
+    "range": "مدى التطبيق",
+    "injective": "متباين",
+    "surjective": "شامل",
+    "bijective": "تقابلي",
+    "restriction": "تقييد التطبيق",
+    "composition": "تركيب التطبيقات"
   }
 }
