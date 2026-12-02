@@ -586,7 +586,7 @@ ApplicationWindow {
 
             Text {
                 Layout.fillWidth: true
-                text: "Your language preference is saved automatically."
+                text: "Your language preference is saved; interface translations are being connected."
                 color: Palette.textSecondary
                 font.family: Palette.uiFont
                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
