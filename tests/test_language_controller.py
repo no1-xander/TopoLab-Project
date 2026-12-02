@@ -6,6 +6,8 @@ from topolab.services.language_controller import LanguageController
 def test_language_switching_loads_french_and_arabic_resources(tmp_path):
     controller = LanguageController()
     controller._settings = QSettings(str(tmp_path / "preferences.ini"), QSettings.IniFormat)
+    controller._language = "en"
+    controller._load_language()
 
     controller.setLanguage("fr")
     assert controller.languageCode == "fr"
@@ -28,6 +30,8 @@ def test_language_switching_loads_french_and_arabic_resources(tmp_path):
 def test_unknown_or_mathematical_input_is_preserved(tmp_path):
     controller = LanguageController()
     controller._settings = QSettings(str(tmp_path / "preferences.ini"), QSettings.IniFormat)
+    controller._language = "en"
+    controller._load_language()
     controller.setLanguage("ar")
 
     assert controller.translate("A ⊆ X") == "A ⊆ X"
