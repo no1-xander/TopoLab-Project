@@ -67,6 +67,12 @@ class LanguageController(QObject):
             return source
         ui = self._pages.get("ui", {})
         translated = str(ui.get(source, source))
+        if translated == source:
+            prefixes = self._pages.get("prefixes", {})
+            for prefix, replacement in prefixes.items():
+                if source.startswith(prefix):
+                    translated = str(replacement) + source[len(prefix):]
+                    break
         if self._language != "ar" or not any("\u0600" <= char <= "\u06ff" for char in translated):
             return translated
         # Unicode LRI/PDI isolate Latin words, identifiers, and compact formula runs
