@@ -36,9 +36,9 @@ Item {
 
             PageHeading {
                 Layout.fillWidth: true
-                eyebrow: "CHAPTER 01 / INTERACTIVE WORKSPACE"
-                title: "Set theory toolkit"
-                description: "Calculate finite set operations directly with the Chapter 1 mathematical engine. Enter elements separated by commas, for example: a, b, c."
+                eyebrow: languageController.languageCode && languageController.translate("CHAPTER 01 / INTERACTIVE WORKSPACE")
+                title: languageController.languageCode && languageController.translate("Set theory toolkit")
+                description: languageController.languageCode && languageController.translate("Calculate finite set operations directly with the Chapter 1 mathematical engine. Enter elements separated by commas, for example: a, b, c.")
             }
 
             PanelCard {
@@ -50,7 +50,7 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("OPERATION")
                         color: Palette.cyan
-                        font.family: Palette.uiFont
+                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
@@ -95,7 +95,7 @@ Item {
                             Text {
                                 text: languageController.languageCode && languageController.translate("SET A")
                                 color: Palette.textSecondary
-                                font.family: Palette.uiFont
+                                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                                 font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                                 font.weight: Font.DemiBold
                             }
@@ -118,7 +118,7 @@ Item {
                             Text {
                                 text: languageController.languageCode && languageController.translate("SET B")
                                 color: Palette.textSecondary
-                                font.family: Palette.uiFont
+                                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                                 font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                                 font.weight: Font.DemiBold
                             }
@@ -140,7 +140,7 @@ Item {
                             Text {
                                 text: languageController.languageCode && languageController.translate("UNIVERSE E")
                                 color: Palette.textSecondary
-                                font.family: Palette.uiFont
+                                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                                 font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                                 font.weight: Font.DemiBold
                             }
@@ -189,7 +189,7 @@ Item {
                         Text {
                             text: languageController.languageCode && languageController.translate("RESULT")
                             color: Palette.cyan
-                            font.family: Palette.uiFont
+                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                             font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                             font.weight: Font.Bold
                             font.letterSpacing: 1.2
@@ -205,7 +205,7 @@ Item {
                                 anchors.centerIn: parent
                                 text: root.resultData.ok ? "CALCULATED" : "READY"
                                 color: root.resultData.ok ? Palette.success : Palette.textSecondary
-                                font.family: Palette.uiFont
+                                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                                 font.pixelSize: Palette.resultScaled(9, appearanceController.uiScale)
                                 font.weight: Font.Bold
                             }
@@ -215,7 +215,7 @@ Item {
                         Layout.fillWidth: true
                         text: root.resultData.message || ""
                         color: root.resultData.ok ? Palette.success : Palette.warning
-                        font.family: Palette.uiFont
+                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
@@ -229,7 +229,7 @@ Item {
                         wrapMode: TextEdit.Wrap
                         text: root.resultData.result || "Your result will appear here."
                         color: Palette.textPrimary
-                        font.family: Palette.uiFont
+                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale)
                         background: Rectangle {
                             color: Palette.sidebar
@@ -243,7 +243,7 @@ Item {
                         visible: (root.resultData.explanation || "").length > 0
                         text: root.resultData.explanation || ""
                         color: Palette.textSecondary
-                        font.family: Palette.uiFont
+                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
@@ -257,7 +257,7 @@ Item {
                     Layout.fillWidth: true
                     text: languageController.languageCode && languageController.translate("Scope note: this workspace currently computes finite sets whose elements are simple labels. It does not enumerate infinite sets, intervals, or symbolic expressions. The power-set and Cartesian-product views include size limits to keep the interface responsive.")
                     color: Palette.parchmentMuted
-                    font.family: Palette.uiFont
+                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                     wrapMode: Text.WordWrap
                 }
