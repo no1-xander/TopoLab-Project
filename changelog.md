@@ -1,5 +1,21 @@
 # TopoLab — Changelog
 
+## Unreleased — Live interface localization and Settings refinement
+
+### Added
+- Replaced the missing SVG settings glyph with a Unicode gear rendered inside the shared modern HoverButton style.
+- Combined interface text scaling and language selection in the Settings popup.
+- Added live English, French, and Arabic interface switching, with the preference persisted in QSettings.
+- Added French and Arabic translations for the main shell, navigation, page headings, primary controls, mathematical input panel, and reusable UI components.
+- Exposed the localized topology, set-theory, and metric-space glossary through the language controller.
+- Added Arabic right-to-left mirroring for the application shell, navigation, page layouts, and dialogs.
+- Kept mathematical entry controls left-to-right and selected Segoe UI for Arabic UI text to improve glyph coverage.
+
+### Scope note
+- User-authored mathematical input, symbols, formulas, and set notation remain unchanged.
+- Exercise-bank statements, theorem walkthrough content, and some controller-generated explanations still use their source wording where no translation entry exists; this update localizes the main interface, not every academic text passage.
+- Windows runtime rendering and visual RTL review are still required before treating this work as fully verified.
+
 ## Unreleased — Settings and language preferences
 
 ### Added
