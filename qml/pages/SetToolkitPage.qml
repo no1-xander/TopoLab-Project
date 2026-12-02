@@ -48,7 +48,7 @@ Item {
                     Layout.fillWidth: true
                     spacing: 14
                     Text {
-                        text: languageController.translate("OPERATION")
+                        text: languageController.languageCode && languageController.translate("OPERATION")
                         color: Palette.cyan
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -57,6 +57,7 @@ Item {
                     }
                     ComboBox {
             LayoutMirroring.enabled: false
+            layoutDirection: Qt.LeftToRight
                         id: operationBox
                         Layout.fillWidth: true
                         model: [
@@ -92,7 +93,7 @@ Item {
                             Layout.fillWidth: true
                             spacing: 6
                             Text {
-                                text: languageController.translate("SET A")
+                                text: languageController.languageCode && languageController.translate("SET A")
                                 color: Palette.textSecondary
                                 font.family: Palette.uiFont
                                 font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -100,6 +101,7 @@ Item {
                             }
                             TextField {
             LayoutMirroring.enabled: false
+            layoutDirection: Qt.LeftToRight
                                 id: firstSetField
                                 Layout.fillWidth: true
                                 text: "a, b"
@@ -114,7 +116,7 @@ Item {
                                      && operationBox.currentIndex !== 4
                             spacing: 6
                             Text {
-                                text: languageController.translate("SET B")
+                                text: languageController.languageCode && languageController.translate("SET B")
                                 color: Palette.textSecondary
                                 font.family: Palette.uiFont
                                 font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -122,6 +124,7 @@ Item {
                             }
                             TextField {
             LayoutMirroring.enabled: false
+            layoutDirection: Qt.LeftToRight
                                 id: secondSetField
                                 Layout.fillWidth: true
                                 text: "b, c"
@@ -135,7 +138,7 @@ Item {
                             visible: operationBox.currentIndex === 3
                             spacing: 6
                             Text {
-                                text: languageController.translate("UNIVERSE E")
+                                text: languageController.languageCode && languageController.translate("UNIVERSE E")
                                 color: Palette.textSecondary
                                 font.family: Palette.uiFont
                                 font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -143,6 +146,7 @@ Item {
                             }
                             TextField {
             LayoutMirroring.enabled: false
+            layoutDirection: Qt.LeftToRight
                                 id: universeField
                                 Layout.fillWidth: true
                                 text: "a, b, c, d"
@@ -156,12 +160,12 @@ Item {
                         Layout.fillWidth: true
                         spacing: 12
                         HoverButton {
-                            text: languageController.translate("Calculate")
+                            text: languageController.languageCode && languageController.translate("Calculate")
                             highlighted: true
                             onClicked: root.runCalculation()
                         }
                         HoverButton {
-                            text: languageController.translate("Reset example")
+                            text: languageController.languageCode && languageController.translate("Reset example")
                             onClicked: {
                                 firstSetField.text = "a, b"
                                 secondSetField.text = "b, c"
@@ -183,7 +187,7 @@ Item {
                     RowLayout {
                         Layout.fillWidth: true
                         Text {
-                            text: languageController.translate("RESULT")
+                            text: languageController.languageCode && languageController.translate("RESULT")
                             color: Palette.cyan
                             font.family: Palette.uiFont
                             font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -217,6 +221,7 @@ Item {
                     }
                     TextArea {
             LayoutMirroring.enabled: false
+            layoutDirection: Qt.LeftToRight
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.max(110, contentHeight + 28)
                         readOnly: true
@@ -250,7 +255,7 @@ Item {
                 padding: 16
                 Text {
                     Layout.fillWidth: true
-                    text: languageController.translate("Scope note: this workspace currently computes finite sets whose elements are simple labels. It does not enumerate infinite sets, intervals, or symbolic expressions. The power-set and Cartesian-product views include size limits to keep the interface responsive.")
+                    text: languageController.languageCode && languageController.translate("Scope note: this workspace currently computes finite sets whose elements are simple labels. It does not enumerate infinite sets, intervals, or symbolic expressions. The power-set and Cartesian-product views include size limits to keep the interface responsive.")
                     color: Palette.parchmentMuted
                     font.family: Palette.uiFont
                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
