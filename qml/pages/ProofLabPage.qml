@@ -21,12 +21,12 @@ Item {
     function resultText(r) {
         if (!r) return ""
         if (!r.valid) return r.message + "\n" + (r.errors || []).join("\n")
-        return r.message + "\n\nOpen sets: " + (r.openSets || []).join(", ")
-            + "\nClosed sets: " + (r.closedSets || []).join(", ")
+        return r.message + "\n\n" + languageController.translate("Open sets: ") + (r.openSets || []).join(", ")
+            + "\n" + languageController.translate("Closed sets: ") + (r.closedSets || []).join(", ")
             + "\nint(A) = " + r.interior + "\ncl(A) = " + r.closure
             + "\n∂A = " + r.boundary + "\nA′ = " + r.accumulationPoints
-            + "\nIsolated points: " + r.isolatedPoints
-            + "\nHausdorff: " + (r.hausdorff ? "Yes" : "No")
+            + "\n" + languageController.translate("Isolated points: ") + r.isolatedPoints
+            + "\n" + languageController.translate("Hausdorff: ") + languageController.translate(r.hausdorff ? "Yes" : "No")
     }
 
     ColumnLayout {
@@ -83,7 +83,7 @@ Item {
                             contentItem: Column {
                                 spacing: 3
                                 Text { text: modelData.sheet + " · EXERCISE " + modelData.number; color: Palette.cyan; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
-                                Text { text: modelData.title; color: Palette.textPrimary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap }
+                                Text { text: languageController.translate(modelData.title); color: Palette.textPrimary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap }
                             }
                         }
                     }
@@ -103,12 +103,12 @@ Item {
                             color: Palette.cyan; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold
                         }
                         Text {
-                            text: exerciseController.currentExercise.title
+                            text: languageController.translate(exerciseController.currentExercise.title)
                             color: Palette.textPrimary; font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont; font.pixelSize: Palette.scaled(23, appearanceController.uiScale)
                             wrapMode: Text.WordWrap; Layout.fillWidth: true
                         }
                         Text {
-                            text: exerciseController.currentExercise.topic
+                            text: languageController.translate(exerciseController.currentExercise.topic)
                             color: Palette.textSecondary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true
                         }
                         Rectangle {
@@ -117,7 +117,7 @@ Item {
                             Text {
                                 id: statement
                                 anchors.fill: parent; anchors.margins: 11
-                                text: exerciseController.currentExercise.statement
+                                text: languageController.translate(exerciseController.currentExercise.statement)
                                 color: Palette.textPrimary; font.pixelSize: Palette.scaled(14, appearanceController.uiScale); wrapMode: Text.WordWrap
                             }
                         }
@@ -131,7 +131,7 @@ Item {
                                     anchors.fill: parent; anchors.margins: 10; spacing: 6
                                     Text { text: (index + 1) + ". " + modelData; color: Palette.textPrimary; font.pixelSize: Palette.scaled(13, appearanceController.uiScale); wrapMode: Text.WordWrap; width: parent.width }
                                     Text { text: languageController.languageCode && languageController.translate("SOLUTION EXPLANATION"); color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.weight: Font.Bold }
-                                    Text { text: (exerciseController.currentExercise.solutions || [])[index] || ""; color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale); wrapMode: Text.WordWrap; width: parent.width }
+                                    Text { text: languageController.translate((exerciseController.currentExercise.solutions || [])[index] || ""); color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale); wrapMode: Text.WordWrap; width: parent.width }
                                     Text { text: languageController.languageCode && languageController.translate("YOUR PROOF DRAFT · SAVED LOCALLY"); color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.weight: Font.Bold }
                                     TextArea {
             LayoutMirroring.enabled: false
@@ -162,7 +162,7 @@ Item {
                                     currentIndex: exerciseController.currentPartIndex
                                     onActivated: { exerciseController.setCurrentPart(currentIndex); root.resetQuiz() }
                                 }
-                                Text { text: exerciseController.currentQuiz.question || ""; color: Palette.textPrimary; font.pixelSize: Palette.scaled(14, appearanceController.uiScale); font.weight: Font.DemiBold; wrapMode: Text.WordWrap; Layout.fillWidth: true }
+                                Text { text: languageController.translate(exerciseController.currentQuiz.question || ""); color: Palette.textPrimary; font.pixelSize: Palette.scaled(14, appearanceController.uiScale); font.weight: Font.DemiBold; wrapMode: Text.WordWrap; Layout.fillWidth: true }
                                 Repeater {
                                     model: exerciseController.currentQuiz.options || []
                                     delegate: HoverButton {
@@ -179,7 +179,7 @@ Item {
                                 }
                                 Text {
                                     visible: root.quizRevealed
-                                    text: exerciseController.feedback
+                                    text: languageController.translate(exerciseController.feedback)
                                     color: exerciseController.feedback.startsWith("Correct.") ? Palette.success : Palette.danger
                                     font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true
                                 }
@@ -200,7 +200,7 @@ Item {
                                 TextField { id: topology; Layout.fillWidth: true; onTextChanged: root.exampleResult = null; placeholderText: "τ, e.g. ∅;X;a;d;a,d" }
                                 TextField { id: subset; Layout.fillWidth: true; onTextChanged: root.exampleResult = null; placeholderText: "A, e.g. a,b,c" }
                                 HoverButton { text: languageController.languageCode && languageController.translate("Validate and calculate"); onClicked: exampleResult = exerciseController.checkFiniteExample(universe.text, topology.text, subset.text) }
-                                TextArea { Layout.fillWidth: true; height: 190; readOnly: true; wrapMode: TextEdit.Wrap; font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale); text: root.resultText(root.exampleResult); placeholderText: "Results will appear here." }
+                                TextArea { Layout.fillWidth: true; height: 190; readOnly: true; wrapMode: TextEdit.Wrap; font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale); text: root.resultText(root.exampleResult); placeholderText: languageController.translate("Results will appear here.") }
                                 Text { text: languageController.languageCode && languageController.translate("Exact finite-space calculations, up to 10 points. Infinite-space examples and free-form proof verification are not claimed."); color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true }
                             }
                         }
@@ -253,7 +253,7 @@ Item {
                                     font.weight: Font.Bold
                                 }
                                 Text {
-                                    text: modelData.title
+                                    text: languageController.translate(modelData.title)
                                     color: Palette.textPrimary
                                     font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
                                     font.pixelSize: Palette.scaled(18, appearanceController.uiScale)
@@ -261,7 +261,7 @@ Item {
                                     Layout.fillWidth: true
                                 }
                                 Text {
-                                    text: modelData.statement
+                                    text: languageController.translate(modelData.statement)
                                     color: Palette.textPrimary
                                     font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale)
                                     wrapMode: Text.WordWrap
@@ -286,7 +286,7 @@ Item {
                                     font.weight: Font.Bold
                                 }
                                 Text {
-                                    text: modelData.strategy
+                                    text: languageController.translate(modelData.strategy)
                                     color: Palette.textSecondary
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
@@ -313,7 +313,7 @@ Item {
                                     font.weight: Font.Bold
                                 }
                                 Text {
-                                    text: modelData.conclusion
+                                    text: languageController.translate(modelData.conclusion)
                                     color: Palette.textPrimary
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
