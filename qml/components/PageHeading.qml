@@ -4,9 +4,9 @@ import "../theme/Palette.js" as Palette
 
 ColumnLayout {
     id: root
-    property string eyebrow: "TOPOLAB WORKSPACE"
-    property string title: "Page title"
-    property string description: "A short explanation of this area."
+    property string eyebrow: languageController.languageCode && languageController.translate("TOPOLAB WORKSPACE")
+    property string title: languageController.languageCode && languageController.translate("Page title")
+    property string description: languageController.languageCode && languageController.translate("A short explanation of this area.")
     spacing: Palette.space3
 
     Text {
