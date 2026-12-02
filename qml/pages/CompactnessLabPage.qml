@@ -55,7 +55,7 @@ Item {
                     Text { text: languageController.languageCode && languageController.translate("Underlying set X"); color: Palette.textPrimary; font.pixelSize: Palette.scaled(14, appearanceController.uiScale); font.weight: Font.DemiBold }
                     TextField {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                         id: universeField
                         Layout.fillWidth: true
                         text: "a, b"
@@ -70,7 +70,7 @@ Item {
                     Text { text: languageController.languageCode && languageController.translate("Topology τ — enter one open set per line. Use ∅ for the empty set and X for the whole space."); color: Palette.textSecondary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap; Layout.fillWidth: true }
                     TextArea {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                         id: topologyField
                         Layout.fillWidth: true
                         Layout.preferredHeight: 145
@@ -172,7 +172,7 @@ Item {
                     Text { text: languageController.languageCode && languageController.translate("Enter a finite family of closed subsets, one per line."); color: Palette.textSecondary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); wrapMode: Text.WordWrap }
                     TextArea {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                         id: familyField
                         Layout.fillWidth: true
                         Layout.preferredHeight: 110
