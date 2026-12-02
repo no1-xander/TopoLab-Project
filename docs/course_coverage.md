@@ -252,5 +252,5 @@ This register separates mathematical material already present in the repository,
 | Complete subset of a metric space is closed | Implemented (general proof) | Approximate closure points by a sequence in A; use completeness and uniqueness |
 | Closed subset of a complete metric space is complete | Implemented (general proof) | Cauchy sequence converges in X and closedness retains its limit |
 | Finite metric sequence Cauchy/convergence | Implemented (exact finite model) | Accepts a finite metric space and prefix-plus-cycle sequence; not an arbitrary infinite-sequence decision procedure |
-| Complete Spaces theory view and N3 exercises | Implemented in QML / exercise bank | Theory tab plus 3 source-sheet exercises and 8 keyed quizzes; Windows runtime review pending |
+| Complete Spaces theory view and N3 exercises | Implemented in QML / exercise bank | Theory tab plus 3 source-sheet exercises and 8 keyed quizzes; 345-test GitHub Actions run passed; Windows runtime review pending |
 
