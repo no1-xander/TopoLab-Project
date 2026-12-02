@@ -10,7 +10,7 @@ ColumnLayout {
     spacing: Palette.space3
 
     Text {
-        text: root.eyebrow.toUpperCase()
+        text: languageController.languageCode && languageController.translate(root.eyebrow).toUpperCase()
         color: Palette.cyan
         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
         font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
@@ -19,7 +19,7 @@ ColumnLayout {
         Layout.fillWidth: true
     }
     Text {
-        text: root.title
+        text: languageController.languageCode && languageController.translate(root.title)
         color: Palette.textPrimary
         font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
         font.pixelSize: Palette.scaled(Palette.titleSize, appearanceController.uiScale)
@@ -29,7 +29,7 @@ ColumnLayout {
         Layout.fillWidth: true
     }
     Text {
-        text: root.description
+        text: languageController.languageCode && languageController.translate(root.description)
         color: Palette.textSecondary
         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
         font.pixelSize: Palette.scaled(Palette.bodyLargeSize, appearanceController.uiScale)
