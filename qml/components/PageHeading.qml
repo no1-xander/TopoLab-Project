@@ -12,7 +12,7 @@ ColumnLayout {
     Text {
         text: root.eyebrow.toUpperCase()
         color: Palette.cyan
-        font.family: Palette.uiFont
+        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
         font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
         font.letterSpacing: 1.6
         font.weight: Font.DemiBold
@@ -21,7 +21,7 @@ ColumnLayout {
     Text {
         text: root.title
         color: Palette.textPrimary
-        font.family: Palette.displayFont
+        font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
         font.pixelSize: Palette.scaled(Palette.titleSize, appearanceController.uiScale)
         font.weight: Font.Medium
         lineHeight: 1.12
@@ -31,7 +31,7 @@ ColumnLayout {
     Text {
         text: root.description
         color: Palette.textSecondary
-        font.family: Palette.uiFont
+        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
         font.pixelSize: Palette.scaled(Palette.bodyLargeSize, appearanceController.uiScale)
         lineHeight: 1.18
         wrapMode: Text.WordWrap
