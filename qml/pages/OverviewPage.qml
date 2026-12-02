@@ -14,10 +14,10 @@ Item {
     property var actions: [
         { title: languageController.languageCode && languageController.translate("Space explorer"), detail: languageController.languageCode && languageController.translate("Build a finite space and inspect its topology."), icon: "network", page: 1, tag: languageController.languageCode && languageController.translate("START HERE") },
         { title: languageController.languageCode && languageController.translate("Set toolkit"), detail: languageController.languageCode && languageController.translate("Work with subsets, operations and set identities."), icon: "layers", page: 2, tag: languageController.languageCode && languageController.translate("SETS") },
-        { title: languageController.languageCode && languageController.translate("Exercise & quiz"), detail: "Practice the course with guided questions.", icon: "book-open", page: 3, tag: "PRACTICE" },
-        { title: languageController.languageCode && languageController.translate("Metric laboratory"), detail: "Explore distances, balls and metric topologies.", icon: "ruler", page: 4, tag: "METRICS" },
-        { title: languageController.languageCode && languageController.translate("Basis laboratory"), detail: "Test bases, subbases and generated topologies.", icon: "grid", page: 5, tag: "STRUCTURE" },
-        { title: "Compactness lab", detail: "Study compactness and finite-intersection ideas.", icon: "compass", page: 6, tag: "CHAPTER 3" }
+        { title: languageController.languageCode && languageController.translate("Exercise & quiz"), detail: languageController.languageCode && languageController.translate("Practice the course with guided questions."), icon: "book-open", page: 3, tag: languageController.languageCode && languageController.translate("PRACTICE") },
+        { title: languageController.languageCode && languageController.translate("Metric laboratory"), detail: languageController.languageCode && languageController.translate("Explore distances, balls and metric topologies."), icon: "ruler", page: 4, tag: languageController.languageCode && languageController.translate("METRICS") },
+        { title: languageController.languageCode && languageController.translate("Basis laboratory"), detail: languageController.languageCode && languageController.translate("Test bases, subbases and generated topologies."), icon: "grid", page: 5, tag: languageController.languageCode && languageController.translate("STRUCTURE") },
+        { title: languageController.languageCode && languageController.translate("Compactness lab"), detail: languageController.languageCode && languageController.translate("Study compactness and finite-intersection ideas."), icon: "compass", page: 6, tag: languageController.languageCode && languageController.translate("CHAPTER 3") }
     ]
 
     ScrollView {
@@ -34,9 +34,9 @@ Item {
             PageHeading {
                 Layout.fillWidth: true
                 Layout.topMargin: Palette.space2
-                eyebrow: "YOUR MATHEMATICAL WORKSPACE"
-                title: "Make abstract spaces visible."
-                description: "A focused place to build topological spaces, explore their structure, and connect every result to its definition."
+                eyebrow: languageController.languageCode && languageController.translate("YOUR MATHEMATICAL WORKSPACE")
+                title: languageController.languageCode && languageController.translate("Make abstract spaces visible.")
+                description: languageController.languageCode && languageController.translate("A focused place to build topological spaces, explore their structure, and connect every result to its definition.")
             }
 
             PanelCard {
