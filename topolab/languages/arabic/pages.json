@@ -274,6 +274,8 @@
     "MATHEMATICAL INPUT": "إدخال رياضي",
     "Sets": "المجموعات",
     "Editing": "تحرير",
-    "Clear": "مسح"
+    "Clear": "مسح",
+    "TopoLab — Interactive Topology Laboratory": "TopoLab — مختبر طوبولوجيا تفاعلي",
+    "  ·  Built with Python, PySide6 and Qt Quick": "  ·  مبني باستخدام Python وPySide6 وQt Quick"
   }
 }
