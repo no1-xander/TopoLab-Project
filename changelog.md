@@ -1,5 +1,22 @@
 # TopoLab — Changelog
 
+## Unreleased — Arabic localization, mixed-direction math, and exercise coverage
+
+### Improved
+- Added Arabic translations for the topology map title, legends, empty-state message, set-layer labels, and explanatory notes.
+- Added Arabic translations for exercise titles, topics, statements, subquestions, solution explanations, and quiz question prompts across the exercise bank.
+- Added Arabic translations for common mathematical validation, metric-input, topology, set-operation, map/function, and quiz-feedback messages.
+- Added Unicode bidirectional isolates to keep embedded Latin identifiers, English technical terms, and compact mathematical fragments ordered correctly inside Arabic sentences.
+- Kept formula rendering, metric expressions, mathematical sets, and mathematical input controls left-to-right instead of mirroring them with the surrounding interface.
+- Added a modest Arabic typography scale adjustment, improved page-heading line spacing and hierarchy, and switched the application fallback font to Segoe UI when Arabic is selected.
+- Localized the author credit as صلاح الدين بورقبة in Arabic.
+
+### Scope and verification notes
+- Mathematical notation and user-entered expressions remain unchanged.
+- Quiz answer choices and some theorem/lesson passages still need translation entries; unknown source strings intentionally fall back to their original wording.
+- The topology diagram's content is not mirrored; only the surrounding interface layout follows RTL.
+- Windows runtime rendering and visual review remain required. CI validates the Python regression suite, not the final QML appearance.
+
 ## Unreleased — Live interface localization and Settings refinement
 
 ### Added
