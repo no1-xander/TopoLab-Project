@@ -12,7 +12,7 @@ ApplicationWindow {
     height: 920
     minimumWidth: 980
     minimumHeight: 700
-    title: languageController.translate("TopoLab — Interactive Topology Laboratory")
+    title: languageController.languageCode && languageController.translate("TopoLab — Interactive Topology Laboratory")
     color: Palette.canvas
     property string creatorName: "Salah Eddine Bouragba"
     property string appDescription: languageController.translate("An interactive laboratory for learning and exploring topology.")
@@ -301,26 +301,20 @@ ApplicationWindow {
 
                         HoverButton {
                             id: settingsButton
-                            Layout.preferredWidth: 38
-                            Layout.minimumWidth: 38
-                            Layout.maximumWidth: 38
-                            Layout.preferredHeight: 38
-                            Layout.minimumHeight: 38
-                            Layout.maximumHeight: 38
+                            Layout.preferredWidth: 40
+                            Layout.minimumWidth: 40
+                            Layout.maximumWidth: 40
+                            Layout.preferredHeight: 40
+                            Layout.minimumHeight: 40
+                            Layout.maximumHeight: 40
                             ToolTip.visible: hovered
                             ToolTip.text: languageController.translate("Settings")
                             onClicked: settingsPopup.open()
-                            background: Rectangle {
-                                radius: 10
-                                color: parent.hovered ? Palette.panelRaised : "transparent"
-                                border.color: parent.hovered ? Palette.terracottaBright : Palette.border
-                                border.width: 1
-                            }
                             contentItem: Text {
                                 text: "⚙"
                                 color: Palette.textPrimary
                                 font.family: "Segoe UI Symbol"
-                                font.pixelSize: 20
+                                font.pixelSize: 21
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
                             }
@@ -458,7 +452,7 @@ ApplicationWindow {
     Popup {
         id: settingsPopup
         parent: Overlay.overlay
-        x: window.width - width - 170
+        x: languageController.isRtl ? 170 : window.width - width - 170
         y: 72
         width: 318
         padding: 18
@@ -592,7 +586,7 @@ ApplicationWindow {
 
             Text {
                 Layout.fillWidth: true
-                text: languageController.translate("Your language preference is saved; interface translations are being connected.")
+                text: languageController.translate("Your language preference is saved and applied immediately.")
                 color: Palette.textSecondary
                 font.family: Palette.uiFont
                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
