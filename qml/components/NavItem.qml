@@ -6,6 +6,8 @@ import "."
 
 Item {
     id: root
+    LayoutMirroring.enabled: languageController.isRtl
+    LayoutMirroring.childrenInherit: true
 
     property string label: "Navigation item"
     property string iconName: "shapes"
