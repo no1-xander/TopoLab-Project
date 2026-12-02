@@ -58,7 +58,7 @@ Item {
             }
 
             Text {
-                text: root.label
+                text: languageController.languageCode && languageController.translate(root.label)
                 color: Palette.textPrimary
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                 font.pixelSize: Palette.scaled(root.compact ? 13 : 14, appearanceController.uiScale)
