@@ -260,6 +260,15 @@
     "CHAPTER 03 / COMPACT SPACES": "CHAPITRE 03 / ESPACES COMPACTS",
     "Investigate compactness in finite topological spaces, construct induced subspaces, and test the finite-intersection property.": "Étudiez la compacité dans les espaces topologiques finis, construisez des sous-espaces induits et vérifiez la propriété d’intersection finie.",
     "Navigation item": "Élément de navigation",
-    "Your language preference is saved and applied immediately.": "Votre préférence linguistique est enregistrée et appliquée immédiatement."
+    "Your language preference is saved and applied immediately.": "Votre préférence linguistique est enregistrée et appliquée immédiatement.",
+    "Results will appear here.": "Les résultats apparaîtront ici.",
+    "Correct: ": "Correctes : ",
+    "Open sets: ": "Ensembles ouverts : ",
+    "Closed sets: ": "Ensembles fermés : ",
+    "Isolated points: ": "Points isolés : ",
+    "Hausdorff: ": "Hausdorff : ",
+    "Yes": "Oui",
+    "No": "Non",
+    "Built with Python, PySide6 and Qt Quick": "Développé avec Python, PySide6 et Qt Quick"
   }
 }
