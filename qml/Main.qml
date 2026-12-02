@@ -15,7 +15,7 @@ ApplicationWindow {
     title: languageController.languageCode && languageController.translate("TopoLab — Interactive Topology Laboratory")
     color: Palette.canvas
     property string creatorName: "Salah Eddine Bouragba"
-    property string appDescription: languageController.translate("An interactive laboratory for learning and exploring topology.")
+    property string appDescription: languageController.languageCode && languageController.translate("An interactive laboratory for learning and exploring topology.")
     property real uiScale: appearanceController.uiScale
 
     property int activePage: 0
@@ -58,22 +58,22 @@ ApplicationWindow {
         activePage = next
     }
     property var pageTitles: [
-        languageController.translate("Overview"),
-        languageController.translate("Space explorer"),
-        languageController.translate("Set toolkit"),
-        languageController.translate("Exercise & quiz"),
-        languageController.translate("Metric laboratory"),
-        languageController.translate("Basis laboratory"),
-        languageController.translate("Compactness laboratory")
+        languageController.languageCode && languageController.translate("Overview"),
+        languageController.languageCode && languageController.translate("Space explorer"),
+        languageController.languageCode && languageController.translate("Set toolkit"),
+        languageController.languageCode && languageController.translate("Exercise & quiz"),
+        languageController.languageCode && languageController.translate("Metric laboratory"),
+        languageController.languageCode && languageController.translate("Basis laboratory"),
+        languageController.languageCode && languageController.translate("Compactness laboratory")
     ]
     property var pageSubtitles: [
-        languageController.translate("A workspace for mathematical exploration"),
-        languageController.translate("Define X and inspect a proposed topology"),
-        languageController.translate("Build the set operations used throughout topology"),
-        languageController.translate("Study course exercises and test your understanding"),
-        languageController.translate("Explore distances, balls, and metric topologies"),
-        languageController.translate("Validate bases, explore subbases, and generate topologies"),
-        languageController.translate("Study compactness, induced subspaces, and the finite-intersection property"),
+        languageController.languageCode && languageController.translate("A workspace for mathematical exploration"),
+        languageController.languageCode && languageController.translate("Define X and inspect a proposed topology"),
+        languageController.languageCode && languageController.translate("Build the set operations used throughout topology"),
+        languageController.languageCode && languageController.translate("Study course exercises and test your understanding"),
+        languageController.languageCode && languageController.translate("Explore distances, balls, and metric topologies"),
+        languageController.languageCode && languageController.translate("Validate bases, explore subbases, and generate topologies"),
+        languageController.languageCode && languageController.translate("Study compactness, induced subspaces, and the finite-intersection property"),
     ]
     property var pageFiles: [
         "pages/OverviewPage.qml",
@@ -124,7 +124,7 @@ ApplicationWindow {
                         ColumnLayout {
                             spacing: 1
                             Text { Layout.fillWidth: true; text: "TopoLab"; color: Palette.textPrimary; font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont; font.pixelSize: Palette.scaled(22, appearanceController.uiScale); font.weight: Font.DemiBold; font.letterSpacing: 0.2; elide: Text.ElideRight }
-                            Text { Layout.fillWidth: true; text: languageController.translate("INTERACTIVE TOPOLOGY LAB"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.letterSpacing: 0.8; elide: Text.ElideRight }
+                            Text { Layout.fillWidth: true; text: languageController.languageCode && languageController.translate("INTERACTIVE TOPOLOGY LAB"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.letterSpacing: 0.8; elide: Text.ElideRight }
                         }
                     }
 
@@ -137,7 +137,7 @@ ApplicationWindow {
                     }
 
                     Text {
-                        text: languageController.translate("WORKSPACE")
+                        text: languageController.languageCode && languageController.translate("WORKSPACE")
                         color: "#8F7567"
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
@@ -146,10 +146,10 @@ ApplicationWindow {
                         Layout.bottomMargin: 9
                     }
 
-                    NavItem { Layout.fillWidth: true; label: languageController.translate("Overview"); iconName: "home"; active: window.activePage === 0; onActivated: window.navigateTo(0) }
+                    NavItem { Layout.fillWidth: true; label: languageController.languageCode && languageController.translate("Overview"); iconName: "home"; active: window.activePage === 0; onActivated: window.navigateTo(0) }
 
                     Text {
-                        text: languageController.translate("MATHEMATICAL TOOLS")
+                        text: languageController.languageCode && languageController.translate("MATHEMATICAL TOOLS")
                         color: "#8F7567"
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         font.weight: Font.Bold
@@ -159,12 +159,12 @@ ApplicationWindow {
                         Layout.bottomMargin: 9
                     }
 
-                    NavItem { Layout.fillWidth: true; label: languageController.translate("Space explorer"); iconName: "network"; active: window.activePage === 1; onActivated: window.navigateTo(1) }
-                    NavItem { Layout.fillWidth: true; label: languageController.translate("Basis laboratory"); iconName: "grid"; active: window.activePage === 5; onActivated: window.navigateTo(5) }
-                    NavItem { Layout.fillWidth: true; label: languageController.translate("Set toolkit"); iconName: "layers"; active: window.activePage === 2; onActivated: window.navigateTo(2) }
-                    NavItem { Layout.fillWidth: true; label: languageController.translate("Exercise & quiz"); iconName: "book-open"; active: window.activePage === 3; onActivated: window.navigateTo(3) }
-                    NavItem { Layout.fillWidth: true; label: languageController.translate("Metric laboratory"); iconName: "ruler"; active: window.activePage === 4; onActivated: window.navigateTo(4) }
-                    NavItem { Layout.fillWidth: true; label: languageController.translate("Compactness laboratory"); iconName: "compass"; active: window.activePage === 6; onActivated: window.navigateTo(6) }
+                    NavItem { Layout.fillWidth: true; label: languageController.languageCode && languageController.translate("Space explorer"); iconName: "network"; active: window.activePage === 1; onActivated: window.navigateTo(1) }
+                    NavItem { Layout.fillWidth: true; label: languageController.languageCode && languageController.translate("Basis laboratory"); iconName: "grid"; active: window.activePage === 5; onActivated: window.navigateTo(5) }
+                    NavItem { Layout.fillWidth: true; label: languageController.languageCode && languageController.translate("Set toolkit"); iconName: "layers"; active: window.activePage === 2; onActivated: window.navigateTo(2) }
+                    NavItem { Layout.fillWidth: true; label: languageController.languageCode && languageController.translate("Exercise & quiz"); iconName: "book-open"; active: window.activePage === 3; onActivated: window.navigateTo(3) }
+                    NavItem { Layout.fillWidth: true; label: languageController.languageCode && languageController.translate("Metric laboratory"); iconName: "ruler"; active: window.activePage === 4; onActivated: window.navigateTo(4) }
+                    NavItem { Layout.fillWidth: true; label: languageController.languageCode && languageController.translate("Compactness laboratory"); iconName: "compass"; active: window.activePage === 6; onActivated: window.navigateTo(6) }
 
                     Item { Layout.fillHeight: true }
 
@@ -187,12 +187,12 @@ ApplicationWindow {
                             anchors.margins: 11
                             spacing: 4
                             RowLayout {
-                                Text { text: languageController.translate("ENGINE STATUS"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 1.1; font.weight: Font.Bold }
+                                Text { text: languageController.languageCode && languageController.translate("ENGINE STATUS"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 1.1; font.weight: Font.Bold }
                                 Item { Layout.fillWidth: true }
                                 Rectangle { width: 6; height: 6; radius: 3; color: Palette.success }
                             }
-                            Text { text: languageController.translate("Interactive math workspace"); color: Palette.textPrimary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); font.weight: Font.DemiBold }
-                            Text { text: languageController.translate("Finite-space engine: ready"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale) }
+                            Text { text: languageController.languageCode && languageController.translate("Interactive math workspace"); color: Palette.textPrimary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale); font.weight: Font.DemiBold }
+                            Text { text: languageController.languageCode && languageController.translate("Finite-space engine: ready"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale) }
                         }
                     }
                     Text {
@@ -259,7 +259,7 @@ ApplicationWindow {
                             enabled: window.canGoBack
                             onClicked: window.goBack()
                             ToolTip.visible: hovered
-                            ToolTip.text: languageController.translate("Go back (Alt+Left / Mouse 4)")
+                            ToolTip.text: languageController.languageCode && languageController.translate("Go back (Alt+Left / Mouse 4)")
                             background: Rectangle {
                                 radius: 10
                                 color: parent.down ? Palette.panelSoft : (parent.hovered && parent.enabled ? Palette.panelRaised : "transparent")
@@ -282,7 +282,7 @@ ApplicationWindow {
                             enabled: window.canGoForward
                             onClicked: window.goForward()
                             ToolTip.visible: hovered
-                            ToolTip.text: languageController.translate("Go forward (Alt+Right / Mouse 5)")
+                            ToolTip.text: languageController.languageCode && languageController.translate("Go forward (Alt+Right / Mouse 5)")
                             background: Rectangle {
                                 radius: 10
                                 color: parent.down ? Palette.panelSoft : (parent.hovered && parent.enabled ? Palette.panelRaised : "transparent")
@@ -308,7 +308,7 @@ ApplicationWindow {
                             Layout.minimumHeight: 40
                             Layout.maximumHeight: 40
                             ToolTip.visible: hovered
-                            ToolTip.text: languageController.translate("Settings")
+                            ToolTip.text: languageController.languageCode && languageController.translate("Settings")
                             onClicked: settingsPopup.open()
                             contentItem: Text {
                                 text: "⚙"
@@ -339,7 +339,7 @@ ApplicationWindow {
                                 spacing: 9
                                 Icon { name: "help-circle"; iconSize: 17; iconOpacity: 0.95 }
                                 Text {
-                                    text: languageController.translate("Application info")
+                                    text: languageController.languageCode && languageController.translate("Application info")
                                     color: Palette.textPrimary
                                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
@@ -440,9 +440,9 @@ ApplicationWindow {
                             font.letterSpacing: 1
                         }
                         Text { text: "·"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale) }
-                        Text { text: languageController.translate("Local session"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale) }
+                        Text { text: languageController.languageCode && languageController.translate("Local session"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale) }
                         Item { Layout.fillWidth: true }
-                        Text { text: languageController.translate("COURSE WORKSPACE  /  CHAPTERS 1–3"); color: "#8F7567"; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 0.7 }
+                        Text { text: languageController.languageCode && languageController.translate("COURSE WORKSPACE  /  CHAPTERS 1–3"); color: "#8F7567"; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.letterSpacing: 0.7 }
                     }
                 }
             }
@@ -464,12 +464,14 @@ ApplicationWindow {
         }
 
         contentItem: ColumnLayout {
+            LayoutMirroring.enabled: languageController.isRtl
+            LayoutMirroring.childrenInherit: true
             spacing: 13
 
             RowLayout {
                 Layout.fillWidth: true
                 Text {
-                    text: languageController.translate("Settings")
+                    text: languageController.languageCode && languageController.translate("Settings")
                     color: Palette.textPrimary
                     font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
                     font.pixelSize: Palette.scaled(17, appearanceController.uiScale)
@@ -490,7 +492,7 @@ ApplicationWindow {
             }
 
             Text {
-                text: languageController.translate("Font size")
+                text: languageController.languageCode && languageController.translate("Font size")
                 color: Palette.textPrimary
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                 font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
@@ -500,7 +502,7 @@ ApplicationWindow {
             RowLayout {
                 Layout.fillWidth: true
                 Text {
-                    text: languageController.translate("Interface text size")
+                    text: languageController.languageCode && languageController.translate("Interface text size")
                     color: Palette.textSecondary
                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                     font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -528,20 +530,20 @@ ApplicationWindow {
             RowLayout {
                 Layout.fillWidth: true
                 Text {
-                    text: languageController.translate("Compact")
+                    text: languageController.languageCode && languageController.translate("Compact")
                     color: Palette.textSecondary
                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                 }
                 Item { Layout.fillWidth: true }
                 Text {
-                    text: languageController.translate("Large")
+                    text: languageController.languageCode && languageController.translate("Large")
                     color: Palette.textSecondary
                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                 }
                 HoverButton {
-                    text: languageController.translate("Reset")
+                    text: languageController.languageCode && languageController.translate("Reset")
                     onClicked: appearanceController.setUiScale(1.0)
                     background: Rectangle {
                         radius: 7
@@ -566,7 +568,7 @@ ApplicationWindow {
             }
 
             Text {
-                text: languageController.translate("Language")
+                text: languageController.languageCode && languageController.translate("Language")
                 color: Palette.textPrimary
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                 font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
@@ -586,7 +588,7 @@ ApplicationWindow {
 
             Text {
                 Layout.fillWidth: true
-                text: languageController.translate("Your language preference is saved and applied immediately.")
+                text: languageController.languageCode && languageController.translate("Your language preference is saved and applied immediately.")
                 color: Palette.textSecondary
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
@@ -617,7 +619,7 @@ ApplicationWindow {
         parent: Overlay.overlay
         anchors.centerIn: parent
         modal: true
-        title: languageController.translate("About TopoLab")
+        title: languageController.languageCode && languageController.translate("About TopoLab")
         width: Math.min(440, window.width - 40)
         padding: 24
 
@@ -629,6 +631,8 @@ ApplicationWindow {
         }
 
         contentItem: ColumnLayout {
+            LayoutMirroring.enabled: languageController.isRtl
+            LayoutMirroring.childrenInherit: true
             spacing: 12
 
             RowLayout {
@@ -660,7 +664,7 @@ ApplicationWindow {
                         font.weight: Font.DemiBold
                     }
                     Text {
-                        text: languageController.translate("INTERACTIVE TOPOLOGY LABORATORY")
+                        text: languageController.languageCode && languageController.translate("INTERACTIVE TOPOLOGY LABORATORY")
                         color: Palette.cyan
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.scaled(9, appearanceController.uiScale)
@@ -686,7 +690,7 @@ ApplicationWindow {
             }
 
             Text {
-                text: languageController.translate("CREATED BY")
+                text: languageController.languageCode && languageController.translate("CREATED BY")
                 color: Palette.cyan
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                 font.pixelSize: Palette.scaled(Palette.labelSize, appearanceController.uiScale)
@@ -703,7 +707,7 @@ ApplicationWindow {
             }
 
             Text {
-                text: languageController.translate("Version ") + Qt.application.version + "  ·  Built with Python, PySide6 and Qt Quick"
+                text: languageController.languageCode && languageController.translate("Version ") + Qt.application.version + "  ·  Built with Python, PySide6 and Qt Quick"
                 color: Palette.textSecondary
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                 font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
