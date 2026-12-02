@@ -138,7 +138,7 @@ Item {
 
                     TextArea {
             LayoutMirroring.enabled: false
-            horizontalAlignment: TextInput.AlignLeft
+            horizontalAlignment: TextEdit.AlignLeft
                         id: topologyInput
 
                         Layout.fillWidth: true
