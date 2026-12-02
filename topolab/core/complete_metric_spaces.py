@@ -260,7 +260,7 @@ def check_metric_sequence_bounded(
     _validated_sequence(space, sequence)
     all_values = frozenset(sequence.prefix) | sequence.recurring_values
     center = next(iter(sequence.recurring_values))
-    radius = max((float(space.distances[(center, value)]) for value in all_values), default=0.0)
+    radius = max(1.0, max((float(space.distances[(center, value)]) for value in all_values), default=0.0))
     return MetricSequenceBoundednessCheck(
         True, center, radius,
         "The sequence takes values in a finite set (its prefix together with its recurring cycle), so the distances from the selected centre have a finite maximum.",
