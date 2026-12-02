@@ -48,7 +48,7 @@ Item {
                         text: languageController.languageCode && languageController.translate("01 / UNDERLYING SET")
                         color: Palette.cyan
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
                     }
@@ -56,7 +56,7 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("Define the universe X")
                         color: Palette.textPrimary
-                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
 
@@ -69,7 +69,7 @@ Item {
                         placeholderText: "Example: a, b, c"
                         text: "a, b, c"
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
                         color: Palette.textPrimary
                         selectByMouse: true
 
@@ -98,7 +98,7 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("Separate elements using commas. Example: a, b, c")
                         color: Palette.textSecondary
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                     }
                 }
             }
@@ -116,7 +116,7 @@ Item {
                         text: languageController.languageCode && languageController.translate("02 / TOPOLOGY FAMILY")
                         color: Palette.cyan
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
                     }
@@ -124,14 +124,14 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("Define the family of open sets τ")
                         color: Palette.textPrimary
-                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
 
                     Text {
                         text: languageController.languageCode && languageController.translate("Enter one subset per line. Use ∅ for the empty set (no elements), and X for the whole universe.")
                         color: Palette.textSecondary
-                        font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -148,7 +148,7 @@ Item {
                         placeholderText: "∅\n{a}\n{a,b}\nX"
 
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
                         color: Palette.textPrimary
                         selectByMouse: true
                         wrapMode: TextEdit.NoWrap
@@ -197,7 +197,7 @@ Item {
                             text: parent.text
                             color: Palette.parchment
                             font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                            font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                            font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.DemiBold
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
@@ -221,7 +221,7 @@ Item {
                                ? Palette.success
                                : Palette.warning
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                         wrapMode: Text.WordWrap
                     }
@@ -235,7 +235,7 @@ Item {
                               : ""
 
                         color: Palette.textSecondary
-                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
                 }
@@ -254,7 +254,7 @@ Item {
                         text: languageController.languageCode && languageController.translate("03 / TOPOLOGICAL OPERATORS")
                         color: Palette.cyan
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
                     }
@@ -262,7 +262,7 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("Explore a subset A")
                         color: Palette.textPrimary
-                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
 
@@ -275,7 +275,7 @@ Item {
                         placeholderText: "Example: {b}"
                         text: "{b}"
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
                         color: Palette.textPrimary
                         selectByMouse: true
 
@@ -316,7 +316,7 @@ Item {
                             text: parent.text
                             color: Palette.parchment
                             font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                            font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                            font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.DemiBold
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
@@ -365,7 +365,7 @@ Item {
                         text: languageController.languageCode && languageController.translate("ADDITIONAL PROPERTIES")
                         color: Palette.cyan
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 0.7
                     }
@@ -413,7 +413,7 @@ Item {
                                     text: languageController.languageCode && languageController.translate("OPEN / CLOSED STATUS")
                                     color: Palette.cyan
                                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                                     font.weight: Font.Bold
                                 }
                                 Text {
@@ -423,7 +423,7 @@ Item {
                                           + "\nClopen (both): " + (root.analysisResult.isClopen ? "Yes" : "No")
                                     color: Palette.textPrimary
                                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                                    font.pixelSize: Palette.resultScaled(14, appearanceController.uiScale)
+                                    font.pixelSize: Palette.resultScaled(14, appearanceController.uiScale * languageController.fontScale)
                                     font.weight: Font.Medium
                                     wrapMode: Text.WordWrap
                                 }
@@ -451,7 +451,7 @@ Item {
                                         text: languageController.languageCode && languageController.translate("CLOSED SETS IN τ")
                                         color: Palette.cyan
                                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                                         font.weight: Font.Bold
                                         font.letterSpacing: 0.5
                                     }
@@ -462,7 +462,7 @@ Item {
                                         text: (root.analysisResult.closedSets || []).length + " sets"
                                         color: Palette.textSecondary
                                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                                        font.pixelSize: Palette.resultScaled(10, appearanceController.uiScale)
+                                        font.pixelSize: Palette.resultScaled(10, appearanceController.uiScale * languageController.fontScale)
                                     }
                                 }
 
@@ -495,7 +495,7 @@ Item {
                                                       : parent.setLabel
                                                 color: Palette.textPrimary
                                                 font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
-                                                font.pixelSize: Palette.scaled(14, appearanceController.uiScale)
+                                                font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale)
                                                 font.weight: Font.DemiBold
                                             }
                                         }
@@ -506,7 +506,7 @@ Item {
                                         text: languageController.languageCode && languageController.translate("No closed sets were returned.")
                                         color: Palette.textSecondary
                                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
+                                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                                     }
                                 }
                             }
@@ -522,7 +522,7 @@ Item {
                               : analysisResult.message || ""
 
                         color: Palette.warning
-                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
                 }
@@ -553,7 +553,7 @@ Item {
                         text: languageController.languageCode && languageController.translate("04 / NEIGHBORHOOD LABORATORY")
                         color: Palette.cyan
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
                     }
@@ -561,7 +561,7 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("Explore the neighborhoods of a point")
                         color: Palette.textPrimary
-                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
 
@@ -575,7 +575,7 @@ Item {
                         placeholderText: "Example: b"
 
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
                         color: Palette.textPrimary
                         selectByMouse: true
 
@@ -615,7 +615,7 @@ Item {
                             text: parent.text
                             color: Palette.parchment
                             font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                            font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                            font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }
@@ -642,7 +642,7 @@ Item {
 
                         color: Palette.success
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
-                        font.pixelSize: Palette.resultScaled(15, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(15, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
 
@@ -655,7 +655,7 @@ Item {
                               : ""
 
                         color: Palette.warning
-                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
                 }
@@ -674,7 +674,7 @@ Item {
                         text: languageController.languageCode && languageController.translate("05 / HAUSDORFF LABORATORY")
                         color: Palette.cyan
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
                     }
@@ -682,14 +682,14 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("Test the separation property")
                         color: Palette.textPrimary
-                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
 
                     Text {
                         text: languageController.languageCode && languageController.translate("Check whether every pair of distinct points has disjoint open neighborhoods.")
                         color: Palette.textSecondary
-                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -712,7 +712,7 @@ Item {
                             text: parent.text
                             color: Palette.parchment
                             font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                            font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                            font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }
@@ -742,7 +742,7 @@ Item {
                                : Palette.warning
 
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
 
@@ -756,7 +756,7 @@ Item {
 
                         color: Palette.warning
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
                 }
