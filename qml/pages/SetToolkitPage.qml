@@ -219,7 +219,7 @@ Item {
                     }
                     TextArea {
             LayoutMirroring.enabled: false
-            horizontalAlignment: TextInput.AlignLeft
+            horizontalAlignment: TextEdit.AlignLeft
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.max(110, contentHeight + 28)
                         readOnly: true
