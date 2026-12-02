@@ -61,7 +61,7 @@ Item {
                 text: languageController.languageCode && languageController.translate(root.label)
                 color: Palette.textPrimary
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                font.pixelSize: Palette.scaled(root.compact ? 13 : 14, appearanceController.uiScale)
+                font.pixelSize: Palette.scaled(root.compact ? 13 : 14, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.DemiBold
                 width: Math.min(implicitWidth, root.maximumButtonWidth - root.horizontalPadding * 2 - (root.iconName.length > 0 ? 26 : 0))
                 elide: Text.ElideRight
