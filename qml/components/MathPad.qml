@@ -7,6 +7,8 @@ import "."
 
 Item {
     id: root
+    LayoutMirroring.enabled: languageController.isRtl
+    LayoutMirroring.childrenInherit: true
 
     // The input field currently receiving mathematical symbols.
     property var targetField: null
@@ -79,9 +81,9 @@ Item {
             Layout.fillWidth: true
 
             Text {
-                text: "MATHPAD"
+                text: languageController.languageCode && languageController.translate("MATHPAD")
                 color: Palette.textPrimary
-                font.family: Palette.uiFont
+                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                 font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                 font.weight: Font.Bold
                 font.letterSpacing: 1.2
@@ -92,7 +94,7 @@ Item {
             }
 
             Text {
-                text: "MATHEMATICAL INPUT"
+                text: languageController.languageCode && languageController.translate("MATHEMATICAL INPUT")
                 color: Palette.textSecondary
                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                 font.letterSpacing: 0.8
@@ -112,7 +114,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 34
 
-                    text: modelData
+                    text: languageController.languageCode && languageController.translate(modelData)
                     flat: true
 
                     onClicked: {
@@ -169,7 +171,7 @@ Item {
                     contentItem: Text {
                         text: parent.text
                         color: Palette.textPrimary
-                        font.family: Palette.displayFont
+                        font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
                         font.pixelSize: Palette.scaled(19, appearanceController.uiScale)
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
