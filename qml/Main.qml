@@ -14,7 +14,7 @@ ApplicationWindow {
     minimumHeight: 700
     title: languageController.languageCode && languageController.translate("TopoLab — Interactive Topology Laboratory")
     color: Palette.canvas
-    property string creatorName: "Salah Eddine Bouragba"
+    property string creatorName: languageController.isRtl ? "صلاح الدين بورقبة" : "Salah Eddine Bouragba"
     property string appDescription: languageController.languageCode && languageController.translate("An interactive laboratory for learning and exploring topology.")
     property real uiScale: appearanceController.uiScale
 
