@@ -51,7 +51,7 @@ Item {
                         text: languageController.languageCode && languageController.translate("OPERATION")
                         color: Palette.cyan
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
                     }
@@ -94,7 +94,7 @@ Item {
                                 text: languageController.languageCode && languageController.translate("SET A")
                                 color: Palette.textSecondary
                                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                                font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                                font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                                 font.weight: Font.DemiBold
                             }
                             TextField {
@@ -117,7 +117,7 @@ Item {
                                 text: languageController.languageCode && languageController.translate("SET B")
                                 color: Palette.textSecondary
                                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                                font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                                font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                                 font.weight: Font.DemiBold
                             }
                             TextField {
@@ -139,7 +139,7 @@ Item {
                                 text: languageController.languageCode && languageController.translate("UNIVERSE E")
                                 color: Palette.textSecondary
                                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                                font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                                font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                                 font.weight: Font.DemiBold
                             }
                             TextField {
@@ -188,7 +188,7 @@ Item {
                             text: languageController.languageCode && languageController.translate("RESULT")
                             color: Palette.cyan
                             font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                            font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                            font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.Bold
                             font.letterSpacing: 1.2
                         }
@@ -204,7 +204,7 @@ Item {
                                 text: root.resultData.ok ? "CALCULATED" : "READY"
                                 color: root.resultData.ok ? Palette.success : Palette.textSecondary
                                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                                font.pixelSize: Palette.resultScaled(9, appearanceController.uiScale)
+                                font.pixelSize: Palette.resultScaled(9, appearanceController.uiScale * languageController.fontScale)
                                 font.weight: Font.Bold
                             }
                         }
@@ -214,7 +214,7 @@ Item {
                         text: root.resultData.message || ""
                         color: root.resultData.ok ? Palette.success : Palette.warning
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
                     TextArea {
@@ -228,7 +228,7 @@ Item {
                         text: root.resultData.result || "Your result will appear here."
                         color: Palette.textPrimary
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale * languageController.fontScale)
                         background: Rectangle {
                             color: Palette.sidebar
                             radius: 10
@@ -242,7 +242,7 @@ Item {
                         text: root.resultData.explanation || ""
                         color: Palette.textSecondary
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
                 }
@@ -256,7 +256,7 @@ Item {
                     text: languageController.languageCode && languageController.translate("Scope note: this workspace currently computes finite sets whose elements are simple labels. It does not enumerate infinite sets, intervals, or symbolic expressions. The power-set and Cartesian-product views include size limits to keep the interface responsive.")
                     color: Palette.parchmentMuted
                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                    font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                     wrapMode: Text.WordWrap
                 }
             }
