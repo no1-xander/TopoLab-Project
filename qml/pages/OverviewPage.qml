@@ -58,7 +58,7 @@ Item {
                             text: languageController.languageCode && languageController.translate("BEGIN WITH A SPACE")
                             color: Palette.cyan
                             font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                            font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                            font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.Bold
                             font.letterSpacing: 1.5
                         }
@@ -66,7 +66,7 @@ Item {
                             text: languageController.languageCode && languageController.translate("Explore the topology of a set.")
                             color: Palette.textPrimary
                             font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
-                            font.pixelSize: Palette.scaled(29, appearanceController.uiScale)
+                            font.pixelSize: Palette.scaled(29, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.DemiBold
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true
@@ -75,7 +75,7 @@ Item {
                             text: languageController.languageCode && languageController.translate("Enter X and a topology τ. Validate the axioms, choose a subset, then see how its interior, closure and boundary relate.")
                             color: Palette.textSecondary
                             font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                            font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                            font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true
                         }
@@ -131,7 +131,7 @@ Item {
                     text: languageController.languageCode && languageController.translate("QUICK ACTIONS")
                     color: Palette.textPrimary
                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                    font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                    font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                     font.weight: Font.Bold
                     font.letterSpacing: 0.8
                 }
@@ -140,7 +140,7 @@ Item {
                     text: languageController.languageCode && languageController.translate("Choose a workspace")
                     color: Palette.textSecondary
                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                    font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                    font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                 }
             }
 
@@ -189,7 +189,7 @@ Item {
                                     text: actionCard.modelData.tag
                                     color: Palette.cyan
                                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                                    font.pixelSize: Palette.scaled(9, appearanceController.uiScale)
+                                    font.pixelSize: Palette.scaled(9, appearanceController.uiScale * languageController.fontScale)
                                     font.weight: Font.Bold
                                     font.letterSpacing: 1.0
                                 }
@@ -197,7 +197,7 @@ Item {
                                     text: actionCard.modelData.title
                                     color: Palette.textPrimary
                                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                                    font.pixelSize: Palette.scaled(14, appearanceController.uiScale)
+                                    font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale)
                                     font.weight: Font.DemiBold
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
@@ -206,7 +206,7 @@ Item {
                                     text: actionCard.modelData.detail
                                     color: Palette.textSecondary
                                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -243,14 +243,14 @@ Item {
                             text: languageController.languageCode && languageController.translate("A mathematical tool, not just a calculator.")
                             color: Palette.textPrimary
                             font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
-                            font.pixelSize: Palette.scaled(19, appearanceController.uiScale)
+                            font.pixelSize: Palette.scaled(19, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.DemiBold
                         }
                         Text {
                             text: languageController.languageCode && languageController.translate("TopoLab is designed to make the structure behind each result visible: the set, the topology, and the definitions that connect them.")
                             color: Palette.textSecondary
                             font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                            font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                            font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true
                         }
