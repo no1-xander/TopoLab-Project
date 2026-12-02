@@ -269,6 +269,11 @@
     "Hausdorff: ": "Hausdorff : ",
     "Yes": "Oui",
     "No": "Non",
-    "Built with Python, PySide6 and Qt Quick": "Développé avec Python, PySide6 et Qt Quick"
+    "Built with Python, PySide6 and Qt Quick": "Développé avec Python, PySide6 et Qt Quick",
+    "MATHPAD": "PAVÉ MATHÉMATIQUE",
+    "MATHEMATICAL INPUT": "SAISIE MATHÉMATIQUE",
+    "Sets": "Ensembles",
+    "Editing": "Édition",
+    "Clear": "Effacer"
   }
 }
