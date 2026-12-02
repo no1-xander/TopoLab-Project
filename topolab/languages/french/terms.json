@@ -1,0 +1,52 @@
+{
+  "language": "fr",
+  "direction": "ltr",
+  "topology": {
+    "topology": "topologie",
+    "topological_space": "espace topologique",
+    "open_set": "ensemble ouvert",
+    "closed_set": "ensemble fermé",
+    "neighborhood": "voisinage",
+    "interior": "intérieur",
+    "closure": "adhérence",
+    "boundary": "frontière",
+    "adherent_point": "point adhérent",
+    "accumulation_point": "point d’accumulation",
+    "basis": "base",
+    "subbasis": "sous-base",
+    "generated_topology": "topologie engendrée",
+    "discrete_topology": "topologie discrète",
+    "indiscrete_topology": "topologie grossière",
+    "hausdorff_space": "espace de Hausdorff",
+    "continuous_map": "application continue",
+    "homeomorphism": "homéomorphisme",
+    "compact_space": "espace compact",
+    "open_cover": "recouvrement ouvert",
+    "finite_subcover": "sous-recouvrement fini",
+    "finite_intersection_property": "propriété d’intersection finie"
+  },
+  "set_theory": {
+    "set": "ensemble",
+    "element": "élément",
+    "element_of": "appartient à",
+    "subset": "sous-ensemble",
+    "empty_set": "ensemble vide",
+    "complement": "complémentaire",
+    "union": "union",
+    "intersection": "intersection",
+    "power_set": "ensemble des parties"
+  },
+  "metric_spaces": {
+    "metric": "distance",
+    "metric_space": "espace métrique",
+    "open_ball": "boule ouverte",
+    "closed_ball": "boule fermée",
+    "bounded": "borné",
+    "complete": "complet",
+    "complete_metric_space": "espace métrique complet",
+    "cauchy_sequence": "suite de Cauchy",
+    "convergent_sequence": "suite convergente",
+    "limit": "limite",
+    "subsequence": "sous-suite"
+  }
+}
