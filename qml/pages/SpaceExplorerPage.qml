@@ -8,6 +8,8 @@ import "../components"
 
 Item {
     id: root
+    LayoutMirroring.enabled: languageController.isRtl
+    LayoutMirroring.childrenInherit: true
 
     property var validationResult: ({})
     property var analysisResult: ({})
@@ -29,7 +31,7 @@ Item {
             PageHeading {
                 Layout.fillWidth: true
                 eyebrow: "MATHEMATICAL WORKSPACE / 01"
-                title: "Space explorer"
+                title: languageController.translate("Space explorer")
                 description: "Define a finite topological space, validate its topology, and explore its topological operators."
             }
 
@@ -43,7 +45,7 @@ Item {
                     spacing: 14
 
                     Text {
-                        text: "01 / UNDERLYING SET"
+                        text: languageController.translate("01 / UNDERLYING SET")
                         color: Palette.cyan
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -52,13 +54,14 @@ Item {
                     }
 
                     Text {
-                        text: "Define the universe X"
+                        text: languageController.translate("Define the universe X")
                         color: Palette.textPrimary
                         font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
                         font.weight: Font.DemiBold
                     }
 
                     TextField {
+            LayoutMirroring.enabled: false
                         id: universeInput
 
                         Layout.fillWidth: true
@@ -92,7 +95,7 @@ Item {
                     }
 
                     Text {
-                        text: "Separate elements using commas. Example: a, b, c"
+                        text: languageController.translate("Separate elements using commas. Example: a, b, c")
                         color: Palette.textSecondary
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                     }
@@ -109,7 +112,7 @@ Item {
                     spacing: 14
 
                     Text {
-                        text: "02 / TOPOLOGY FAMILY"
+                        text: languageController.translate("02 / TOPOLOGY FAMILY")
                         color: Palette.cyan
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -118,14 +121,14 @@ Item {
                     }
 
                     Text {
-                        text: "Define the family of open sets τ"
+                        text: languageController.translate("Define the family of open sets τ")
                         color: Palette.textPrimary
                         font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
                         font.weight: Font.DemiBold
                     }
 
                     Text {
-                        text: "Enter one subset per line. Use ∅ for the empty set (no elements), and X for the whole universe."
+                        text: languageController.translate("Enter one subset per line. Use ∅ for the empty set (no elements), and X for the whole universe.")
                         color: Palette.textSecondary
                         font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
@@ -133,6 +136,7 @@ Item {
                     }
 
                     TextArea {
+            LayoutMirroring.enabled: false
                         id: topologyInput
 
                         Layout.fillWidth: true
@@ -173,7 +177,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 43
 
-                        text: "Validate topology"
+                        text: languageController.translate("Validate topology")
 
                         onClicked: {
                             validationResult =
@@ -245,7 +249,7 @@ Item {
                     spacing: 14
 
                     Text {
-                        text: "03 / TOPOLOGICAL OPERATORS"
+                        text: languageController.translate("03 / TOPOLOGICAL OPERATORS")
                         color: Palette.cyan
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -254,13 +258,14 @@ Item {
                     }
 
                     Text {
-                        text: "Explore a subset A"
+                        text: languageController.translate("Explore a subset A")
                         color: Palette.textPrimary
                         font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
                         font.weight: Font.DemiBold
                     }
 
                     TextField {
+            LayoutMirroring.enabled: false
                         id: subsetInput
 
                         Layout.fillWidth: true
@@ -292,7 +297,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 43
 
-                        text: "Calculate operators"
+                        text: languageController.translate("Calculate operators")
                         enabled: validationResult.isTopology === true
 
                         onClicked: {
@@ -331,20 +336,20 @@ Item {
 
                         SetResultCard {
                             Layout.fillWidth: true
-                            label: "INTERIOR"
+                            label: languageController.translate("INTERIOR")
                             value: String(root.analysisResult.interior || "∅")
                             explanation: "Largest open subset contained in A."
                         }
                         SetResultCard {
                             Layout.fillWidth: true
-                            label: "CLOSURE"
+                            label: languageController.translate("CLOSURE")
                             value: String(root.analysisResult.closure || "∅")
                             explanation: "Smallest closed set containing A."
                             accent: Palette.success
                         }
                         SetResultCard {
                             Layout.fillWidth: true
-                            label: "BOUNDARY"
+                            label: languageController.translate("BOUNDARY")
                             value: String(root.analysisResult.boundary || "∅")
                             explanation: "Closure of A, excluding its interior."
                             accent: Palette.warning
@@ -354,7 +359,7 @@ Item {
                     Text {
                         Layout.fillWidth: true
                         visible: root.analysisResult.ok === true
-                        text: "ADDITIONAL PROPERTIES"
+                        text: languageController.translate("ADDITIONAL PROPERTIES")
                         color: Palette.cyan
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale)
@@ -371,20 +376,20 @@ Item {
 
                         SetResultCard {
                             Layout.fillWidth: true
-                            label: "COMPLEMENT IN X"
+                            label: languageController.translate("COMPLEMENT IN X")
                             value: String(root.analysisResult.complement || "∅")
                             explanation: "All points of X that are not in A."
                             accent: Palette.warning
                         }
                         SetResultCard {
                             Layout.fillWidth: true
-                            label: "ACCUMULATION POINTS"
+                            label: languageController.translate("ACCUMULATION POINTS")
                             value: String(root.analysisResult.accumulationPoints || "∅")
                             explanation: "Every neighbourhood meets A at a point other than itself."
                         }
                         SetResultCard {
                             Layout.fillWidth: true
-                            label: "ISOLATED POINTS"
+                            label: languageController.translate("ISOLATED POINTS")
                             value: String(root.analysisResult.isolatedPoints || "∅")
                             explanation: "Points with a neighbourhood meeting A only there."
                             accent: Palette.success
@@ -402,7 +407,7 @@ Item {
                                 anchors.margins: 12
                                 spacing: 6
                                 Text {
-                                    text: "OPEN / CLOSED STATUS"
+                                    text: languageController.translate("OPEN / CLOSED STATUS")
                                     color: Palette.cyan
                                     font.family: Palette.uiFont
                                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
@@ -410,7 +415,7 @@ Item {
                                 }
                                 Text {
                                     Layout.fillWidth: true
-                                    text: "Open: " + (root.analysisResult.isOpen ? "Yes" : "No")
+                                    text: languageController.translate("Open: ") + (root.analysisResult.isOpen ? "Yes" : "No")
                                           + "     Closed: " + (root.analysisResult.isClosed ? "Yes" : "No")
                                           + "\nClopen (both): " + (root.analysisResult.isClopen ? "Yes" : "No")
                                     color: Palette.textPrimary
@@ -440,7 +445,7 @@ Item {
                                     spacing: 8
 
                                     Text {
-                                        text: "CLOSED SETS IN τ"
+                                        text: languageController.translate("CLOSED SETS IN τ")
                                         color: Palette.cyan
                                         font.family: Palette.uiFont
                                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -495,7 +500,7 @@ Item {
 
                                     Text {
                                         visible: (root.analysisResult.closedSets || []).length === 0
-                                        text: "No closed sets were returned."
+                                        text: languageController.translate("No closed sets were returned.")
                                         color: Palette.textSecondary
                                         font.family: Palette.uiFont
                                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
@@ -542,7 +547,7 @@ Item {
                     spacing: 14
 
                     Text {
-                        text: "04 / NEIGHBORHOOD LABORATORY"
+                        text: languageController.translate("04 / NEIGHBORHOOD LABORATORY")
                         color: Palette.cyan
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -551,13 +556,14 @@ Item {
                     }
 
                     Text {
-                        text: "Explore the neighborhoods of a point"
+                        text: languageController.translate("Explore the neighborhoods of a point")
                         color: Palette.textPrimary
                         font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
                         font.weight: Font.DemiBold
                     }
 
                     TextField {
+            LayoutMirroring.enabled: false
                         id: pointInput
                         Layout.fillWidth: true
 
@@ -590,7 +596,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 43
 
-                        text: "Calculate neighborhoods"
+                        text: languageController.translate("Calculate neighborhoods")
                         enabled: root.validationResult.isTopology === true
 
                         onClicked: {
@@ -624,7 +630,7 @@ Item {
                         Layout.fillWidth: true
                         visible: root.pointResult.ok === true
 
-                        text: "Neighborhoods of " + root.pointResult.point +
+                        text: languageController.translate("Neighborhoods of ") + root.pointResult.point +
                               " (each line is a set containing the selected point):\n\n"
                               + (root.pointResult.neighborhoods || []).map(function (n, i) {
                                   return (i + 1) + ".  " + n
@@ -661,7 +667,7 @@ Item {
                     spacing: 14
 
                     Text {
-                        text: "05 / HAUSDORFF LABORATORY"
+                        text: languageController.translate("05 / HAUSDORFF LABORATORY")
                         color: Palette.cyan
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -670,14 +676,14 @@ Item {
                     }
 
                     Text {
-                        text: "Test the separation property"
+                        text: languageController.translate("Test the separation property")
                         color: Palette.textPrimary
                         font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
                         font.weight: Font.DemiBold
                     }
 
                     Text {
-                        text: "Check whether every pair of distinct points has disjoint open neighborhoods."
+                        text: languageController.translate("Check whether every pair of distinct points has disjoint open neighborhoods.")
                         color: Palette.textSecondary
                         font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
@@ -688,7 +694,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 43
 
-                        text: "Check Hausdorff property"
+                        text: languageController.translate("Check Hausdorff property")
                         enabled: root.validationResult.isTopology === true
 
                         onClicked: {
