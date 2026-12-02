@@ -124,7 +124,7 @@ ApplicationWindow {
                         ColumnLayout {
                             spacing: 1
                             Text { Layout.fillWidth: true; text: "TopoLab"; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.scaled(22, appearanceController.uiScale); font.weight: Font.DemiBold; font.letterSpacing: 0.2; elide: Text.ElideRight }
-                            Text { Layout.fillWidth: true; text: "INTERACTIVE TOPOLOGY LAB"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.letterSpacing: 0.8; elide: Text.ElideRight }
+                            Text { Layout.fillWidth: true; text: languageController.translate("INTERACTIVE TOPOLOGY LAB"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.letterSpacing: 0.8; elide: Text.ElideRight }
                         }
                     }
 
@@ -146,7 +146,7 @@ ApplicationWindow {
                         Layout.bottomMargin: 9
                     }
 
-                    NavItem { Layout.fillWidth: true; label: "Overview"; iconName: "home"; active: window.activePage === 0; onActivated: window.navigateTo(0) }
+                    NavItem { Layout.fillWidth: true; label: languageController.translate("Overview"); iconName: "home"; active: window.activePage === 0; onActivated: window.navigateTo(0) }
 
                     Text {
                         text: languageController.translate("MATHEMATICAL TOOLS")
@@ -159,12 +159,12 @@ ApplicationWindow {
                         Layout.bottomMargin: 9
                     }
 
-                    NavItem { Layout.fillWidth: true; label: "Space explorer"; iconName: "network"; active: window.activePage === 1; onActivated: window.navigateTo(1) }
-                    NavItem { Layout.fillWidth: true; label: "Basis laboratory"; iconName: "grid"; active: window.activePage === 5; onActivated: window.navigateTo(5) }
-                    NavItem { Layout.fillWidth: true; label: "Set toolkit"; iconName: "layers"; active: window.activePage === 2; onActivated: window.navigateTo(2) }
-                    NavItem { Layout.fillWidth: true; label: "Exercise & quiz"; iconName: "book-open"; active: window.activePage === 3; onActivated: window.navigateTo(3) }
-                    NavItem { Layout.fillWidth: true; label: "Metric laboratory"; iconName: "ruler"; active: window.activePage === 4; onActivated: window.navigateTo(4) }
-                    NavItem { Layout.fillWidth: true; label: "Compactness laboratory"; iconName: "compass"; active: window.activePage === 6; onActivated: window.navigateTo(6) }
+                    NavItem { Layout.fillWidth: true; label: languageController.translate("Space explorer"); iconName: "network"; active: window.activePage === 1; onActivated: window.navigateTo(1) }
+                    NavItem { Layout.fillWidth: true; label: languageController.translate("Basis laboratory"); iconName: "grid"; active: window.activePage === 5; onActivated: window.navigateTo(5) }
+                    NavItem { Layout.fillWidth: true; label: languageController.translate("Set toolkit"); iconName: "layers"; active: window.activePage === 2; onActivated: window.navigateTo(2) }
+                    NavItem { Layout.fillWidth: true; label: languageController.translate("Exercise & quiz"); iconName: "book-open"; active: window.activePage === 3; onActivated: window.navigateTo(3) }
+                    NavItem { Layout.fillWidth: true; label: languageController.translate("Metric laboratory"); iconName: "ruler"; active: window.activePage === 4; onActivated: window.navigateTo(4) }
+                    NavItem { Layout.fillWidth: true; label: languageController.translate("Compactness laboratory"); iconName: "compass"; active: window.activePage === 6; onActivated: window.navigateTo(6) }
 
                     Item { Layout.fillHeight: true }
 
@@ -221,6 +221,7 @@ ApplicationWindow {
 
                     RowLayout {
                         anchors.fill: parent
+                        layoutDirection: languageController.isRtl ? Qt.RightToLeft : Qt.LeftToRight
                         anchors.leftMargin: window.width < 1180 ? 18 : 27
                         anchors.rightMargin: window.width < 1180 ? 18 : 28
                         spacing: 18
@@ -430,6 +431,7 @@ ApplicationWindow {
                     color: "#21130F"
                     RowLayout {
                         anchors.fill: parent
+                        layoutDirection: languageController.isRtl ? Qt.RightToLeft : Qt.LeftToRight
                         anchors.leftMargin: 27
                         anchors.rightMargin: 27
                         Text {
@@ -473,7 +475,7 @@ ApplicationWindow {
             RowLayout {
                 Layout.fillWidth: true
                 Text {
-                    text: "Settings"
+                    text: languageController.translate("Settings")
                     color: Palette.textPrimary
                     font.family: Palette.displayFont
                     font.pixelSize: Palette.scaled(17, appearanceController.uiScale)
@@ -494,7 +496,7 @@ ApplicationWindow {
             }
 
             Text {
-                text: "Font size"
+                text: languageController.translate("Font size")
                 color: Palette.textPrimary
                 font.family: Palette.uiFont
                 font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
@@ -570,7 +572,7 @@ ApplicationWindow {
             }
 
             Text {
-                text: "Language"
+                text: languageController.translate("Language")
                 color: Palette.textPrimary
                 font.family: Palette.uiFont
                 font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
@@ -598,7 +600,7 @@ ApplicationWindow {
             }
 
             Connections {
-                target: appearanceController
+                target: languageController
                 function onLanguageChanged() {
                     languageSelector.currentIndex = languageController.languageCode === "fr" ? 1
                                                     : languageController.languageCode === "ar" ? 2 : 0
@@ -707,7 +709,7 @@ ApplicationWindow {
             }
 
             Text {
-                text: "Version " + Qt.application.version + "  ·  Built with Python, PySide6 and Qt Quick"
+                text: languageController.translate("Version ") + Qt.application.version + "  ·  Built with Python, PySide6 and Qt Quick"
                 color: Palette.textSecondary
                 font.family: Palette.uiFont
                 font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
