@@ -105,6 +105,8 @@ ApplicationWindow {
                 border.width: 0
 
                 ColumnLayout {
+                    LayoutMirroring.enabled: languageController.isRtl
+                    LayoutMirroring.childrenInherit: true
                     anchors.fill: parent
                     anchors.leftMargin: 18
                     anchors.rightMargin: 18
@@ -209,6 +211,8 @@ ApplicationWindow {
             // Main content region.
             ColumnLayout {
                 id: mainArea
+                LayoutMirroring.enabled: languageController.isRtl
+                LayoutMirroring.childrenInherit: true
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 spacing: 0
