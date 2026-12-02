@@ -192,7 +192,7 @@ Item {
                     Text {
                         Layout.fillWidth: true
                         visible: root.metricResult.ok === false && (root.metricResult.errors || []).length > 0
-                        text: (root.metricResult.errors || []).join("\n")
+                        text: languageController.translate((root.metricResult.errors || []).join("\n"))
                         color: Palette.warning
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
@@ -238,7 +238,7 @@ Item {
                             Layout.fillWidth: true
                             Text { text: languageController.languageCode && languageController.translate("CLOSED BALL"); color: Palette.textSecondary; font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
                             Text { LayoutMirroring.enabled: false; horizontalAlignment: Text.AlignLeft; text: root.metricResult.closedBall || "—"; color: Palette.textPrimary; font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont; font.pixelSize: Palette.resultScaled(18, appearanceController.uiScale) }
-                            MathFormula { Layout.fillWidth: true; Layout.preferredHeight: 32; expression: "d(x,y)\\leq r"; pointSize: 16 }
+                            MathFormula { LayoutMirroring.enabled: false; Layout.fillWidth: true; Layout.preferredHeight: 32; expression: "d(x,y)\\leq r"; pointSize: 16; centered: true }
                         }
                     }
                 }
