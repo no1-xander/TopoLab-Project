@@ -298,31 +298,26 @@ ApplicationWindow {
                         }
 
                         HoverButton {
-                            id: textScaleButton
-                            Layout.preferredWidth: 42
-                            Layout.minimumWidth: 42
-                            Layout.maximumWidth: 42
-                            Layout.preferredHeight: 36
-                            Layout.minimumHeight: 36
-                            Layout.maximumHeight: 36
-                            text: "Aa"
+                            id: settingsButton
+                            Layout.preferredWidth: 38
+                            Layout.minimumWidth: 38
+                            Layout.maximumWidth: 38
+                            Layout.preferredHeight: 38
+                            Layout.minimumHeight: 38
+                            Layout.maximumHeight: 38
                             ToolTip.visible: hovered
-                            ToolTip.text: "Adjust interface text size"
-                            onClicked: scalePopup.open()
+                            ToolTip.text: "Settings"
+                            onClicked: settingsPopup.open()
                             background: Rectangle {
                                 radius: 10
                                 color: parent.hovered ? Palette.panelRaised : "transparent"
                                 border.color: parent.hovered ? Palette.terracottaBright : Palette.border
                                 border.width: 1
                             }
-                            contentItem: Text {
-                                text: "Aa"
-                                color: Palette.textPrimary
-                                font.family: Palette.uiFont
-                                font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
-                                font.weight: Font.Bold
-                                horizontalAlignment: Text.AlignHCenter
-                                verticalAlignment: Text.AlignVCenter
+                            contentItem: Icon {
+                                name: "settings"
+                                iconSize: 19
+                                anchors.centerIn: parent
                             }
                         }
 
@@ -455,28 +450,60 @@ ApplicationWindow {
     }
 
     Popup {
-        id: scalePopup
+        id: settingsPopup
         parent: Overlay.overlay
-        x: window.width - width - 210
+        x: window.width - width - 170
         y: 72
-        width: 260
-        padding: 16
+        width: 318
+        padding: 18
         background: Rectangle {
             color: Palette.panel
             radius: Palette.radiusLarge
             border.color: Palette.border
             border.width: 1
         }
+
         contentItem: ColumnLayout {
-            spacing: 10
+            spacing: 13
+
+            RowLayout {
+                Layout.fillWidth: true
+                Text {
+                    text: "Settings"
+                    color: Palette.textPrimary
+                    font.family: Palette.displayFont
+                    font.pixelSize: Palette.scaled(17, appearanceController.uiScale)
+                    font.weight: Font.DemiBold
+                }
+                Item { Layout.fillWidth: true }
+                Text {
+                    text: "⚙"
+                    color: Palette.terracottaBright
+                    font.pixelSize: Palette.scaled(17, appearanceController.uiScale)
+                }
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                height: 1
+                color: Palette.border
+            }
+
+            Text {
+                text: "Font size"
+                color: Palette.textPrimary
+                font.family: Palette.uiFont
+                font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                font.weight: Font.DemiBold
+            }
+
             RowLayout {
                 Layout.fillWidth: true
                 Text {
                     text: "Interface text size"
-                    color: Palette.textPrimary
+                    color: Palette.textSecondary
                     font.family: Palette.uiFont
-                    font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
-                    font.weight: Font.DemiBold
+                    font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                 }
                 Item { Layout.fillWidth: true }
                 Text {
@@ -487,7 +514,9 @@ ApplicationWindow {
                     font.weight: Font.Bold
                 }
             }
+
             Slider {
+                id: fontScaleSlider
                 Layout.fillWidth: true
                 from: 0.85
                 to: 1.15
@@ -495,6 +524,7 @@ ApplicationWindow {
                 value: window.uiScale
                 onMoved: appearanceController.setUiScale(value)
             }
+
             RowLayout {
                 Layout.fillWidth: true
                 Text {
@@ -526,6 +556,48 @@ ApplicationWindow {
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }
+                }
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                height: 1
+                color: Palette.border
+            }
+
+            Text {
+                text: "Language"
+                color: Palette.textPrimary
+                font.family: Palette.uiFont
+                font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                font.weight: Font.DemiBold
+            }
+
+            ComboBox {
+                id: languageSelector
+                Layout.fillWidth: true
+                model: ["🇬🇧  English", "🇫🇷  Français", "🇩🇿  العربية"]
+                currentIndex: appearanceController.languageCode === "fr" ? 1
+                              : appearanceController.languageCode === "ar" ? 2 : 0
+                onActivated: {
+                    appearanceController.setLanguage(index === 1 ? "fr" : index === 2 ? "ar" : "en")
+                }
+            }
+
+            Text {
+                Layout.fillWidth: true
+                text: "Your language preference is saved automatically."
+                color: Palette.textSecondary
+                font.family: Palette.uiFont
+                font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                wrapMode: Text.WordWrap
+            }
+
+            Connections {
+                target: appearanceController
+                function onLanguageChanged() {
+                    languageSelector.currentIndex = appearanceController.languageCode === "fr" ? 1
+                                                    : appearanceController.languageCode === "ar" ? 2 : 0
                 }
             }
         }
