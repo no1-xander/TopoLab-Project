@@ -7,7 +7,7 @@ import "."
 Item {
     id: root
 
-    property string label: "Continue"
+    property string label: languageController.languageCode && languageController.translate("Continue")
     property string iconName: ""
     property bool primary: false
     property bool compact: false
