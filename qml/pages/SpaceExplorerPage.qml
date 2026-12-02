@@ -62,7 +62,7 @@ Item {
 
                     TextField {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                         id: universeInput
 
                         Layout.fillWidth: true
@@ -138,7 +138,7 @@ Item {
 
                     TextArea {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                         id: topologyInput
 
                         Layout.fillWidth: true
@@ -268,7 +268,7 @@ Item {
 
                     TextField {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                         id: subsetInput
 
                         Layout.fillWidth: true
@@ -567,7 +567,7 @@ Item {
 
                     TextField {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                         id: pointInput
                         Layout.fillWidth: true
 
