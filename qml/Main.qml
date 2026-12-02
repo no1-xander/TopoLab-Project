@@ -196,7 +196,7 @@ ApplicationWindow {
                         }
                     }
                     Text {
-                        text: "TOPOLAB  ·  VERSION " + Qt.application.version
+                        text: languageController.languageCode && languageController.translate("TOPOLAB  ·  VERSION ") + Qt.application.version
                         color: "#80685C"
                         font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                         font.letterSpacing: 0.8
@@ -385,7 +385,7 @@ ApplicationWindow {
                             spacing: 14
 
                             Text {
-                                text: "This workspace could not be loaded."
+                                text: languageController.languageCode && languageController.translate("This workspace could not be loaded.")
                                 color: Palette.textPrimary
                                 font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
                                 font.pixelSize: Palette.scaled(24, appearanceController.uiScale)
@@ -394,7 +394,7 @@ ApplicationWindow {
                                 Layout.fillWidth: true
                             }
                             Text {
-                                text: "TopoLab is still running. Check the application terminal for the QML error, then return to Overview or try another workspace."
+                                text: languageController.languageCode && languageController.translate("TopoLab is still running. Check the application terminal for the QML error, then return to Overview or try another workspace.")
                                 color: Palette.textSecondary
                                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                                 font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
@@ -402,7 +402,7 @@ ApplicationWindow {
                                 Layout.fillWidth: true
                             }
                             ActionButton {
-                                label: "Return to Overview"
+                                label: languageController.languageCode && languageController.translate("Return to Overview")
                                 primary: true
                                 onClicked: window.navigateTo(0)
                             }
