@@ -6,6 +6,8 @@ import "../components"
 
 Item {
     id: root
+    LayoutMirroring.enabled: languageController.isRtl
+    LayoutMirroring.childrenInherit: true
     property var operationFormulas: [
         "A \\cup B", "A \\cap B", "A \\setminus B",
         "E \\setminus A", "\\mathcal{P}(A)", "A \\times B",
@@ -46,7 +48,7 @@ Item {
                     Layout.fillWidth: true
                     spacing: 14
                     Text {
-                        text: "OPERATION"
+                        text: languageController.translate("OPERATION")
                         color: Palette.cyan
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -54,6 +56,7 @@ Item {
                         font.letterSpacing: 1.2
                     }
                     ComboBox {
+            LayoutMirroring.enabled: false
                         id: operationBox
                         Layout.fillWidth: true
                         model: [
@@ -89,13 +92,14 @@ Item {
                             Layout.fillWidth: true
                             spacing: 6
                             Text {
-                                text: "SET A"
+                                text: languageController.translate("SET A")
                                 color: Palette.textSecondary
                                 font.family: Palette.uiFont
                                 font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                                 font.weight: Font.DemiBold
                             }
                             TextField {
+            LayoutMirroring.enabled: false
                                 id: firstSetField
                                 Layout.fillWidth: true
                                 text: "a, b"
@@ -110,13 +114,14 @@ Item {
                                      && operationBox.currentIndex !== 4
                             spacing: 6
                             Text {
-                                text: "SET B"
+                                text: languageController.translate("SET B")
                                 color: Palette.textSecondary
                                 font.family: Palette.uiFont
                                 font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                                 font.weight: Font.DemiBold
                             }
                             TextField {
+            LayoutMirroring.enabled: false
                                 id: secondSetField
                                 Layout.fillWidth: true
                                 text: "b, c"
@@ -130,13 +135,14 @@ Item {
                             visible: operationBox.currentIndex === 3
                             spacing: 6
                             Text {
-                                text: "UNIVERSE E"
+                                text: languageController.translate("UNIVERSE E")
                                 color: Palette.textSecondary
                                 font.family: Palette.uiFont
                                 font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                                 font.weight: Font.DemiBold
                             }
                             TextField {
+            LayoutMirroring.enabled: false
                                 id: universeField
                                 Layout.fillWidth: true
                                 text: "a, b, c, d"
@@ -150,12 +156,12 @@ Item {
                         Layout.fillWidth: true
                         spacing: 12
                         HoverButton {
-                            text: "Calculate"
+                            text: languageController.translate("Calculate")
                             highlighted: true
                             onClicked: root.runCalculation()
                         }
                         HoverButton {
-                            text: "Reset example"
+                            text: languageController.translate("Reset example")
                             onClicked: {
                                 firstSetField.text = "a, b"
                                 secondSetField.text = "b, c"
@@ -177,7 +183,7 @@ Item {
                     RowLayout {
                         Layout.fillWidth: true
                         Text {
-                            text: "RESULT"
+                            text: languageController.translate("RESULT")
                             color: Palette.cyan
                             font.family: Palette.uiFont
                             font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -210,6 +216,7 @@ Item {
                         wrapMode: Text.WordWrap
                     }
                     TextArea {
+            LayoutMirroring.enabled: false
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.max(110, contentHeight + 28)
                         readOnly: true
@@ -243,7 +250,7 @@ Item {
                 padding: 16
                 Text {
                     Layout.fillWidth: true
-                    text: "Scope note: this workspace currently computes finite sets whose elements are simple labels. It does not enumerate infinite sets, intervals, or symbolic expressions. The power-set and Cartesian-product views include size limits to keep the interface responsive."
+                    text: languageController.translate("Scope note: this workspace currently computes finite sets whose elements are simple labels. It does not enumerate infinite sets, intervals, or symbolic expressions. The power-set and Cartesian-product views include size limits to keep the interface responsive.")
                     color: Palette.parchmentMuted
                     font.family: Palette.uiFont
                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
