@@ -133,7 +133,7 @@ Item {
                                     Text { text: languageController.languageCode && languageController.translate("YOUR PROOF DRAFT · SAVED LOCALLY"); color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.weight: Font.Bold }
                                     TextArea {
             LayoutMirroring.enabled: false
-            horizontalAlignment: TextInput.AlignLeft
+            horizontalAlignment: TextEdit.AlignLeft
                                         width: parent.width; height: 78
                                         text: exerciseController.draftFor(exerciseController.currentExercise.id, index)
                                         placeholderText: "Write your proof or reasoning here…"
