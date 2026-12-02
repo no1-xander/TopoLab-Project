@@ -16,7 +16,7 @@ Button {
     contentItem: Text {
         text: root.text
         color: root.enabled ? Palette.textPrimary : Palette.textSecondary
-        font.family: Palette.uiFont
+        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
         font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
         font.weight: Font.DemiBold
         horizontalAlignment: Text.AlignHCenter
