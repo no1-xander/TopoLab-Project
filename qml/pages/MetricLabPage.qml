@@ -183,7 +183,7 @@ Item {
                     }
                     Text {
                         Layout.fillWidth: true
-                        text: root.metricResult.message || "Run the verification to inspect the result."
+                        text: languageController.languageCode && languageController.translate(root.metricResult.message || "Run the verification to inspect the result.")
                         color: root.metricResult.ok ? Palette.success : Palette.textSecondary
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale)
@@ -202,8 +202,8 @@ Item {
                         Layout.fillWidth: true
                         visible: root.metricResult.ok === true
                         text: languageController.languageCode && languageController.translate("M1 checks: ") + root.metricResult.separationChecks
-                              + "    M2 checks: " + root.metricResult.symmetryChecks
-                              + "    M3 checks: " + root.metricResult.triangleChecks
+                              + languageController.translate("    M2 checks: ") + root.metricResult.symmetryChecks
+                              + languageController.translate("    M3 checks: ") + root.metricResult.triangleChecks
                         color: Palette.textSecondary
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale)
@@ -231,13 +231,13 @@ Item {
                         ColumnLayout {
                             Layout.fillWidth: true
                             Text { text: languageController.languageCode && languageController.translate("OPEN BALL"); color: Palette.textSecondary; font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
-                            Text { text: root.metricResult.openBall || "—"; color: Palette.textPrimary; font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont; font.pixelSize: Palette.resultScaled(18, appearanceController.uiScale) }
-                            MathFormula { Layout.fillWidth: true; Layout.preferredHeight: 32; expression: "d(x,y)<r"; pointSize: 16 }
+                            Text { LayoutMirroring.enabled: false; horizontalAlignment: Text.AlignLeft; text: root.metricResult.openBall || "—"; color: Palette.textPrimary; font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont; font.pixelSize: Palette.resultScaled(18, appearanceController.uiScale) }
+                            MathFormula { LayoutMirroring.enabled: false; Layout.fillWidth: true; Layout.preferredHeight: 32; expression: "d(x,y)<r"; pointSize: 16; centered: true }
                         }
                         ColumnLayout {
                             Layout.fillWidth: true
                             Text { text: languageController.languageCode && languageController.translate("CLOSED BALL"); color: Palette.textSecondary; font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
-                            Text { text: root.metricResult.closedBall || "—"; color: Palette.textPrimary; font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont; font.pixelSize: Palette.resultScaled(18, appearanceController.uiScale) }
+                            Text { LayoutMirroring.enabled: false; horizontalAlignment: Text.AlignLeft; text: root.metricResult.closedBall || "—"; color: Palette.textPrimary; font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont; font.pixelSize: Palette.resultScaled(18, appearanceController.uiScale) }
                             MathFormula { Layout.fillWidth: true; Layout.preferredHeight: 32; expression: "d(x,y)\\leq r"; pointSize: 16 }
                         }
                     }
@@ -271,6 +271,8 @@ Item {
                         model: root.metricResult.metricTopology || []
                         delegate: Text {
                             required property string modelData
+                            LayoutMirroring.enabled: false
+                            horizontalAlignment: Text.AlignLeft
                             Layout.fillWidth: true
                             text: modelData
                             color: Palette.textPrimary
