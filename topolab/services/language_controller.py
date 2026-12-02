@@ -5,7 +5,6 @@ import json
 import re
 from pathlib import Path
 
-from PySide6.QtGui import QFont, QGuiApplication
 from PySide6.QtCore import QObject, Property, QSettings, Signal, Slot
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -25,16 +24,6 @@ class LanguageController(QObject):
         self._pages: dict = {}
         self._terms: dict = {}
         self._load_language()
-        self._apply_application_font()
-
-    def _apply_application_font(self) -> None:
-        """Use a Windows Arabic-capable UI face and a modest Arabic size boost."""
-        app = QGuiApplication.instance()
-        if app is None:
-            return
-        font = QFont("Segoe UI" if self._language == "ar" else "Plus Jakarta Sans")
-        font.setPointSizeF(11.0 if self._language == "ar" else 10.5)
-        app.setFont(font)
 
     def _load_language(self) -> None:
         if self._language == "en":
@@ -95,5 +84,4 @@ class LanguageController(QObject):
         self._language = normalized
         self._settings.setValue("appearance/language", normalized)
         self._load_language()
-        self._apply_application_font()
         self.languageChanged.emit()
