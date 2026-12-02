@@ -29,7 +29,7 @@ Item {
             PageHeading {
                 Layout.fillWidth: true
                 eyebrow: "MATHEMATICAL WORKSPACE / 06"
-                title: languageController.translate("Basis laboratory")
+                title: languageController.languageCode && languageController.translate("Basis laboratory")
                 description: "Construct bases and subbases, verify their properties, and generate the topologies they induce."
             }
 
@@ -43,7 +43,7 @@ Item {
                     spacing: 14
 
                     Text {
-                        text: languageController.translate("01 / UNDERLYING SET")
+                        text: languageController.languageCode && languageController.translate("01 / UNDERLYING SET")
                         color: Palette.cyan
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -52,7 +52,7 @@ Item {
                     }
 
                     Text {
-                        text: languageController.translate("Define the universe X")
+                        text: languageController.languageCode && languageController.translate("Define the universe X")
                         color: Palette.textPrimary
                         font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
                         font.weight: Font.DemiBold
@@ -60,6 +60,7 @@ Item {
 
                     TextField {
             LayoutMirroring.enabled: false
+            layoutDirection: Qt.LeftToRight
                         id: universeInput
 
                         Layout.fillWidth: true
@@ -92,7 +93,7 @@ Item {
                     }
 
                     Text {
-                        text: languageController.translate("Separate elements with commas. The elements must be letters, numbers, or underscores.")
+                        text: languageController.languageCode && languageController.translate("Separate elements with commas. The elements must be letters, numbers, or underscores.")
                         color: Palette.textSecondary
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
@@ -111,7 +112,7 @@ Item {
                     spacing: 14
 
                     Text {
-                        text: languageController.translate("02 / BASIS LABORATORY")
+                        text: languageController.languageCode && languageController.translate("02 / BASIS LABORATORY")
                         color: Palette.cyan
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -120,14 +121,14 @@ Item {
                     }
 
                     Text {
-                        text: languageController.translate("Test a family of subsets")
+                        text: languageController.languageCode && languageController.translate("Test a family of subsets")
                         color: Palette.textPrimary
                         font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
                         font.weight: Font.DemiBold
                     }
 
                     Text {
-                        text: languageController.translate("Enter one subset per line. The application checks the covering and intersection conditions.")
+                        text: languageController.languageCode && languageController.translate("Enter one subset per line. The application checks the covering and intersection conditions.")
                         color: Palette.textSecondary
                         font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
@@ -136,6 +137,7 @@ Item {
 
                     TextArea {
             LayoutMirroring.enabled: false
+            layoutDirection: Qt.LeftToRight
                         id: basisInput
 
                         Layout.fillWidth: true
@@ -171,7 +173,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 43
 
-                        text: languageController.translate("Check basis and generate topology")
+                        text: languageController.languageCode && languageController.translate("Check basis and generate topology")
 
                         onClicked: {
                             basisResult = basisController.analyzeBasis(
@@ -221,7 +223,7 @@ Item {
                         Layout.fillWidth: true
                         visible: basisResult.isBasis === true
 
-                        text: languageController.translate("GENERATED TOPOLOGY τ")
+                        text: languageController.languageCode && languageController.translate("GENERATED TOPOLOGY τ")
 
                         color: Palette.cyan
                         font.family: Palette.uiFont
@@ -291,7 +293,7 @@ Item {
                     spacing: 14
 
                     Text {
-                        text: languageController.translate("03 / SUBBASIS LABORATORY")
+                        text: languageController.languageCode && languageController.translate("03 / SUBBASIS LABORATORY")
                         color: Palette.cyan
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -300,14 +302,14 @@ Item {
                     }
 
                     Text {
-                        text: languageController.translate("Generate a topology from a subbasis")
+                        text: languageController.languageCode && languageController.translate("Generate a topology from a subbasis")
                         color: Palette.textPrimary
                         font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
                         font.weight: Font.DemiBold
                     }
 
                     Text {
-                        text: languageController.translate("Enter a family of subsets. TopoLab calculates all distinct finite intersections, then generates the topology.")
+                        text: languageController.languageCode && languageController.translate("Enter a family of subsets. TopoLab calculates all distinct finite intersections, then generates the topology.")
                         color: Palette.textSecondary
                         font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
@@ -316,6 +318,7 @@ Item {
 
                     TextArea {
             LayoutMirroring.enabled: false
+            layoutDirection: Qt.LeftToRight
                         id: subbasisInput
 
                         Layout.fillWidth: true
@@ -351,7 +354,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 43
 
-                        text: languageController.translate("Generate topology from subbasis")
+                        text: languageController.languageCode && languageController.translate("Generate topology from subbasis")
 
                         onClicked: {
                             subbasisResult = basisController.analyzeSubbasis(
@@ -401,7 +404,7 @@ Item {
                         Layout.fillWidth: true
                         visible: subbasisResult.ok === true
 
-                        text: languageController.translate("FINITE INTERSECTIONS")
+                        text: languageController.languageCode && languageController.translate("FINITE INTERSECTIONS")
 
                         color: Palette.cyan
                         font.family: Palette.uiFont
@@ -449,7 +452,7 @@ Item {
                         Layout.fillWidth: true
                         visible: subbasisResult.ok === true
 
-                        text: languageController.translate("GENERATED TOPOLOGY τ")
+                        text: languageController.languageCode && languageController.translate("GENERATED TOPOLOGY τ")
 
                         color: Palette.cyan
                         font.family: Palette.uiFont
