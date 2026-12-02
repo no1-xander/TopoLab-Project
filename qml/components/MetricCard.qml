@@ -5,9 +5,9 @@ import "../theme/Palette.js" as Palette
 Rectangle {
     id: root
 
-    property string eyebrow: "LABEL"
+    property string eyebrow: languageController.languageCode && languageController.translate("LABEL")
     property string value: "—"
-    property string detail: "Description"
+    property string detail: languageController.languageCode && languageController.translate("Description")
     property string glyph: "◈"
     property color accent: Palette.cyan
 
