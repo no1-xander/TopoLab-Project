@@ -9,7 +9,7 @@ Item {
     LayoutMirroring.enabled: languageController.isRtl
     LayoutMirroring.childrenInherit: true
 
-    property string label: "Navigation item"
+    property string label: languageController.languageCode && languageController.translate("Navigation item")
     property string iconName: "shapes"
     property string glyph: ""
     property bool active: false
@@ -57,7 +57,7 @@ Item {
                 Layout.fillWidth: true
                 text: root.label
                 color: root.active ? Palette.textPrimary : Palette.textSecondary
-                font.family: Palette.uiFont
+                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                 font.pixelSize: Palette.scaled(14, appearanceController.uiScale)
                 font.weight: root.active ? Font.DemiBold : Font.Medium
                 verticalAlignment: Text.AlignVCenter
