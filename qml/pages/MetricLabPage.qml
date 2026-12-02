@@ -6,6 +6,8 @@ import "../components"
 
 Item {
     id: root
+    LayoutMirroring.enabled: languageController.isRtl
+    LayoutMirroring.childrenInherit: true
     property var metricResult: ({})
 
     function calculateMetric() {
@@ -30,7 +32,7 @@ Item {
             PageHeading {
                 Layout.fillWidth: true
                 eyebrow: "CHAPTER 02 / METRIC SPACES"
-                title: "Metric laboratory"
+                title: languageController.translate("Metric laboratory")
                 description: "Enter a finite distance table, verify the metric axioms, and calculate open and closed balls and the induced topology."
             }
 
@@ -42,7 +44,7 @@ Item {
                     spacing: 12
 
                     Text {
-                        text: "01 / UNDERLYING SET"
+                        text: languageController.translate("01 / UNDERLYING SET")
                         color: Palette.cyan
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -50,6 +52,7 @@ Item {
                         font.letterSpacing: 1.1
                     }
                     TextField {
+            LayoutMirroring.enabled: false
                         id: pointsField
                         Layout.fillWidth: true
                         text: "a, b, c"
@@ -59,7 +62,7 @@ Item {
                     }
 
                     Text {
-                        text: "02 / DISTANCE TABLE"
+                        text: languageController.translate("02 / DISTANCE TABLE")
                         color: Palette.cyan
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -68,13 +71,14 @@ Item {
                     }
                     Text {
                         Layout.fillWidth: true
-                        text: "Enter every ordered pair exactly once, one per line: x, y, d(x,y). The table must include both d(x,y) and d(y,x)."
+                        text: languageController.translate("Enter every ordered pair exactly once, one per line: x, y, d(x,y). The table must include both d(x,y) and d(y,x).")
                         color: Palette.textSecondary
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
                         wrapMode: Text.WordWrap
                     }
                     TextArea {
+            LayoutMirroring.enabled: false
                         id: distancesField
                         Layout.fillWidth: true
                         Layout.preferredHeight: 210
@@ -101,13 +105,14 @@ Item {
                         ColumnLayout {
                             Layout.fillWidth: true
                             Text {
-                                text: "BALL CENTRE"
+                                text: languageController.translate("BALL CENTRE")
                                 color: Palette.textSecondary
                                 font.family: Palette.uiFont
                                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                                 font.weight: Font.Bold
                             }
                             TextField {
+            LayoutMirroring.enabled: false
                                 id: centerField
                                 Layout.fillWidth: true
                                 text: "a"
@@ -119,13 +124,14 @@ Item {
                         ColumnLayout {
                             Layout.fillWidth: true
                             Text {
-                                text: "RADIUS r > 0"
+                                text: languageController.translate("RADIUS r > 0")
                                 color: Palette.textSecondary
                                 font.family: Palette.uiFont
                                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
                                 font.weight: Font.Bold
                             }
                             TextField {
+            LayoutMirroring.enabled: false
                                 id: radiusField
                                 Layout.fillWidth: true
                                 text: "1"
@@ -139,12 +145,12 @@ Item {
                     RowLayout {
                         Layout.fillWidth: true
                         HoverButton {
-                            text: "Verify metric and calculate"
+                            text: languageController.translate("Verify metric and calculate")
                             highlighted: true
                             onClicked: root.calculateMetric()
                         }
                         HoverButton {
-                            text: "Reset discrete example"
+                            text: languageController.translate("Reset discrete example")
                             onClicked: {
                                 pointsField.text = "a, b, c"
                                 distancesField.text = "a, a, 0\na, b, 1\na, c, 1\nb, a, 1\nb, b, 0\nb, c, 1\nc, a, 1\nc, b, 1\nc, c, 0"
@@ -164,7 +170,7 @@ Item {
                     Layout.fillWidth: true
                     spacing: 10
                     Text {
-                        text: "03 / AXIOM VERIFICATION"
+                        text: languageController.translate("03 / AXIOM VERIFICATION")
                         color: Palette.cyan
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -191,7 +197,7 @@ Item {
                     Text {
                         Layout.fillWidth: true
                         visible: root.metricResult.ok === true
-                        text: "M1 checks: " + root.metricResult.separationChecks
+                        text: languageController.translate("M1 checks: ") + root.metricResult.separationChecks
                               + "    M2 checks: " + root.metricResult.symmetryChecks
                               + "    M3 checks: " + root.metricResult.triangleChecks
                         color: Palette.textSecondary
@@ -208,7 +214,7 @@ Item {
                     Layout.fillWidth: true
                     spacing: 11
                     Text {
-                        text: "04 / METRIC BALLS"
+                        text: languageController.translate("04 / METRIC BALLS")
                         color: Palette.cyan
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -220,13 +226,13 @@ Item {
                         spacing: 12
                         ColumnLayout {
                             Layout.fillWidth: true
-                            Text { text: "OPEN BALL"; color: Palette.textSecondary; font.family: Palette.uiFont; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
+                            Text { text: languageController.translate("OPEN BALL"); color: Palette.textSecondary; font.family: Palette.uiFont; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
                             Text { text: root.metricResult.openBall || "—"; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.resultScaled(18, appearanceController.uiScale) }
                             MathFormula { Layout.fillWidth: true; Layout.preferredHeight: 32; expression: "d(x,y)<r"; pointSize: 16 }
                         }
                         ColumnLayout {
                             Layout.fillWidth: true
-                            Text { text: "CLOSED BALL"; color: Palette.textSecondary; font.family: Palette.uiFont; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
+                            Text { text: languageController.translate("CLOSED BALL"); color: Palette.textSecondary; font.family: Palette.uiFont; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
                             Text { text: root.metricResult.closedBall || "—"; color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.resultScaled(18, appearanceController.uiScale) }
                             MathFormula { Layout.fillWidth: true; Layout.preferredHeight: 32; expression: "d(x,y)\\leq r"; pointSize: 16 }
                         }
@@ -241,7 +247,7 @@ Item {
                     Layout.fillWidth: true
                     spacing: 9
                     Text {
-                        text: "05 / INDUCED METRIC TOPOLOGY"
+                        text: languageController.translate("05 / INDUCED METRIC TOPOLOGY")
                         color: Palette.cyan
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
@@ -251,7 +257,7 @@ Item {
                     Text {
                         Layout.fillWidth: true
                         visible: root.metricResult.ok === true
-                        text: "For a finite metric space, each singleton is open. Therefore the induced metric topology is the discrete topology P(X)."
+                        text: languageController.translate("For a finite metric space, each singleton is open. Therefore the induced metric topology is the discrete topology P(X).")
                         color: Palette.textSecondary
                         font.family: Palette.uiFont
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
