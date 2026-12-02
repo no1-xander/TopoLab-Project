@@ -80,7 +80,7 @@ Item {
                     }
                     TextArea {
             LayoutMirroring.enabled: false
-            horizontalAlignment: TextInput.AlignLeft
+            horizontalAlignment: TextEdit.AlignLeft
                         id: distancesField
                         Layout.fillWidth: true
                         Layout.preferredHeight: 210
