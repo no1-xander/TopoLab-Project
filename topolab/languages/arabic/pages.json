@@ -220,6 +220,26 @@
     "Build a finite space and inspect its topology.": "أنشئ فضاءً منتهيًا وافحص طوبولوجيته.",
     "Work with subsets, operations and set identities.": "تعامل مع المجموعات الجزئية والعمليات والمتطابقات.",
     "START HERE": "ابدأ هنا",
-    "SETS": "المجموعات"
+    "SETS": "المجموعات",
+    "Practice the course with guided questions.": "تدرّب على المقياس من خلال أسئلة موجهة.",
+    "PRACTICE": "تدريب",
+    "Explore distances, balls and metric topologies.": "استكشف المسافات والكرات والطوبولوجيات المترية.",
+    "METRICS": "المتريات",
+    "Test bases, subbases and generated topologies.": "اختبر الأسس والأسس الجزئية والطوبولوجيات المولّدة.",
+    "STRUCTURE": "البنية",
+    "Compactness lab": "مختبر التراص",
+    "Study compactness and finite-intersection ideas.": "ادرس التراص وأفكار التقاطع المنتهي.",
+    "CHAPTER 3": "الفصل 3",
+    "YOUR MATHEMATICAL WORKSPACE": "مساحة عملك الرياضية",
+    "Make abstract spaces visible.": "اجعل الفضاءات المجردة مرئية.",
+    "A focused place to build topological spaces, explore their structure, and connect every result to its definition.": "مساحة مخصصة لبناء الفضاءات الطوبولوجية واستكشاف بنيتها وربط كل نتيجة بتعريفها.",
+    "TOPOLAB WORKSPACE": "مساحة عمل TOPOLAB",
+    "Page title": "عنوان الصفحة",
+    "A short explanation of this area.": "شرح موجز لهذا القسم.",
+    "Continue": "متابعة",
+    "LABEL": "التسمية",
+    "Description": "الوصف",
+    "The empty set — it contains no elements.": "المجموعة الخالية — لا تحتوي على أي عنصر.",
+    "Elements: ": "العناصر: "
   }
 }
