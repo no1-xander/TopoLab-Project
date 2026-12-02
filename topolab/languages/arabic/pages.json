@@ -1,0 +1,65 @@
+{
+  "language": "ar",
+  "language_name": "العربية",
+  "direction": "rtl",
+  "app": {
+    "title": "TopoLab — مختبر طوبولوجيا تفاعلي",
+    "description": "مختبر تفاعلي لتعلّم الطوبولوجيا واستكشاف مفاهيمها."
+  },
+  "navigation": {
+    "workspace": "مساحة العمل",
+    "mathematical_tools": "الأدوات الرياضية",
+    "overview": "نظرة عامة",
+    "space_explorer": "مستكشف الفضاءات",
+    "set_toolkit": "أدوات المجموعات",
+    "exercise_quiz": "التمارين والاختبارات",
+    "metric_laboratory": "مختبر الفضاءات المترية",
+    "basis_laboratory": "مختبر الأسس",
+    "compactness_laboratory": "مختبر التراص",
+    "engine_status": "حالة المحرك",
+    "interactive_math_workspace": "مساحة عمل رياضية تفاعلية",
+    "finite_space_engine_ready": "محرك الفضاءات المنتهية: جاهز"
+  },
+  "pages": {
+    "overview": {
+      "title": "نظرة عامة",
+      "subtitle": "مساحة مخصصة للاستكشاف الرياضي"
+    },
+    "space_explorer": {
+      "title": "مستكشف الفضاءات",
+      "subtitle": "عرّف X وافحص طوبولوجيا مقترحة"
+    },
+    "set_toolkit": {
+      "title": "أدوات المجموعات",
+      "subtitle": "إنشاء عمليات المجموعات المستعملة في الطوبولوجيا"
+    },
+    "exercise_quiz": {
+      "title": "مختبر التمارين والاختبارات",
+      "subtitle": "ادرس تمارين المقياس واختبر فهمك"
+    },
+    "metric_laboratory": {
+      "title": "مختبر الفضاءات المترية",
+      "subtitle": "استكشف المسافات والكرات والطوبولوجيات المترية"
+    },
+    "basis_laboratory": {
+      "title": "مختبر الأسس",
+      "subtitle": "تحقق من الأسس، واستكشف الأسس الجزئية، وأنشئ طوبولوجيات"
+    },
+    "compactness_laboratory": {
+      "title": "مختبر التراص",
+      "subtitle": "ادرس التراص والفضاءات الجزئية المستحثة وخاصية التقاطع المنتهي"
+    }
+  },
+  "actions": {
+    "go_back": "رجوع",
+    "go_forward": "تقدّم",
+    "adjust_text_size": "ضبط حجم النص",
+    "open": "فتح",
+    "close": "إغلاق",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "reset": "إعادة ضبط",
+    "validate": "تحقق",
+    "clear": "مسح"
+  }
+}
