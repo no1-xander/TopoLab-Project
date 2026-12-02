@@ -240,6 +240,26 @@
     "LABEL": "ÉTIQUETTE",
     "Description": "Description",
     "The empty set — it contains no elements.": "L’ensemble vide — il ne contient aucun élément.",
-    "Elements: ": "Éléments : "
+    "Elements: ": "Éléments : ",
+    "TOPOLAB  ·  VERSION ": "TOPOLAB  ·  VERSION ",
+    "This workspace could not be loaded.": "Impossible de charger cet espace de travail.",
+    "TopoLab is still running. Check the application terminal for the QML error, then return to Overview or try another workspace.": "TopoLab fonctionne toujours. Consultez le terminal pour identifier l’erreur QML, puis revenez à la vue d’ensemble ou essayez un autre espace.",
+    "Return to Overview": "Retour à la vue d’ensemble",
+    "MATHEMATICAL WORKSPACE / 01": "ESPACE DE TRAVAIL MATHÉMATIQUE / 01",
+    "Define a finite topological space, validate its topology, and explore its topological operators.": "Définissez un espace topologique fini, vérifiez sa topologie et explorez ses opérateurs topologiques.",
+    "CHAPTER 01 / INTERACTIVE WORKSPACE": "CHAPITRE 01 / ESPACE INTERACTIF",
+    "Set theory toolkit": "Outils de théorie des ensembles",
+    "Calculate finite set operations directly with the Chapter 1 mathematical engine. Enter elements separated by commas, for example: a, b, c.": "Calculez les opérations sur les ensembles finis avec le moteur mathématique du chapitre 1. Saisissez les éléments séparés par des virgules, par exemple : a, b, c.",
+    "COURSE WORKSPACE / EXERCISES N1–N3 / CHAPTERS 2–3": "ESPACE DE COURS / EXERCICES N1–N3 / CHAPITRES 2–3",
+    "Exercise & quiz laboratory": "Laboratoire d’exercices et de quiz",
+    "Study the supplied subquestions, practise each concept, and test your own finite examples.": "Étudiez les sous-questions fournies, entraînez-vous sur chaque concept et testez vos propres exemples finis.",
+    "CHAPTER 02 / METRIC SPACES": "CHAPITRE 02 / ESPACES MÉTRIQUES",
+    "Enter a finite distance table, verify the metric axioms, and calculate open and closed balls and the induced topology.": "Saisissez une table de distances finie, vérifiez les axiomes métriques et calculez les boules ouvertes, les boules fermées et la topologie induite.",
+    "MATHEMATICAL WORKSPACE / 06": "ESPACE DE TRAVAIL MATHÉMATIQUE / 06",
+    "Construct bases and subbases, verify their properties, and generate the topologies they induce.": "Construisez des bases et des sous-bases, vérifiez leurs propriétés et engendrez les topologies associées.",
+    "CHAPTER 03 / COMPACT SPACES": "CHAPITRE 03 / ESPACES COMPACTS",
+    "Investigate compactness in finite topological spaces, construct induced subspaces, and test the finite-intersection property.": "Étudiez la compacité dans les espaces topologiques finis, construisez des sous-espaces induits et vérifiez la propriété d’intersection finie.",
+    "Navigation item": "Élément de navigation",
+    "Your language preference is saved and applied immediately.": "Votre préférence linguistique est enregistrée et appliquée immédiatement."
   }
 }
