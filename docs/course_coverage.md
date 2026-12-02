@@ -1,6 +1,6 @@
 # TopoLab course coverage register
 
-**Source of truth:** the supplied Chapter 1 — Set Theory Reminder, Chapter 2 — Topological Spaces, Chapter 3 — Compact Spaces, Sheet of Exercises N1, and Sheet of Exercises N2 PDFs.
+**Source of truth:** the supplied Chapter 1 — Set Theory Reminder, Chapter 2 — Topological Spaces, Chapter 3 — Compact Spaces, Sheets of Exercises N1 and N2 PDFs, and the instructor-provided Sheet N3 photograph (Complete Spaces).
 
 This register separates mathematical material already present in the repository, finite computational implementations, and theorem explanations or infinite-space demonstrations still required. A finite checker is not a substitute for a proof of a theorem about arbitrary spaces.
 
@@ -221,7 +221,7 @@ This register separates mathematical material already present in the repository,
 
 - Chapter 3 §3.7 Exercises 1–10 are added with study solutions and keyed quizzes under the CH3 filter.
 - Sheet N2 Exercises 1–4 are present in the exercise bank.
-- No separate Sheet N3 PDF was present among the files supplied for this audit. If the instructor issued a separate N3 sheet, it still needs to be added as a source.
+- The instructor-provided Sheet N3 photograph is now registered separately under Complete Metric Spaces; it is not the Compact Spaces chapter PDF.
 
 ---
 
@@ -236,3 +236,21 @@ This register separates mathematical material already present in the repository,
 6. **Integration and verification:** Chapter 3 finite compactness workflows are exposed through the registered controller and QML laboratory in v0.19.0. The 331-test Ubuntu/Python 3.12 CI run passed. Complete the Chapter 1–2 mathematical review and Windows smoke test before freezing the engine and starting the larger UI/UX redesign.
 
 **Completion rule:** a row is complete only when its mathematical behavior, assumptions, source-aligned explanation, tests, and required app integration are present. A finite example checker alone does not complete a general theorem. The v0.9.0 Chapter 1 engines are finite or piecewise-affine computational laboratories; they are not universal symbolic theorem provers.
+
+## Separate exercise sheet — Complete Metric Spaces (Sheet N3)
+
+**Source note:** Sheet N3 was supplied as a photograph headed “Topology — Chapter 3: Complete Spaces”. It is treated as a separate course unit from the existing Chapter 3 — Compact Spaces PDF. No separate lecture-notes PDF for Complete Spaces was supplied; the theory view therefore teaches the definitions and proof arguments needed by the eight exercise parts without claiming to transcribe an unavailable lecture chapter.
+
+| Course item | Current status | Remaining work / scope |
+|---|---|---|
+| Convergent metric sequence is Cauchy | Implemented (general proof + finite sequence checker) | ε/2 triangle-inequality proof; exact finite eventually-periodic checker |
+| Cauchy metric sequence is bounded | Implemented (general proof + finite bound calculator) | Tail controlled relative to x_N; finite prefix handled separately |
+| Subsequences of Cauchy sequences are Cauchy | Implemented (general proof) | Increasing subsequence indices preserve the Cauchy threshold |
+| Cauchy sequence with convergent subsequence converges | Implemented (general proof) | ε/2 argument via one late subsequence term |
+| Completeness of (R, |x−y|) | Implemented (general proof) | Tail infimum/supremum argument using completeness of R |
+| Incompleteness of ((0,1), induced metric) | Implemented (general proof + source example) | xₙ=1/(n+1) is Cauchy and converges in R to excluded point 0 |
+| Complete subset of a metric space is closed | Implemented (general proof) | Approximate closure points by a sequence in A; use completeness and uniqueness |
+| Closed subset of a complete metric space is complete | Implemented (general proof) | Cauchy sequence converges in X and closedness retains its limit |
+| Finite metric sequence Cauchy/convergence | Implemented (exact finite model) | Accepts a finite metric space and prefix-plus-cycle sequence; not an arbitrary infinite-sequence decision procedure |
+| Complete Spaces theory view and N3 exercises | Implemented in QML / exercise bank | Theory tab plus 3 source-sheet exercises and 8 keyed quizzes; Windows runtime review pending |
+
