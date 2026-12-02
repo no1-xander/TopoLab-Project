@@ -46,7 +46,7 @@ Item {
                         text: languageController.languageCode && languageController.translate("01 / UNDERLYING SET")
                         color: Palette.cyan
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
                     }
@@ -54,7 +54,7 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("Define the universe X")
                         color: Palette.textPrimary
-                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
 
@@ -68,7 +68,7 @@ Item {
                         placeholderText: "Example: 1, 2, 3"
 
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
                         color: Palette.textPrimary
                         selectByMouse: true
 
@@ -95,7 +95,7 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("Separate elements with commas. The elements must be letters, numbers, or underscores.")
                         color: Palette.textSecondary
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -115,7 +115,7 @@ Item {
                         text: languageController.languageCode && languageController.translate("02 / BASIS LABORATORY")
                         color: Palette.cyan
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
                     }
@@ -123,14 +123,14 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("Test a family of subsets")
                         color: Palette.textPrimary
-                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
 
                     Text {
                         text: languageController.languageCode && languageController.translate("Enter one subset per line. The application checks the covering and intersection conditions.")
                         color: Palette.textSecondary
-                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -147,7 +147,7 @@ Item {
                         placeholderText: "{1, 2}\n{2, 3}\n{2}"
 
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
                         color: Palette.textPrimary
                         selectByMouse: true
                         wrapMode: TextEdit.NoWrap
@@ -186,7 +186,7 @@ Item {
                             text: parent.text
                             color: Palette.parchment
                             font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                            font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                            font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.DemiBold
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
@@ -214,7 +214,7 @@ Item {
                                  : Palette.warning
 
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                         wrapMode: Text.WordWrap
                     }
@@ -227,7 +227,7 @@ Item {
 
                         color: Palette.cyan
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
                     }
@@ -259,7 +259,7 @@ Item {
                                     text: modelData
                                     color: Palette.textPrimary
                                     font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
-                                    font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale)
+                                    font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale * languageController.fontScale)
                                     wrapMode: Text.WordWrap
                                 }
                             }
@@ -277,7 +277,7 @@ Item {
                               : ""
 
                         color: Palette.warning
-                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
                 }
@@ -296,7 +296,7 @@ Item {
                         text: languageController.languageCode && languageController.translate("03 / SUBBASIS LABORATORY")
                         color: Palette.cyan
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
                     }
@@ -304,14 +304,14 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("Generate a topology from a subbasis")
                         color: Palette.textPrimary
-                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
 
                     Text {
                         text: languageController.languageCode && languageController.translate("Enter a family of subsets. TopoLab calculates all distinct finite intersections, then generates the topology.")
                         color: Palette.textSecondary
-                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -328,7 +328,7 @@ Item {
                         placeholderText: "{1, 2}\n{2, 3}"
 
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale)
+                        font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
                         color: Palette.textPrimary
                         selectByMouse: true
                         wrapMode: TextEdit.NoWrap
@@ -367,7 +367,7 @@ Item {
                             text: parent.text
                             color: Palette.parchment
                             font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                            font.pixelSize: Palette.scaled(13, appearanceController.uiScale)
+                            font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.DemiBold
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
@@ -394,7 +394,7 @@ Item {
                                : Palette.success
 
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                         wrapMode: Text.WordWrap
                     }
@@ -408,7 +408,7 @@ Item {
 
                         color: Palette.cyan
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
                     }
@@ -440,7 +440,7 @@ Item {
                                     text: modelData
                                     color: Palette.textPrimary
                                     font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
-                                    font.pixelSize: Palette.scaled(15, appearanceController.uiScale)
+                                    font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
                                     wrapMode: Text.WordWrap
                                 }
                             }
@@ -456,7 +456,7 @@ Item {
 
                         color: Palette.cyan
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-                        font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
                     }
@@ -488,7 +488,7 @@ Item {
                                     text: modelData
                                     color: Palette.textPrimary
                                     font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
-                                    font.pixelSize: Palette.scaled(15, appearanceController.uiScale)
+                                    font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
                                     wrapMode: Text.WordWrap
                                 }
                             }
@@ -506,7 +506,7 @@ Item {
                               : ""
 
                         color: Palette.warning
-                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale)
+                        font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
                 }
