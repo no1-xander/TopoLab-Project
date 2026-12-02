@@ -208,6 +208,18 @@
     "Mathematical scope: this page computes explicit finite examples. General results such as Heine–Borel, Heine–Cantor, and compactness of arbitrary infinite spaces belong to the proof library and cannot be established by finite enumeration.": "Périmètre mathématique : cette page calcule des exemples finis explicites. Les résultats généraux tels que Heine–Borel, Heine–Cantor et la compacité d’espaces infinis arbitraires appartiennent à la bibliothèque de démonstrations et ne peuvent pas être établis par énumération finie.",
     "Hausdorff": "Hausdorff",
     "Open-cover compact": "Compact par recouvrement ouvert",
-    "Compact (course definition)": "Compact (définition du cours)"
+    "Compact (course definition)": "Compact (définition du cours)",
+    "An interactive laboratory for learning and exploring topology.": "Un laboratoire interactif pour apprendre et explorer la topologie.",
+    "A workspace for mathematical exploration": "Un espace de travail dédié à l’exploration mathématique",
+    "Define X and inspect a proposed topology": "Définir X et examiner une topologie proposée",
+    "Build the set operations used throughout topology": "Construire les opérations sur les ensembles utilisées en topologie",
+    "Study course exercises and test your understanding": "Étudier les exercices du cours et vérifier ses connaissances",
+    "Explore distances, balls, and metric topologies": "Explorer les distances, les boules et les topologies métriques",
+    "Validate bases, explore subbases, and generate topologies": "Vérifier les bases, explorer les sous-bases et engendrer des topologies",
+    "Study compactness, induced subspaces, and the finite-intersection property": "Étudier la compacité, les sous-espaces induits et la propriété d’intersection finie",
+    "Build a finite space and inspect its topology.": "Construire un espace fini et examiner sa topologie.",
+    "Work with subsets, operations and set identities.": "Travailler avec les sous-ensembles, les opérations et les identités ensemblistes.",
+    "START HERE": "COMMENCER ICI",
+    "SETS": "ENSEMBLES"
   }
 }
