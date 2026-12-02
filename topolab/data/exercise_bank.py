@@ -352,8 +352,7 @@ EXERCISES = [
         "statement": "Show that (0,1) is locally compact but not compact.",
         "parts": ["For each x∈(0,1), find a compact neighborhood contained in (0,1), then show (0,1) is not compact."],
         "solutions": ["Choose r with 0<r<min{x,1−x}. Then x∈(x−r,x+r)⊆[x−r,x+r]⊆(0,1). The closed interval [x−r,x+r] is compact by Proposition 3.19, so it is a compact neighborhood of x. Thus (0,1) is locally compact. It is not compact because it is not closed in R; equivalently, the open cover {(1/n,1):n≥2} has no finite subcover."]
-    }
-
+    },
     {
         "id": "n3-e1", "sheet": "N3", "number": 1,
         "title": "Cauchy sequences in metric spaces",
