@@ -220,7 +220,7 @@ Item {
                         font.weight: Font.Bold
                     }
                     Text {
-                        text: "Definitions, hypotheses and proof walkthroughs for the eight results used in Exercise Sheet N3."
+                        text: "Core definitions and eight theorem proof walkthroughs for Exercise Sheet N3."
                         color: Palette.textSecondary
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
@@ -266,7 +266,7 @@ Item {
                                     font.weight: Font.Bold
                                 }
                                 Text {
-                                    text: (modelData.assumptions || []).join("\\n")
+                                    text: (modelData.assumptions || []).join("\n")
                                     color: Palette.textSecondary
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
