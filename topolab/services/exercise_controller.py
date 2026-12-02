@@ -32,7 +32,49 @@ class ExerciseController(QObject):
     @Property("QVariantList", constant=True)
     def completeMetricLessons(self):
         """General theorem lessons for the Complete Spaces exercise sheet."""
-        return [
+        definitions = [
+            {
+                "identifier": "definition-metric-convergence",
+                "source": "Core definition · Metric convergence",
+                "title": "Convergence in a metric space",
+                "statement": "A sequence (xₙ) converges to x∈X if for every ε>0 there exists N such that n≥N implies d(xₙ,x)<ε.",
+                "assumptions": ["(X,d) is a metric space.", "x belongs to X."],
+                "strategy": "Every sufficiently late term must lie in every ball around the proposed limit.",
+                "steps": ["Choose an arbitrary ε>0.", "Find an index N after which all terms lie in B(x,ε).", "This is exactly the metric definition of xₙ→x."],
+                "conclusion": "The sequence eventually remains inside every open ball centred at its limit.",
+            },
+            {
+                "identifier": "definition-cauchy-sequence",
+                "source": "Core definition · Cauchy sequence",
+                "title": "Cauchy sequence",
+                "statement": "A sequence (xₙ) in X is Cauchy if for every ε>0 there exists N such that m,n≥N implies d(xₙ,xₘ)<ε.",
+                "assumptions": ["(X,d) is a metric space."],
+                "strategy": "Late terms must become arbitrarily close to one another, without first specifying a limit.",
+                "steps": ["Choose an arbitrary ε>0.", "Find one threshold N that works for every pair of indices m,n≥N.", "Require the distance between those two terms to be smaller than ε."],
+                "conclusion": "Cauchyness is an internal condition on the sequence; it does not by itself assert that a limit exists in X.",
+            },
+            {
+                "identifier": "definition-complete-metric-space",
+                "source": "Core definition · Completeness",
+                "title": "Complete metric space",
+                "statement": "A metric space (X,d) is complete if every Cauchy sequence in X converges to a point that belongs to X.",
+                "assumptions": ["(X,d) is a metric space."],
+                "strategy": "Check both parts: every Cauchy sequence has a limit, and that limit lies in the same space.",
+                "steps": ["Start with an arbitrary Cauchy sequence in X.", "Show that it converges.", "Verify that its limit is an element of X."],
+                "conclusion": "Completeness rules out Cauchy sequences whose only possible limits lie outside the space.",
+            },
+            {
+                "identifier": "definition-induced-metric",
+                "source": "Core definition · Subspaces",
+                "title": "Induced metric on a subset",
+                "statement": "For A⊆X, the induced metric is d_A(a,b)=d(a,b) for all a,b∈A.",
+                "assumptions": ["(X,d) is a metric space.", "A is a subset of X."],
+                "strategy": "Restrict the original distance function to pairs of points that belong to A.",
+                "steps": ["Keep the same distance values as in X.", "Restrict the domain of the metric to A×A.", "Convergence and Cauchyness in A use these unchanged distances, but a limit in A must belong to A."],
+                "conclusion": "The subset inherits its distances from X; completeness depends on whether Cauchy limits remain inside A.",
+            },
+        ]
+        return definitions + [
             {
                 "identifier": proof.identifier,
                 "source": proof.source,
