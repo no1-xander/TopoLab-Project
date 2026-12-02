@@ -7,14 +7,14 @@ ColumnLayout {
     property string eyebrow: languageController.languageCode && languageController.translate("TOPOLAB WORKSPACE")
     property string title: languageController.languageCode && languageController.translate("Page title")
     property string description: languageController.languageCode && languageController.translate("A short explanation of this area.")
-    spacing: Palette.space3
+    spacing: languageController.isRtl ? Palette.space4 : Palette.space3
 
     Text {
         text: languageController.languageCode && languageController.translate(root.eyebrow).toUpperCase()
         color: Palette.cyan
         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
         font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
-        font.letterSpacing: 1.6
+        font.letterSpacing: languageController.isRtl ? 0 : 1.6
         font.weight: Font.DemiBold
         Layout.fillWidth: true
     }
@@ -24,7 +24,7 @@ ColumnLayout {
         font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
         font.pixelSize: Palette.scaled(Palette.titleSize, appearanceController.uiScale * languageController.fontScale)
         font.weight: Font.Medium
-        lineHeight: 1.12
+        lineHeight: languageController.isRtl ? 1.28 : 1.12
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
     }
@@ -33,7 +33,7 @@ ColumnLayout {
         color: Palette.textSecondary
         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
         font.pixelSize: Palette.scaled(Palette.bodyLargeSize, appearanceController.uiScale * languageController.fontScale)
-        lineHeight: 1.18
+        lineHeight: languageController.isRtl ? 1.34 : 1.18
         wrapMode: Text.WordWrap
         Layout.fillWidth: true
     }
