@@ -496,7 +496,21 @@
     "Prove that (ℝ,|x−y|) is complete.": "أثبت أن (ℝ,|x−y|) فضاء متري تام.",
     "Prove that ((0,1),|x−y|) is not complete.": "أثبت أن ((0,1),|x−y|) غير تام.",
     "If A is complete, then A is closed in X.": "إذا كانت A تامة، فإنها مغلقة في X.",
-    "If X is complete and A is closed in X, then A is complete.": "إذا كان X تامًا وكانت A مغلقة في X، فإن A تامة."
+    "If X is complete and A is closed in X, then A is complete.": "إذا كان X تامًا وكانت A مغلقة في X، فإن A تامة.",
+    "TOPOLOGY MAP": "خريطة الطوبولوجيا",
+    "Colored outlines show membership in each visible set.": "تُظهر الحدود الملوّنة انتماء العناصر إلى كل مجموعة ظاهرة.",
+    "set layers": "طبقات المجموعات",
+    "Enter a finite underlying set to populate the map.": "أدخل مجموعة أساسية منتهية لعرض عناصر الخريطة.",
+    "Elements of X": "عناصر X",
+    " points · ": " نقطة · ",
+    " sets shown": " مجموعات معروضة",
+    "SET VISIBILITY": "إظهار المجموعات",
+    "Toggle set outlines": "إظهار حدود المجموعات أو إخفاؤها",
+    "No non-empty sets to display. The empty set has no elements to draw.": "لا توجد مجموعات غير خالية لعرضها. فالمجموعة الخالية لا تحتوي على عناصر يمكن رسمها.",
+    "Each colored outline wraps only an element that belongs to that set. These badges show membership—not geometric neighborhoods. The empty set is required by every topology but is omitted here because it contains no elements.": "يحيط كل حدّ ملوّن بالعناصر التي تنتمي إلى المجموعة المعنية فقط. توضّح هذه العلامات الانتماء إلى المجموعات، ولا تمثّل جوارات هندسية. المجموعة الخالية مطلوبة في كل طوبولوجيا، لكنها لا تظهر هنا لأنها لا تحتوي على عناصر.",
+    "Interior A": "داخل A",
+    "Closure A": "ملاصقة A",
+    "Boundary A": "حدّ A"
   },
   "prefixes": {
     "Line ": "السطر ",
@@ -508,6 +522,12 @@
     "The map contains a duplicate value for ": "يحتوي التطبيق على قيمة مكررة عند: ",
     "The proposed family is not a topology: ": "العائلة المقترحة ليست طوبولوجيا: ",
     "Not quite. The correct answer is: ": "ليست هذه الإجابة الصحيحة. الإجابة الصحيحة هي: ",
-    "Correct. ": "إجابة صحيحة. "
+    "Correct. ": "إجابة صحيحة. ",
+    "Subset A  ": "المجموعة الجزئية A  ",
+    "Interior A  ": "داخل A  ",
+    "Closure A  ": "ملاصقة A  ",
+    "Boundary A  ": "حدّ A  ",
+    "Open τ": "مفتوحة τ",
+    "Closed F": "مغلقة F"
   }
 }
