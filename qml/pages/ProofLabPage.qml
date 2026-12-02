@@ -34,9 +34,9 @@ Item {
         spacing: 12
         PageHeading {
             Layout.fillWidth: true
-            eyebrow: "COURSE WORKSPACE / EXERCISES N1–N3 / CHAPTERS 2–3"
-            title: "Exercise & quiz laboratory"
-            description: "Study the supplied subquestions, practise each concept, and test your own finite examples."
+            eyebrow: languageController.languageCode && languageController.translate("COURSE WORKSPACE / EXERCISES N1–N3 / CHAPTERS 2–3")
+            title: languageController.languageCode && languageController.translate("Exercise & quiz laboratory")
+            description: languageController.languageCode && languageController.translate("Study the supplied subquestions, practise each concept, and test your own finite examples.")
         }
         RowLayout {
             Layout.fillWidth: true
@@ -104,7 +104,7 @@ Item {
                         }
                         Text {
                             text: exerciseController.currentExercise.title
-                            color: Palette.textPrimary; font.family: Palette.displayFont; font.pixelSize: Palette.scaled(23, appearanceController.uiScale)
+                            color: Palette.textPrimary; font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont; font.pixelSize: Palette.scaled(23, appearanceController.uiScale)
                             wrapMode: Text.WordWrap; Layout.fillWidth: true
                         }
                         Text {
@@ -255,7 +255,7 @@ Item {
                                 Text {
                                     text: modelData.title
                                     color: Palette.textPrimary
-                                    font.family: Palette.displayFont
+                                    font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
                                     font.pixelSize: Palette.scaled(18, appearanceController.uiScale)
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
