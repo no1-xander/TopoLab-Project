@@ -126,7 +126,7 @@ Item {
                         color: root.selectedCategory === modelData
                                ? Palette.parchment
                                : Palette.textSecondary
-                        font.family: Palette.uiFont
+                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                         horizontalAlignment: Text.AlignHCenter
