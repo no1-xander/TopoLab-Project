@@ -220,6 +220,26 @@
     "Build a finite space and inspect its topology.": "Construire un espace fini et examiner sa topologie.",
     "Work with subsets, operations and set identities.": "Travailler avec les sous-ensembles, les opérations et les identités ensemblistes.",
     "START HERE": "COMMENCER ICI",
-    "SETS": "ENSEMBLES"
+    "SETS": "ENSEMBLES",
+    "Practice the course with guided questions.": "S’entraîner avec des questions guidées sur le cours.",
+    "PRACTICE": "ENTRAÎNEMENT",
+    "Explore distances, balls and metric topologies.": "Explorer les distances, les boules et les topologies métriques.",
+    "METRICS": "MÉTRIQUE",
+    "Test bases, subbases and generated topologies.": "Vérifier les bases, les sous-bases et les topologies engendrées.",
+    "STRUCTURE": "STRUCTURE",
+    "Compactness lab": "Laboratoire de compacité",
+    "Study compactness and finite-intersection ideas.": "Étudier la compacité et la propriété d’intersection finie.",
+    "CHAPTER 3": "CHAPITRE 3",
+    "YOUR MATHEMATICAL WORKSPACE": "VOTRE ESPACE DE TRAVAIL MATHÉMATIQUE",
+    "Make abstract spaces visible.": "Rendre visibles les espaces abstraits.",
+    "A focused place to build topological spaces, explore their structure, and connect every result to its definition.": "Un espace dédié à la construction d’espaces topologiques, à l’exploration de leur structure et au lien entre chaque résultat et sa définition.",
+    "TOPOLAB WORKSPACE": "ESPACE DE TRAVAIL TOPOLAB",
+    "Page title": "Titre de la page",
+    "A short explanation of this area.": "Une brève explication de cette section.",
+    "Continue": "Continuer",
+    "LABEL": "ÉTIQUETTE",
+    "Description": "Description",
+    "The empty set — it contains no elements.": "L’ensemble vide — il ne contient aucun élément.",
+    "Elements: ": "Éléments : "
   }
 }
