@@ -1,5 +1,26 @@
 # TopoLab — Version History
 
+## v0.24.0 — Complete Metric Spaces (development branch; not released)
+
+**Status:** Implemented on `feature/complete-metric-spaces`; automated CI and Windows QML verification are pending. This is not v1.0.0 and has not been published as a release.
+
+### Added
+- `topolab/core/complete_metric_spaces.py`: eight general proof walkthroughs and exact Cauchy/convergence/boundedness/completeness checks for eventually periodic sequences in finite metric spaces.
+- Complete Spaces theory view in the Exercise & Quiz Laboratory, with theorem statements, assumptions, strategies, proof steps, and conclusions.
+- All three exercises from the instructor-provided Sheet N3 photograph, with eight part-by-part explanations and eight keyed quizzes.
+- Separate N3 exercise filter; the existing Chapter 3 — Compact Spaces content remains a distinct course unit.
+- Dedicated tests for theorem coverage, finite metric sequence checks, invalid inputs, and exercise/quiz completeness.
+
+### Mathematical scope
+- General claims about arbitrary metric spaces are taught through explicit proofs, not inferred from finite computation.
+- The computational sequence checker is exact only for finite metric spaces with eventually periodic sequence representations.
+- No standalone Complete Spaces lecture PDF was supplied; lesson material is based on the definitions and results required by Sheet N3, with source assumptions stated explicitly.
+
+### Verification
+- Pending GitHub Actions test run and Windows Qt/QML launch. Do not treat this development revision as a stable release until both checks and user review are complete.
+
+---
+
 ## v0.7.0 — Finite compactness engine
 
 ### Added
