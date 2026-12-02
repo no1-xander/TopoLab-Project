@@ -6,7 +6,7 @@ An interactive topology-learning laboratory built with Python, PySide6, and Qt Q
 
 ## Current development status
 
-**Version 0.23.4 — application-wide UI consistency**
+**Development version 0.24.0 — Complete Metric Spaces (not yet released; 345 automated tests passed)**
 
 The current technical review is documented in [docs/engine_audit.md](docs/engine_audit.md); course-by-course implementation status remains in [docs/course_coverage.md](docs/course_coverage.md).
 
@@ -16,7 +16,7 @@ The current UI/UX milestone adds in-app Back/Forward navigation with mouse side 
 
 **Important:** this UI milestone is committed but still requires a fresh Windows QML launch and visual review before release. No executable rebuild is included.
 
-The Proof Laboratory is now an Exercise & Quiz Laboratory containing all 29 exercises from Sheet N1, Sheet N2, and Chapters 2–3, with part-by-part study explanations and an objectively keyed multiple-choice check for each exercise.
+The Proof Laboratory is now an Exercise & Quiz Laboratory containing all 32 exercises from Sheets N1, N2, N3, and Chapters 2–3, with part-by-part study explanations and an objectively keyed multiple-choice check for each exercise. Sheet N3 is the instructor's Complete Spaces sheet and is kept separate from Chapter 3 — Compact Spaces.
 
 The Set Toolkit, finite topological-space explorer, finite metric engine, finite topological-map engine, and Chapter 1 identity/interval engines are implemented in Python modules. The course coverage register is maintained in docs/course_coverage.md.
 
@@ -30,15 +30,25 @@ The Set Toolkit, finite topological-space explorer, finite metric engine, finite
 - Constructs finite max-product metrics and checks finite continuous-image, intersection, homeomorphism, and local-compactness results.
 - Calculates d₁ and d∞ on vectors, verifies d∞≤d₁≤n·d∞, and provides the general proof that these metrics induce the same topology and convergent sequences on Rⁿ.
 
+
+### Complete Metric Spaces laboratory (development v0.24.0)
+
+- Adds eight general proof walkthroughs matching the eight parts of Sheet N3: convergent implies Cauchy; Cauchy implies bounded; subsequences preserve the Cauchy property; a Cauchy sequence with a convergent subsequence converges; completeness of R; incompleteness of (0,1); complete subsets are closed; closed subsets of complete spaces are complete.
+- Adds a dedicated Complete Spaces theory view with source labels, assumptions, proof strategies, step-by-step arguments, and conclusions.
+- Adds all three Sheet N3 exercises and eight keyed quizzes to the exercise bank under a separate N3 filter. The existing Chapter 3 Compact Spaces materials remain unchanged.
+- Adds an exact finite-metric sequence checker for eventually periodic sequences: Cauchy status, convergence to a proposed limit, an explicit boundedness radius, and completeness of finite metric spaces.
+- Scope: the sequence checker is exact for its finite metric / eventually periodic input model. It does not numerically sample an arbitrary infinite sequence and claim to prove it Cauchy or convergent. General infinite-space statements are presented through their mathematical proof walkthroughs.
+- Verification status: automated CI and a fresh Windows QML launch are still required; this development branch is not a stable release.
+
 ### Exercise & Quiz Laboratory
 
-- Browse all 10 exercises from Sheet N1, all 4 exercises from Sheet N2, and all 5 Chapter 2 exercises (15.1–15.5), and all 10 Chapter 3 §3.7 exercises.
+- Browse all 10 exercises from Sheet N1, all 4 exercises from Sheet N2, all 3 exercises from Sheet N3 (Complete Spaces), all 5 Chapter 2 exercises (15.1–15.5), and all 10 Chapter 3 §3.7 exercises.
 - Read each original exercise statement and every listed sub-question.
 - Study concise solution explanations for each part.
-- Switch to quiz mode and answer a separate multiple-choice question for each of the 65 supplied subquestions.
+- Switch to quiz mode and answer a separate multiple-choice question for each of the 73 supplied subquestions.
 - Receive immediate correction and a specific explanation, including the right option after a mistake.
 - Track per-subquestion attempts and correct answers across sessions.
-- The exercise bank is local and works without an AI service or internet connection. The supplied exercise sources contain 29 numbered exercises and 65 listed subparts.
+- The exercise bank is local and works without an AI service or internet connection. The supplied exercise sources contain 32 numbered exercises and 73 listed subparts. Sheet N3 was transcribed from the instructor's supplied photograph; no separate Complete Spaces lecture PDF was provided.
 
 **Proof-checking limitation:** written proof text is not yet formally verified. The explanations are study solutions, while quiz questions are checked against explicit answer keys. The application does not label a student's free-form proof mathematically correct. Proof drafts are saved locally per exercise part and restored across restarts. The finite-example checker accepts a user-entered universe, topology, and subset; validates the topology axioms; and calculates open/closed sets, interior, closure, boundary, accumulation/isolated points, and Hausdorff status. It is exact for finite spaces of at most 10 points. It does not verify infinite-space claims or free-form proofs.
 

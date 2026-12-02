@@ -123,6 +123,20 @@ QUIZZES = {
 "ch3-3-7-10":[
 ("What is a compact neighborhood of x∈(0,1)?",["[x−r,x+r] for 0<r<min{x,1−x}","(0,1) itself","[0,1] as a subset of (0,1)","{0}"],0,"The closed interval lies inside (0,1), is compact, and contains an open neighborhood of x."),
 ],
+"n3-e1":[
+("Which inequality proves that a convergent sequence is Cauchy?",["d(xₙ,xₘ)≤d(xₙ,x)+d(x,xₘ)","d(xₙ,xₘ)≥d(xₙ,x)+d(x,xₘ)","d(xₙ,xₘ)=0 for all n,m","d(xₙ,xₘ)<ε²"],0,"Apply the triangle inequality through the limit and make each of the two distances smaller than ε/2."),
+("How is boundedness obtained from the Cauchy condition?",["Every term is within 1 of x_N in the tail; finitely many initial terms are handled separately","A Cauchy sequence is always convergent","The metric space itself must be bounded","All terms are equal"],0,"Choose N for ε=1. The tail lies in B(x_N,1), and the finite initial segment has a finite maximum distance from x_N."),
+("Why is every subsequence of a Cauchy sequence Cauchy?",["Its increasing indices eventually exceed the Cauchy threshold","Every subsequence is constant","A subsequence has fewer terms, so all distances vanish","It must converge"],0,"For sufficiently large subsequence indices k,l, both original indices n_k,n_l are at least N."),
+("What completes the proof that a Cauchy sequence with a convergent subsequence converges?",["Compare a late term with a late subsequence term using the triangle inequality","Show the sequence is monotone","Show the limit is unique before proving convergence","Assume the whole sequence converges"],0,"The Cauchy property makes late terms close to each other, and the chosen subsequence term is close to the subsequence limit.")
+],
+"n3-e2":[
+("Which property of ℝ is used to obtain the limits of the tail infima and suprema?",["The least-upper-bound (completeness) property","Compactness of every bounded subset","Countability of ℝ","The discrete metric"],0,"The tail infima and suprema are monotone bounded real sequences; their limits follow from completeness of ℝ."),
+("Why is xₙ=1/(n+1) a witness that (0,1) is incomplete?",["It is Cauchy but its real limit 0 is not in (0,1)","It is not a sequence in (0,1)","It is unbounded","It has two distinct limits in (0,1)"],0,"The induced metric has the same distances as ℝ, so the sequence is Cauchy; its only real limit is excluded from the interval.")
+],
+"n3-e3":[
+("How do we show that a complete subset A is closed?",["Approximate each closure point by a sequence in A, then use completeness and uniqueness of limits","Show A is bounded","Use compactness of X","Show A is open"],0,"A sequence in A converges to the closure point in X, is Cauchy in A, and therefore has a limit in A equal to that point."),
+("Why is a closed subset of a complete metric space complete?",["A Cauchy sequence in A converges in X, and closedness keeps its limit in A","Every closed set is compact","The induced metric makes all sequences constant","A must be finite"],0,"The sequence is Cauchy in X, converges there by completeness, and its limit belongs to A because A is closed.")
+],
 }
 
 

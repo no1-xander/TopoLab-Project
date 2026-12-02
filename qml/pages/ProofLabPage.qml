@@ -32,7 +32,7 @@ Item {
         spacing: 12
         PageHeading {
             Layout.fillWidth: true
-            eyebrow: "COURSE WORKSPACE / EXERCISES N1–N2 / CHAPTERS 2–3"
+            eyebrow: "COURSE WORKSPACE / EXERCISES N1–N3 / CHAPTERS 2–3"
             title: "Exercise & quiz laboratory"
             description: "Study the supplied subquestions, practise each concept, and test your own finite examples."
         }
@@ -40,11 +40,12 @@ Item {
             Layout.fillWidth: true
             ComboBox {
                 id: sheetPicker
-                model: ["All exercises", "Sheet N1", "Sheet N2", "Chapter 2 · 15.1–15.5", "Chapter 3 · §3.7 (1–10)"]
-                onActivated: { exerciseController.setSheet(["ALL", "N1", "N2", "CH2", "CH3"][currentIndex]); root.resetQuiz() }
+                model: ["All exercises", "Sheet N1", "Sheet N2", "Sheet N3 · Complete Spaces", "Chapter 2 · 15.1–15.5", "Chapter 3 · §3.7 (1–10)"]
+                onActivated: { exerciseController.setSheet(["ALL", "N1", "N2", "N3", "CH2", "CH3"][currentIndex]); root.resetQuiz() }
             }
             Item { Layout.fillWidth: true }
             HoverButton { text: "Study"; highlighted: root.mode === "study"; onClicked: { root.mode = "study"; root.resetQuiz() } }
+            HoverButton { text: "Theory"; highlighted: root.mode === "theory"; onClicked: { root.mode = "theory"; root.resetQuiz() } }
             HoverButton { text: "Quiz"; highlighted: root.mode === "quiz"; onClicked: { root.mode = "quiz"; root.resetQuiz() } }
             HoverButton { text: "Example checker"; highlighted: root.mode === "example"; onClicked: { root.mode = "example"; root.resetQuiz() } }
         }
@@ -53,6 +54,7 @@ Item {
             Layout.fillHeight: true
             spacing: 12
             Rectangle {
+                visible: root.mode !== "theory"
                 Layout.preferredWidth: 235
                 Layout.fillHeight: true
                 radius: 10; color: Palette.panel; border.color: Palette.border
@@ -84,6 +86,7 @@ Item {
                 }
             }
             Rectangle {
+                visible: root.mode !== "theory"
                 Layout.fillWidth: true; Layout.fillHeight: true
                 radius: 10; color: Palette.panel; border.color: Palette.border
                 ScrollView {
@@ -196,6 +199,123 @@ Item {
                     }
                 }
             }
+        Rectangle {
+            visible: root.mode === "theory"
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            radius: 10
+            color: Palette.panel
+            border.color: Palette.border
+            ScrollView {
+                anchors.fill: parent
+                anchors.margins: 16
+                clip: true
+                ColumnLayout {
+                    width: parent.width
+                    spacing: 12
+                    Text {
+                        text: "COMPLETE METRIC SPACES · THEORY"
+                        color: Palette.cyan
+                        font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                        font.weight: Font.Bold
+                    }
+                    Text {
+                        text: "Core definitions and eight theorem proof walkthroughs for Exercise Sheet N3."
+                        color: Palette.textSecondary
+                        wrapMode: Text.WordWrap
+                        Layout.fillWidth: true
+                    }
+                    Repeater {
+                        model: exerciseController.completeMetricLessons
+                        delegate: Rectangle {
+                            Layout.fillWidth: true
+                            radius: 9
+                            color: Palette.panelRaised
+                            border.color: Palette.border
+                            implicitHeight: lessonContent.implicitHeight + 24
+                            ColumnLayout {
+                                id: lessonContent
+                                anchors.fill: parent
+                                anchors.margins: 12
+                                spacing: 7
+                                Text {
+                                    text: modelData.source
+                                    color: Palette.cyan
+                                    font.pixelSize: Palette.scaled(10, appearanceController.uiScale)
+                                    font.weight: Font.Bold
+                                }
+                                Text {
+                                    text: modelData.title
+                                    color: Palette.textPrimary
+                                    font.family: Palette.displayFont
+                                    font.pixelSize: Palette.scaled(18, appearanceController.uiScale)
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+                                Text {
+                                    text: modelData.statement
+                                    color: Palette.textPrimary
+                                    font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale)
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+                                Text {
+                                    text: "ASSUMPTIONS"
+                                    color: Palette.cyan
+                                    font.pixelSize: Palette.scaled(9, appearanceController.uiScale)
+                                    font.weight: Font.Bold
+                                }
+                                Text {
+                                    text: (modelData.assumptions || []).join("\n")
+                                    color: Palette.textSecondary
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+                                Text {
+                                    text: "PROOF STRATEGY"
+                                    color: Palette.cyan
+                                    font.pixelSize: Palette.scaled(9, appearanceController.uiScale)
+                                    font.weight: Font.Bold
+                                }
+                                Text {
+                                    text: modelData.strategy
+                                    color: Palette.textSecondary
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+                                Text {
+                                    text: "PROOF WALKTHROUGH"
+                                    color: Palette.cyan
+                                    font.pixelSize: Palette.scaled(9, appearanceController.uiScale)
+                                    font.weight: Font.Bold
+                                }
+                                Repeater {
+                                    model: modelData.steps || []
+                                    delegate: Text {
+                                        text: (index + 1) + ". " + modelData
+                                        color: Palette.textSecondary
+                                        wrapMode: Text.WordWrap
+                                        Layout.fillWidth: true
+                                    }
+                                }
+                                Text {
+                                    text: "CONCLUSION"
+                                    color: Palette.cyan
+                                    font.pixelSize: Palette.scaled(9, appearanceController.uiScale)
+                                    font.weight: Font.Bold
+                                }
+                                Text {
+                                    text: modelData.conclusion
+                                    color: Palette.textPrimary
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
         }
     }
 }

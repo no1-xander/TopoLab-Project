@@ -352,13 +352,59 @@ EXERCISES = [
         "statement": "Show that (0,1) is locally compact but not compact.",
         "parts": ["For each x∈(0,1), find a compact neighborhood contained in (0,1), then show (0,1) is not compact."],
         "solutions": ["Choose r with 0<r<min{x,1−x}. Then x∈(x−r,x+r)⊆[x−r,x+r]⊆(0,1). The closed interval [x−r,x+r] is compact by Proposition 3.19, so it is a compact neighborhood of x. Thus (0,1) is locally compact. It is not compact because it is not closed in R; equivalently, the open cover {(1/n,1):n≥2} has no finite subcover."]
-    }
+    },
+    {
+        "id": "n3-e1", "sheet": "N3", "number": 1,
+        "title": "Cauchy sequences in metric spaces",
+        "topic": "Metric convergence, Cauchy sequences, boundedness and subsequences",
+        "statement": "Let (X,d) be a metric space. Prove the following statements:",
+        "parts": [
+            "Every convergent sequence is a Cauchy sequence.",
+            "Every Cauchy sequence is bounded.",
+            "Every subsequence of a Cauchy sequence is a Cauchy sequence.",
+            "If a Cauchy sequence has a convergent subsequence, then the sequence itself converges."
+        ],
+        "solutions": [
+            "Suppose xₙ→x. Let ε>0. Choose N such that n≥N implies d(xₙ,x)<ε/2. For m,n≥N, the triangle inequality gives d(xₙ,xₘ)≤d(xₙ,x)+d(x,xₘ)<ε. Hence (xₙ) is Cauchy.",
+            "Choose N such that m,n≥N implies d(xₙ,xₘ)<1. In particular, d(xₙ,x_N)<1 for n≥N. The finitely many earlier terms have a finite maximum distance from x_N. A sufficiently large ball centred at x_N therefore contains the entire sequence.",
+            "Let (x_{nₖ}) be a subsequence and ε>0. Choose N such that m,n≥N implies d(xₙ,xₘ)<ε. Since nₖ is increasing, choose K with n_K≥N. Then k,l≥K implies nₖ,n_l≥N, so d(x_{nₖ},x_{n_l})<ε.",
+            "Suppose x_{nₖ}→x. Given ε>0, choose N such that m,n≥N implies d(xₙ,xₘ)<ε/2. Choose k with nₖ≥N and d(x_{nₖ},x)<ε/2. For every n≥N, d(xₙ,x)≤d(xₙ,x_{nₖ})+d(x_{nₖ},x)<ε. Thus xₙ→x."
+        ]
+    },
+    {
+        "id": "n3-e2", "sheet": "N3", "number": 2,
+        "title": "Completeness of the real line and the open unit interval",
+        "topic": "Complete metric spaces and induced metrics",
+        "statement": "Prove that ℝ, equipped with the usual metric d(x,y)=|x−y|, is a complete metric space. Show also that (0,1), equipped with the induced metric, is not complete.",
+        "parts": [
+            "Prove that (ℝ,|x−y|) is complete.",
+            "Prove that ((0,1),|x−y|) is not complete."
+        ],
+        "solutions": [
+            "Let (xₙ) be Cauchy in ℝ. It is bounded. For each n put aₙ=inf{xₖ:k≥n} and bₙ=sup{xₖ:k≥n}. The sequence aₙ increases and bₙ decreases, and both are bounded, so by the least-upper-bound property they converge to a and b. The Cauchy condition implies bₙ−aₙ→0: for any ε>0, all sufficiently late terms lie within ε of each other, so the diameter of each sufficiently late tail is at most ε. Thus a=b=L. Since aₙ≤xₙ≤bₙ, the squeeze theorem gives xₙ→L∈ℝ.",
+            "Take xₙ=1/(n+1), n≥1. All terms lie in (0,1), and xₙ→0 in ℝ, so it is Cauchy for the induced metric because that metric uses the same distances. Its only possible limit in ℝ is 0, which does not belong to (0,1). Therefore it has no limit in (0,1), and the space is not complete."
+        ]
+    },
+    {
+        "id": "n3-e3", "sheet": "N3", "number": 3,
+        "title": "Complete subsets and closed subsets",
+        "topic": "Completeness, closedness and induced metrics",
+        "statement": "Let (X,d) be a metric space and let A⊆X, equipped with the induced metric. Prove the following statements:",
+        "parts": [
+            "If A is complete, then A is closed in X.",
+            "If X is complete and A is closed in X, then A is complete."
+        ],
+        "solutions": [
+            "Let x∈cl(A). Choose aₙ∈A with d(aₙ,x)<1/(n+1). Then aₙ→x in X, hence (aₙ) is Cauchy. It is Cauchy in A as well. Since A is complete, aₙ→a for some a∈A. Uniqueness of limits in a metric space gives a=x, so x∈A. Thus cl(A)⊆A and A is closed.",
+            "Let (aₙ) be Cauchy in A. Because the metric is induced, it is Cauchy in X. Completeness of X gives x∈X with aₙ→x. Since A is closed and every aₙ belongs to A, x∈A. Hence the sequence converges in A, proving that A is complete."
+        ]
+    },
 
 ]
 
 def get_exercises(sheet: str = "ALL") -> list[dict]:
     """Return defensive copies of exercises for the requested sheet."""
     import copy
-    if sheet not in {"ALL", "N1", "N2", "CH2", "CH3"}:
-        raise ValueError("Sheet must be ALL, N1, N2, CH2, or CH3.")
+    if sheet not in {"ALL", "N1", "N2", "N3", "CH2", "CH3"}:
+        raise ValueError("Sheet must be ALL, N1, N2, N3, CH2, or CH3.")
     return copy.deepcopy([e for e in EXERCISES if sheet == "ALL" or e["sheet"] == sheet])

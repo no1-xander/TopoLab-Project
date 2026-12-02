@@ -1,6 +1,6 @@
 [project]
 name = "topolab"
-version = "0.23.4"
+version = "0.24.0"
 description = "An interactive laboratory for introductory topology"
 authors = [{ name = "Salah Eddine Bouragba" }]
 readme = "README.md"
@@ -28,6 +28,7 @@ files = [
     "topolab/core/number_systems.py",
     "topolab/core/chapter_one_proofs.py",
     "topolab/core/sequences.py",
+    "topolab/core/complete_metric_spaces.py",
     "topolab/core/chapter_two_proofs.py",
     "topolab/core/chapter_two_theorems.py",
     "topolab/core/chapter_three_proofs.py",
