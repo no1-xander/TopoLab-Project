@@ -240,6 +240,26 @@
     "LABEL": "التسمية",
     "Description": "الوصف",
     "The empty set — it contains no elements.": "المجموعة الخالية — لا تحتوي على أي عنصر.",
-    "Elements: ": "العناصر: "
+    "Elements: ": "العناصر: ",
+    "TOPOLAB  ·  VERSION ": "TOPOLAB  ·  الإصدار ",
+    "This workspace could not be loaded.": "تعذّر تحميل مساحة العمل هذه.",
+    "TopoLab is still running. Check the application terminal for the QML error, then return to Overview or try another workspace.": "لا يزال TopoLab يعمل. افحص الطرفية لمعرفة خطأ QML، ثم عُد إلى النظرة العامة أو جرّب مساحة عمل أخرى.",
+    "Return to Overview": "العودة إلى النظرة العامة",
+    "MATHEMATICAL WORKSPACE / 01": "مساحة عمل رياضية / 01",
+    "Define a finite topological space, validate its topology, and explore its topological operators.": "عرّف فضاءً طوبولوجيًا منتهيًا، وتحقق من طوبولوجيته، واستكشف عملياته الطوبولوجية.",
+    "CHAPTER 01 / INTERACTIVE WORKSPACE": "الفصل 01 / مساحة عمل تفاعلية",
+    "Set theory toolkit": "أدوات نظرية المجموعات",
+    "Calculate finite set operations directly with the Chapter 1 mathematical engine. Enter elements separated by commas, for example: a, b, c.": "احسب عمليات المجموعات المنتهية باستخدام المحرك الرياضي للفصل الأول. أدخل العناصر مفصولة بفواصل، مثل: a, b, c.",
+    "COURSE WORKSPACE / EXERCISES N1–N3 / CHAPTERS 2–3": "مساحة المقياس / التمارين N1–N3 / الفصلان 2–3",
+    "Exercise & quiz laboratory": "مختبر التمارين والاختبارات",
+    "Study the supplied subquestions, practise each concept, and test your own finite examples.": "ادرس الأسئلة الفرعية المقدمة، وتدرّب على كل مفهوم، واختبر أمثلتك المنتهية.",
+    "CHAPTER 02 / METRIC SPACES": "الفصل 02 / الفضاءات المترية",
+    "Enter a finite distance table, verify the metric axioms, and calculate open and closed balls and the induced topology.": "أدخل جدول مسافات منتهيًا، وتحقق من مسلّمات المترية، واحسب الكرات المفتوحة والمغلقة والطوبولوجيا المستحثة.",
+    "MATHEMATICAL WORKSPACE / 06": "مساحة عمل رياضية / 06",
+    "Construct bases and subbases, verify their properties, and generate the topologies they induce.": "أنشئ أسسًا وأسسًا جزئية، وتحقق من خصائصها، وولّد الطوبولوجيات التي تستحثها.",
+    "CHAPTER 03 / COMPACT SPACES": "الفصل 03 / الفضاءات المتراصة",
+    "Investigate compactness in finite topological spaces, construct induced subspaces, and test the finite-intersection property.": "استكشف التراص في الفضاءات الطوبولوجية المنتهية، وأنشئ فضاءات جزئية مستحثة، واختبر خاصية التقاطع المنتهي.",
+    "Navigation item": "عنصر تنقّل",
+    "Your language preference is saved and applied immediately.": "يُحفظ اختيار اللغة ويُطبّق فورًا."
   }
 }
