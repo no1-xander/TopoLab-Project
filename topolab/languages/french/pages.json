@@ -1,0 +1,65 @@
+{
+  "language": "fr",
+  "language_name": "Français",
+  "direction": "ltr",
+  "app": {
+    "title": "TopoLab — Laboratoire interactif de topologie",
+    "description": "Un laboratoire interactif pour apprendre et explorer la topologie."
+  },
+  "navigation": {
+    "workspace": "ESPACE DE TRAVAIL",
+    "mathematical_tools": "OUTILS MATHÉMATIQUES",
+    "overview": "Vue d’ensemble",
+    "space_explorer": "Explorateur d’espaces",
+    "set_toolkit": "Outils sur les ensembles",
+    "exercise_quiz": "Exercices et quiz",
+    "metric_laboratory": "Laboratoire métrique",
+    "basis_laboratory": "Laboratoire des bases",
+    "compactness_laboratory": "Laboratoire de compacité",
+    "engine_status": "ÉTAT DU MOTEUR",
+    "interactive_math_workspace": "Espace de travail mathématique interactif",
+    "finite_space_engine_ready": "Moteur des espaces finis : prêt"
+  },
+  "pages": {
+    "overview": {
+      "title": "Vue d’ensemble",
+      "subtitle": "Un espace de travail dédié à l’exploration mathématique"
+    },
+    "space_explorer": {
+      "title": "Explorateur d’espaces",
+      "subtitle": "Définir X et examiner une topologie proposée"
+    },
+    "set_toolkit": {
+      "title": "Outils sur les ensembles",
+      "subtitle": "Construire les opérations sur les ensembles utilisées en topologie"
+    },
+    "exercise_quiz": {
+      "title": "Laboratoire d’exercices et de quiz",
+      "subtitle": "Étudier les exercices du cours et vérifier ses connaissances"
+    },
+    "metric_laboratory": {
+      "title": "Laboratoire métrique",
+      "subtitle": "Explorer les distances, les boules et les topologies métriques"
+    },
+    "basis_laboratory": {
+      "title": "Laboratoire des bases",
+      "subtitle": "Vérifier les bases, explorer les sous-bases et engendrer des topologies"
+    },
+    "compactness_laboratory": {
+      "title": "Laboratoire de compacité",
+      "subtitle": "Étudier la compacité, les sous-espaces induits et la propriété d’intersection finie"
+    }
+  },
+  "actions": {
+    "go_back": "Retour",
+    "go_forward": "Avancer",
+    "adjust_text_size": "Ajuster la taille du texte",
+    "open": "Ouvrir",
+    "close": "Fermer",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "reset": "Réinitialiser",
+    "validate": "Valider",
+    "clear": "Effacer"
+  }
+}
