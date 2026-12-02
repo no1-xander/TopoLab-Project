@@ -61,6 +61,15 @@ def main() -> int:
     navigation_controller = NavigationController()
     appearance_controller = AppearanceController()
     language_controller = LanguageController()
+
+    def apply_language_font() -> None:
+        """Switch the application fallback font when the interface language changes."""
+        font = QFont("Segoe UI" if language_controller.isRtl else "Plus Jakarta Sans")
+        font.setPointSizeF(11.0 if language_controller.isRtl else 10.5)
+        app.setFont(font)
+
+    apply_language_font()
+    language_controller.languageChanged.connect(apply_language_font)
     math_renderer = MathRenderer()
     topology_controller = TopologyController()
     basis_controller = BasisController()
