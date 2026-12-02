@@ -1,5 +1,16 @@
 # TopoLab — Changelog
 
+## Unreleased — Settings and language preferences
+
+### Added
+- Replaced the standalone “Aa” toolbar control with a settings gear and a unified settings panel.
+- Moved interface text scaling into Settings, retaining the existing 85%–115% range and Reset action.
+- Added English 🇬🇧, Français 🇫🇷, and العربية 🇩🇿 language choices.
+- Persisted the selected language preference through QSettings.
+
+### Scope note
+- The language selector currently saves the preference. Connecting the translation resources to all pages and implementing Arabic right-to-left layout remain follow-up work.
+
 This is the single canonical project history. Git commit history remains the authoritative record for exact implementation dates and individual changes.
 
 ## v0.24.0 — Complete Metric Spaces
