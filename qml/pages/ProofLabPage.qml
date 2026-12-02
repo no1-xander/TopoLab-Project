@@ -41,8 +41,6 @@ Item {
         RowLayout {
             Layout.fillWidth: true
             ComboBox {
-            LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
                 id: sheetPicker
                 model: ["All exercises", "Sheet N1", "Sheet N2", "Sheet N3 · Complete Spaces", "Chapter 2 · 15.1–15.5", "Chapter 3 · §3.7 (1–10)"]
                 onActivated: { exerciseController.setSheet(["ALL", "N1", "N2", "N3", "CH2", "CH3"][currentIndex]); root.resetQuiz() }
@@ -135,7 +133,7 @@ Item {
                                     Text { text: languageController.languageCode && languageController.translate("YOUR PROOF DRAFT · SAVED LOCALLY"); color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale); font.weight: Font.Bold }
                                     TextArea {
             LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
+            horizontalAlignment: TextInput.AlignLeft
                                         width: parent.width; height: 78
                                         text: exerciseController.draftFor(exerciseController.currentExercise.id, index)
                                         placeholderText: "Write your proof or reasoning here…"
@@ -155,8 +153,6 @@ Item {
                                 anchors.fill: parent; anchors.margins: 12; spacing: 8
                                 Text { text: languageController.languageCode && languageController.translate("PRACTISE A SUBQUESTION"); color: Palette.cyan; font.pixelSize: Palette.scaled(10, appearanceController.uiScale); font.weight: Font.Bold }
                                 ComboBox {
-            LayoutMirroring.enabled: false
-            layoutDirection: Qt.LeftToRight
                                     Layout.fillWidth: true
                                     model: exerciseController.currentExercise.parts || []
                                     currentIndex: exerciseController.currentPartIndex
