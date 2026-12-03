@@ -3,7 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
 import "theme/Palette.js" as Palette
-import "theme" as Theme
+import "theme"
 import "components"
 
 ApplicationWindow {
