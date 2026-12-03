@@ -274,8 +274,6 @@ Item {
                             LayoutMirroring.enabled: false
                             horizontalAlignment: Text.AlignLeft
                             Layout.fillWidth: true
-                            LayoutMirroring.enabled: false
-                            horizontalAlignment: Text.AlignLeft
                             text: languageController.isolateLtr(modelData)
                             color: Palette.textPrimary
                             font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
