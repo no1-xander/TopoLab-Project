@@ -51,7 +51,7 @@ Item {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 11
-                    Text { text: languageController.languageCode && languageController.translate("01 / DEFINE THE TOPOLOGICAL SPACE"); color: Palette.cyan; font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold; font.letterSpacing: 1.1 }
+                    Text { text: languageController.languageCode && languageController.translate("01 / DEFINE THE TOPOLOGICAL SPACE"); color: Palette.cyan; font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold; font.letterSpacing: 1.1 }
                     Text { text: languageController.languageCode && languageController.translate("Underlying set X"); color: Palette.textPrimary; font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold }
                     TextField {
             LayoutMirroring.enabled: false
@@ -155,7 +155,17 @@ Item {
                     Text { visible: root.subsetResult.ok === true; text: languageController.languageCode && languageController.translate("Induced topology τ_A"); color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold }
                     Repeater {
                         model: root.subsetResult.inducedTopology || []
-                        delegate: Text { required property string modelData; LayoutMirroring.enabled: false; horizontalAlignment: Text.AlignLeft; text: modelData; color: Palette.textPrimary; font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont; font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale * languageController.fontScale) }
+                        delegate: Text {
+                            required property string modelData
+                            LayoutMirroring.enabled: false
+                            horizontalAlignment: Text.AlignLeft
+                            text: modelData
+                            color: modelData === "∅" ? Palette.cyan : Palette.textPrimary
+                            font.family: modelData === "∅" ? "Segoe UI Symbol" : (languageController.isRtl ? "Readex Pro" : Palette.displayFont)
+                            font.pixelSize: Palette.resultScaled(modelData === "∅" ? 22 : 16, appearanceController.uiScale * languageController.fontScale)
+                            font.weight: modelData === "∅" ? Font.Black : Font.Normal
+                            font.bold: modelData === "∅"
+                        }
                     }
                     Text { Layout.fillWidth: true; visible: root.subsetResult.ok === true; text: languageController.translate("Closed in X: ") + languageController.translate(root.subsetResult.isClosed ? "YES" : "NO") + "     " + languageController.translate("Compact as a subspace: ") + languageController.translate(root.subsetResult.isCompact ? "YES" : "NO"); color: Palette.textPrimary; font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale) }
                     Text { Layout.fillWidth: true; visible: root.subsetResult.ok === true; text: languageController.translate("Compact-subset-is-closed theorem applies: ") + languageController.translate(root.subsetResult.compactClosedTheoremApplies ? "YES (ambient X is Hausdorff)" : "NO (ambient X is not Hausdorff)"); color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
