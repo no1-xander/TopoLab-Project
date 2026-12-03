@@ -94,6 +94,23 @@ class LanguageController(QObject):
             translated = "السطر " + line_error.group(1) + ": " + translated_detail
         else:
             translated = str(ui.get(source, source))
+            if translated == source and self._language == "fr":
+                field_names = {"Set A": "Ensemble A", "Set B": "Ensemble B", "Universe E": "Ensemble universel E"}
+                dynamic_messages = (
+                    (r"(.+): use balanced braces, for example \\{a, b\\}\\.", lambda m: field_names.get(m.group(1), m.group(1)) + " : utilisez des accolades équilibrées, par exemple {a, b}."),
+                    (r"(.+): an element is missing\\.", lambda m: field_names.get(m.group(1), m.group(1)) + " : un élément est manquant."),
+                    (r"(.+): invalid element label (.+)\\. Use letters, numbers, or underscores\\.", lambda m: field_names.get(m.group(1), m.group(1)) + " : l’étiquette « " + m.group(2) + " » est invalide. Utilisez des lettres, des chiffres ou des tirets bas."),
+                    (r"(.+): duplicate elements are not allowed\\.", lambda m: field_names.get(m.group(1), m.group(1)) + " : les éléments en double ne sont pas autorisés."),
+                    (r"The power set is limited to (\\d+) elements in this interactive view \\(2\\^n subsets\\)\\.", lambda m: "Dans cette vue interactive, l’ensemble des parties est limité à " + m.group(1) + " éléments (2^n sous-ensembles)."),
+                    (r"The power set contains (\\d+) subsets, including ∅ and A \\(2\\^(\\d+) = (\\d+)\\)\\.", lambda m: "L’ensemble des parties contient " + m.group(1) + " sous-ensembles, y compris ∅ et A (2^" + m.group(2) + " = " + m.group(3) + ")."),
+                    (r"(.+) contains elements outside X: (.+)\\.", lambda m: m.group(1) + " contient des éléments qui n’appartiennent pas à X : " + m.group(2) + "."),
+                    (r"M2 fails for (.+): d\\((.+), (.+)\\) = (.+) but d\\((.+), (.+)\\) = (.+)\\.", lambda m: "M2 n’est pas vérifiée pour " + m.group(1) + " : d(" + m.group(2) + ", " + m.group(3) + ") = " + m.group(4) + " alors que d(" + m.group(5) + ", " + m.group(6) + ") = " + m.group(7) + "."),
+                )
+                for pattern, formatter in dynamic_messages:
+                    match = re.fullmatch(pattern, source)
+                    if match:
+                        translated = formatter(match)
+                        break
             if translated == source and self._language == "ar":
                 dynamic_messages = (
                     (r"(.+): use balanced braces, for example \{a, b\}\.", lambda m: {"Set A": "المجموعة A", "Set B": "المجموعة B", "Universe E": "المجموعة الكلية E"}.get(m.group(1), m.group(1)) + ": استعمل أقواسًا معقوفة متوازنة، مثل {a, b}."),
