@@ -63,7 +63,7 @@ class LanguageController(QObject):
             if translated_detail == detail:
                 line_messages = (
                     (r"distance d\((.*), (.*)\) is repeated\.", lambda m: "المسافة d(" + m.group(1) + ", " + m.group(2) + ") مكررة."),
-                    (r"(.+) does not belong to X\.", lambda m: m.group(1) + " لا ينتمي إلى X."),
+                    (r"(.+) does not belong to X\.", lambda m: "العناصر " + m.group(1) + " لا تنتمي إلى X."),
                 )
                 for pattern, formatter in line_messages:
                     match = re.fullmatch(pattern, detail)
