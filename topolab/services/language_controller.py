@@ -55,13 +55,39 @@ class LanguageController(QObject):
         if self._language == "en" or not source:
             return source
         ui = self._pages.get("ui", {})
-        translated = str(ui.get(source, source))
-        if translated == source:
-            prefixes = self._pages.get("prefixes", {})
-            for prefix, replacement in prefixes.items():
-                if source.startswith(prefix):
-                    translated = str(replacement) + source[len(prefix):]
-                    break
+        prefixes = self._pages.get("prefixes", {})
+        line_error = re.fullmatch(r"Line (\\d+): (.*)", source) if self._language == "ar" else None
+        if line_error:
+            detail = line_error.group(2)
+            translated_detail = str(ui.get(detail, detail))
+            if translated_detail == detail:
+                line_messages = (
+                    (r"distance d\\((.*), (.*)\\) is repeated\\.", lambda m: "المسافة d(" + m.group(1) + ", " + m.group(2) + ") مكررة."),
+                    (r"(.+) does not belong to X\\.", lambda m: m.group(1) + " لا ينتمي إلى X."),
+                )
+                for pattern, formatter in line_messages:
+                    match = re.fullmatch(pattern, detail)
+                    if match:
+                        translated_detail = formatter(match)
+                        break
+                else:
+                    suffix_translations = {
+                        "empty elements are not allowed.": "لا يُسمح بعناصر فارغة.",
+                        "duplicate elements were found.": "تم العثور على عناصر مكررة.",
+                        "use the format point, point, distance.": "استعمل الصيغة: نقطة، نقطة، مسافة.",
+                        "both points must belong to X.": "يجب أن تنتمي النقطتان إلى X.",
+                        "distance must be a real number.": "يجب أن تكون المسافة عددًا حقيقيًا.",
+                        "distance must be finite.": "يجب أن تكون المسافة منتهية.",
+                    }
+                    translated_detail = suffix_translations.get(detail, detail)
+            translated = "السطر " + line_error.group(1) + ": " + translated_detail
+        else:
+            translated = str(ui.get(source, source))
+            if translated == source:
+                for prefix, replacement in prefixes.items():
+                    if source.startswith(prefix):
+                        translated = str(replacement) + source[len(prefix):]
+                        break
         if self._language != "ar" or not any("\u0600" <= char <= "\u06ff" for char in translated):
             return translated
         # Unicode LRI/PDI isolate Latin words, identifiers, and compact formula runs
