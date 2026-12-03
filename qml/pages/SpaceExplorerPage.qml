@@ -4,6 +4,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 import "../theme/Palette.js" as Palette
+import "../theme" as Theme
 import "../components"
 
 Item {
@@ -46,7 +47,7 @@ Item {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("01 / UNDERLYING SET")
-                        color: Palette.cyan
+                        color: Theme.cyan
                         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
@@ -55,7 +56,7 @@ Item {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("Define the universe X")
-                        color: Palette.textPrimary
+                        color: Theme.textPrimary
                         font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
@@ -70,15 +71,15 @@ Item {
                         text: "a, b, c"
                         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
-                        color: Palette.textPrimary
+                        color: Theme.textPrimary
                         selectByMouse: true
 
                         background: Rectangle {
                             radius: 9
-                            color: Palette.sidebar
+                            color: Theme.sidebar
                             border.color: universeInput.activeFocus
-                                          ? Palette.cyan
-                                          : Palette.border
+                                          ? Theme.cyan
+                                          : Theme.border
                             border.width: 1
                         }
 
@@ -97,7 +98,7 @@ Item {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("Separate elements using commas. Example: a, b, c")
-                        color: Palette.textSecondary
+                        color: Theme.textSecondary
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                     }
                 }
@@ -114,7 +115,7 @@ Item {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("02 / TOPOLOGY FAMILY")
-                        color: Palette.cyan
+                        color: Theme.cyan
                         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
@@ -123,14 +124,14 @@ Item {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("Define the family of open sets τ")
-                        color: Palette.textPrimary
+                        color: Theme.textPrimary
                         font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
 
                     Text {
                         text: languageController.languageCode && languageController.translate("Enter one subset per line. Use ∅ for the empty set (no elements), and X for the whole universe.")
-                        color: Palette.textSecondary
+                        color: Theme.textSecondary
                         font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
@@ -149,16 +150,16 @@ Item {
 
                         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
-                        color: Palette.textPrimary
+                        color: Theme.textPrimary
                         selectByMouse: true
                         wrapMode: TextEdit.NoWrap
 
                         background: Rectangle {
                             radius: 9
-                            color: Palette.sidebar
+                            color: Theme.sidebar
                             border.color: topologyInput.activeFocus
-                                          ? Palette.cyan
-                                          : Palette.border
+                                          ? Theme.cyan
+                                          : Theme.border
                             border.width: 1
                         }
 
@@ -195,7 +196,7 @@ Item {
 
                         contentItem: Text {
                             text: parent.text
-                            color: Palette.parchment
+                            color: Theme.parchment
                             font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.DemiBold
@@ -205,9 +206,9 @@ Item {
 
                         background: Rectangle {
                             radius: 9
-                            color: parent.down ? Palette.terracotta
-                                 : parent.hovered ? Palette.panelSoft : Palette.panelRaised
-                            border.color: parent.activeFocus ? Palette.cyan : parent.hovered ? Palette.terracottaBright : Palette.terracotta
+                            color: parent.down ? Theme.terracotta
+                                 : parent.hovered ? Theme.panelSoft : Theme.panelRaised
+                            border.color: parent.activeFocus ? Theme.cyan : parent.hovered ? Theme.terracottaBright : Theme.terracotta
                             border.width: 1
                         }
                     }
@@ -218,8 +219,8 @@ Item {
 
                         text: languageController.translate(validationResult.message || "")
                         color: validationResult.isTopology
-                               ? Palette.success
-                               : Palette.warning
+                               ? Theme.success
+                               : Theme.warning
                         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
@@ -232,7 +233,7 @@ Item {
 
                         text: (validationResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n")
 
-                        color: Palette.textSecondary
+                        color: Theme.textSecondary
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
@@ -250,7 +251,7 @@ Item {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("03 / TOPOLOGICAL OPERATORS")
-                        color: Palette.cyan
+                        color: Theme.cyan
                         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
@@ -259,7 +260,7 @@ Item {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("Explore a subset A")
-                        color: Palette.textPrimary
+                        color: Theme.textPrimary
                         font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
@@ -274,15 +275,15 @@ Item {
                         text: "{b}"
                         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
-                        color: Palette.textPrimary
+                        color: Theme.textPrimary
                         selectByMouse: true
 
                         background: Rectangle {
                             radius: 9
-                            color: Palette.sidebar
+                            color: Theme.sidebar
                             border.color: subsetInput.activeFocus
-                                          ? Palette.cyan
-                                          : Palette.border
+                                          ? Theme.cyan
+                                          : Theme.border
                             border.width: 1
                         }
 
@@ -312,7 +313,7 @@ Item {
 
                         contentItem: Text {
                             text: parent.text
-                            color: Palette.parchment
+                            color: Theme.parchment
                             font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.DemiBold
@@ -322,8 +323,8 @@ Item {
 
                         background: Rectangle {
                             radius: 9
-                            color: !parent.enabled ? Palette.panelRaised : parent.down ? Palette.terracotta : parent.hovered ? Palette.terracottaBright : Palette.terracotta
-                            border.color: parent.activeFocus ? Palette.cyan : parent.hovered ? Palette.parchment : Palette.border
+                            color: !parent.enabled ? Theme.panelRaised : parent.down ? Theme.terracotta : parent.hovered ? Theme.terracottaBright : Theme.terracotta
+                            border.color: parent.activeFocus ? Theme.cyan : parent.hovered ? Theme.parchment : Theme.border
                             border.width: 1
                         }
                     }
@@ -346,14 +347,14 @@ Item {
                             label: languageController.languageCode && languageController.translate("CLOSURE")
                             value: String(root.analysisResult.closure || "∅")
                             explanation: "Smallest closed set containing A."
-                            accent: Palette.success
+                            accent: Theme.success
                         }
                         SetResultCard {
                             Layout.fillWidth: true
                             label: languageController.languageCode && languageController.translate("BOUNDARY")
                             value: String(root.analysisResult.boundary || "∅")
                             explanation: "Closure of A, excluding its interior."
-                            accent: Palette.warning
+                            accent: Theme.warning
                         }
                     }
 
@@ -361,7 +362,7 @@ Item {
                         Layout.fillWidth: true
                         visible: root.analysisResult.ok === true
                         text: languageController.languageCode && languageController.translate("ADDITIONAL PROPERTIES")
-                        color: Palette.cyan
+                        color: Theme.cyan
                         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
@@ -380,7 +381,7 @@ Item {
                             label: languageController.languageCode && languageController.translate("COMPLEMENT IN X")
                             value: String(root.analysisResult.complement || "∅")
                             explanation: "All points of X that are not in A."
-                            accent: Palette.warning
+                            accent: Theme.warning
                         }
                         SetResultCard {
                             Layout.fillWidth: true
@@ -393,15 +394,15 @@ Item {
                             label: languageController.languageCode && languageController.translate("ISOLATED POINTS")
                             value: String(root.analysisResult.isolatedPoints || "∅")
                             explanation: "Points with a neighbourhood meeting A only there."
-                            accent: Palette.success
+                            accent: Theme.success
                         }
 
                         Rectangle {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             radius: 11
-                            color: Palette.sidebar
-                            border.color: Palette.border
+                            color: Theme.sidebar
+                            border.color: Theme.border
                             implicitHeight: 92
                             ColumnLayout {
                                 anchors.fill: parent
@@ -409,7 +410,7 @@ Item {
                                 spacing: 6
                                 Text {
                                     text: languageController.languageCode && languageController.translate("OPEN / CLOSED STATUS")
-                                    color: Palette.cyan
+                                    color: Theme.cyan
                                     font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                                     font.weight: Font.Bold
@@ -419,7 +420,7 @@ Item {
                                     text: languageController.translate("Open: ") + languageController.translate(root.analysisResult.isOpen ? "Yes" : "No")
                                           + "     " + languageController.translate("Closed: ") + languageController.translate(root.analysisResult.isClosed ? "Yes" : "No")
                                           + "\n" + languageController.translate("Clopen (both): ") + languageController.translate(root.analysisResult.isClopen ? "Yes" : "No")
-                                    color: Palette.textPrimary
+                                    color: Theme.textPrimary
                                     font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                     font.pixelSize: Palette.resultScaled(14, appearanceController.uiScale * languageController.fontScale)
                                     font.weight: Font.Medium
@@ -432,8 +433,8 @@ Item {
                             Layout.fillWidth: true
                             Layout.columnSpan: 2
                             radius: 11
-                            color: Palette.sidebar
-                            border.color: Palette.border
+                            color: Theme.sidebar
+                            border.color: Theme.border
                             implicitHeight: Math.max(76, closedSetsFlow.implicitHeight + 54)
 
                             ColumnLayout {
@@ -447,7 +448,7 @@ Item {
 
                                     Text {
                                         text: languageController.languageCode && languageController.translate("CLOSED SETS IN τ")
-                                        color: Palette.cyan
+                                        color: Theme.cyan
                                         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                                         font.weight: Font.Bold
@@ -458,7 +459,7 @@ Item {
 
                                     Text {
                                         text: (root.analysisResult.closedSets || []).length + " " + languageController.translate("sets")
-                                        color: Palette.textSecondary
+                                        color: Theme.textSecondary
                                         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                         font.pixelSize: Palette.resultScaled(10, appearanceController.uiScale * languageController.fontScale)
                                     }
@@ -479,8 +480,8 @@ Item {
                                             property string setLabel: String(modelData)
 
                                             radius: 8
-                                            color: Palette.panelRaised
-                                            border.color: Palette.border
+                                            color: Theme.panelRaised
+                                            border.color: Theme.border
                                             border.width: 1
                                             implicitWidth: setChipText.implicitWidth + 22
                                             implicitHeight: 36
@@ -494,7 +495,7 @@ Item {
                                                 Text {
                                                     visible: parent.parent.setLabel === "∅"
                                                     text: "∅"
-                                                    color: Palette.cyan
+                                                    color: Theme.cyan
                                                     font.family: "Segoe UI Symbol"
                                                     font.pixelSize: Palette.scaled(19, appearanceController.uiScale * languageController.fontScale)
                                                     font.weight: Font.Black
@@ -506,7 +507,7 @@ Item {
                                                     text: parent.parent.setLabel === "∅"
                                                           ? languageController.translate("Empty set")
                                                           : languageController.isolateLtr(parent.parent.setLabel)
-                                                    color: Palette.textPrimary
+                                                    color: Theme.textPrimary
                                                     font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                                                     font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale)
                                                     font.weight: Font.DemiBold
@@ -519,7 +520,7 @@ Item {
                                     Text {
                                         visible: (root.analysisResult.closedSets || []).length === 0
                                         text: languageController.languageCode && languageController.translate("No closed sets were returned.")
-                                        color: Palette.textSecondary
+                                        color: Theme.textSecondary
                                         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                                     }
@@ -536,7 +537,7 @@ Item {
                               ? (analysisResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n")
                               : languageController.translate(analysisResult.message || "")
 
-                        color: Palette.warning
+                        color: Theme.warning
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
@@ -566,7 +567,7 @@ Item {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("04 / NEIGHBORHOOD LABORATORY")
-                        color: Palette.cyan
+                        color: Theme.cyan
                         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
@@ -575,7 +576,7 @@ Item {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("Explore the neighborhoods of a point")
-                        color: Palette.textPrimary
+                        color: Theme.textPrimary
                         font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
@@ -591,15 +592,15 @@ Item {
 
                         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
-                        color: Palette.textPrimary
+                        color: Theme.textPrimary
                         selectByMouse: true
 
                         background: Rectangle {
                             radius: 9
-                            color: Palette.sidebar
+                            color: Theme.sidebar
                             border.color: pointInput.activeFocus
-                                          ? Palette.cyan
-                                          : Palette.border
+                                          ? Theme.cyan
+                                          : Theme.border
                             border.width: 1
                         }
 
@@ -628,7 +629,7 @@ Item {
 
                         contentItem: Text {
                             text: parent.text
-                            color: Palette.parchment
+                            color: Theme.parchment
                             font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                             horizontalAlignment: Text.AlignHCenter
@@ -638,9 +639,9 @@ Item {
                         background: Rectangle {
                             radius: 9
                             color: parent.enabled
-                                   ? Palette.terracotta
-                                   : Palette.panelRaised
-                            border.color: Palette.border
+                                   ? Theme.terracotta
+                                   : Theme.panelRaised
+                            border.color: Theme.border
                             border.width: 1
                         }
                     }
@@ -655,7 +656,7 @@ Item {
                                   return (i + 1) + ".  " + n
                               }).join("\n")
 
-                        color: Palette.success
+                        color: Theme.success
                         font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                         font.pixelSize: Palette.resultScaled(15, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
@@ -667,7 +668,7 @@ Item {
 
                         text: (root.pointResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n")
 
-                        color: Palette.warning
+                        color: Theme.warning
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
@@ -685,7 +686,7 @@ Item {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("05 / HAUSDORFF LABORATORY")
-                        color: Palette.cyan
+                        color: Theme.cyan
                         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
@@ -694,14 +695,14 @@ Item {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("Test the separation property")
-                        color: Palette.textPrimary
+                        color: Theme.textPrimary
                         font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
 
                     Text {
                         text: languageController.languageCode && languageController.translate("Check whether every pair of distinct points has disjoint open neighborhoods.")
-                        color: Palette.textSecondary
+                        color: Theme.textSecondary
                         font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
@@ -723,7 +724,7 @@ Item {
 
                         contentItem: Text {
                             text: parent.text
-                            color: Palette.parchment
+                            color: Theme.parchment
                             font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                             horizontalAlignment: Text.AlignHCenter
@@ -733,9 +734,9 @@ Item {
                         background: Rectangle {
                             radius: 9
                             color: parent.enabled
-                                   ? Palette.terracotta
-                                   : Palette.panelRaised
-                            border.color: Palette.border
+                                   ? Theme.terracotta
+                                   : Theme.panelRaised
+                            border.color: Theme.border
                             border.width: 1
                         }
                     }
@@ -751,8 +752,8 @@ Item {
                                  (root.hausdorffResult.inseparablePairs || []).join(", ")))
 
                         color: root.hausdorffResult.isHausdorff
-                               ? Palette.success
-                               : Palette.warning
+                               ? Theme.success
+                               : Theme.warning
 
                         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale)
@@ -765,7 +766,7 @@ Item {
 
                         text: (root.hausdorffResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n")
 
-                        color: Palette.warning
+                        color: Theme.warning
                         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
