@@ -211,7 +211,7 @@ Item {
                     }
                     Text {
                         Layout.fillWidth: true
-                        text: root.resultData.message || ""
+                        text: languageController.translate(root.resultData.message || "")
                         color: root.resultData.ok ? Palette.success : Palette.warning
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale)
@@ -239,7 +239,7 @@ Item {
                     Text {
                         Layout.fillWidth: true
                         visible: (root.resultData.explanation || "").length > 0
-                        text: root.resultData.explanation || ""
+                        text: languageController.translate(root.resultData.explanation || "")
                         color: Palette.textSecondary
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
