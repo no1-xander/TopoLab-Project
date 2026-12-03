@@ -85,10 +85,10 @@ class LanguageController(QObject):
             translated = str(ui.get(source, source))
             if translated == source and self._language == "ar":
                 dynamic_messages = (
-                    (r"(.+) contains elements outside X: (.+)\\.", lambda m: "تحتوي المجموعة " + m.group(1) + " على عناصر خارج X: " + m.group(2) + "."),
-                    (r"Not closed under unions: (.+) ∪ (.+) = (.+), which is missing\\.", lambda m: "لا تنغلق العائلة تحت الاتحاد: " + m.group(1) + " ∪ " + m.group(2) + " = " + m.group(3) + "؛ فالمجموعة الناتجة غير موجودة."),
-                    (r"Not closed under intersections: (.+) ∩ (.+) = (.+), which is missing\\.", lambda m: "لا تنغلق العائلة تحت التقاطع: " + m.group(1) + " ∩ " + m.group(2) + " = " + m.group(3) + "؛ فالمجموعة الناتجة غير موجودة."),
-                    (r"M2 fails for (.+): d\\((.+), (.+)\\) = (.+) but d\\((.+), (.+)\\) = (.+)\\.", lambda m: "لا تتحقق M2 عند " + m.group(1) + ": d(" + m.group(2) + ", " + m.group(3) + ") = " + m.group(4) + " بينما d(" + m.group(5) + ", " + m.group(6) + ") = " + m.group(7) + "."),
+                    (r"(.+) contains elements outside X: (.+)\.", lambda m: "تحتوي المجموعة " + m.group(1) + " على عناصر خارج X: " + m.group(2) + "."),
+                    (r"Not closed under unions: (.+) ∪ (.+) = (.+), which is missing\.", lambda m: "لا تنغلق العائلة تحت الاتحاد: " + m.group(1) + " ∪ " + m.group(2) + " = " + m.group(3) + "؛ فالمجموعة الناتجة غير موجودة."),
+                    (r"Not closed under intersections: (.+) ∩ (.+) = (.+), which is missing\.", lambda m: "لا تنغلق العائلة تحت التقاطع: " + m.group(1) + " ∩ " + m.group(2) + " = " + m.group(3) + "؛ فالمجموعة الناتجة غير موجودة."),
+                    (r"M2 fails for (.+): d\((.+), (.+)\) = (.+) but d\((.+), (.+)\) = (.+)\.", lambda m: "لا تتحقق M2 عند " + m.group(1) + ": d(" + m.group(2) + ", " + m.group(3) + ") = " + m.group(4) + " بينما d(" + m.group(5) + ", " + m.group(6) + ") = " + m.group(7) + "."),
                 )
                 for pattern, formatter in dynamic_messages:
                     match = re.fullmatch(pattern, source)
