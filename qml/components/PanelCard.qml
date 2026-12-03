@@ -2,13 +2,14 @@
 import QtQuick
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
+import "../theme" as Theme
 
 Rectangle {
     id: root
 
     property int padding: Palette.cardPadding
-    property color surfaceColor: Palette.panel
-    property color outlineColor: Palette.border
+    property color surfaceColor: Theme.panel
+    property color outlineColor: Theme.border
 
     default property alias contentData: content.data
 
