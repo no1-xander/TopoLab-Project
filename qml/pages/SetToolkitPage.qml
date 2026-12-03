@@ -218,14 +218,14 @@ Item {
                         wrapMode: Text.WordWrap
                     }
                     TextArea {
-            LayoutMirroring.enabled: false
-            horizontalAlignment: TextEdit.AlignLeft
+                        LayoutMirroring.enabled: false
+                        horizontalAlignment: TextEdit.AlignLeft
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.max(110, contentHeight + 28)
                         readOnly: true
                         selectByMouse: true
                         wrapMode: TextEdit.Wrap
-                        text: root.resultData.result || "Your result will appear here."
+                        text: languageController.isolateLtr(root.resultData.result || "Your result will appear here.")
                         color: Palette.textPrimary
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale * languageController.fontScale)
