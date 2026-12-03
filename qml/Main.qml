@@ -145,12 +145,12 @@ ApplicationWindow {
                             width: 39; height: 39; radius: 12
                             color: Theme.terracotta
                             border.color: "#D17A58"; border.width: 1
-                            Text { anchors.centerIn: parent; text: "τ"; color: Theme.textPrimary; font.pixelSize: Palette.scaled(27, appearanceController.uiScale * languageController.fontScale); font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont }
+                            Text { anchors.centerIn: parent; text: "τ"; color: Theme.sidebarText; font.pixelSize: Palette.scaled(27, appearanceController.uiScale * languageController.fontScale); font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont }
                         }
                         ColumnLayout {
                             spacing: 1
-                            Text { Layout.fillWidth: true; text: "TopoLab"; color: Theme.textPrimary; font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont; font.pixelSize: Palette.scaled(22, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold; font.letterSpacing: 0.2; wrapMode: Text.WordWrap }
-                            Text { Layout.fillWidth: true; text: languageController.languageCode && languageController.translate("INTERACTIVE TOPOLOGY LAB"); color: Theme.textSecondary; font.pixelSize: Palette.scaled(9, appearanceController.uiScale * languageController.fontScale); font.letterSpacing: 0.8; wrapMode: Text.WordWrap }
+                            Text { Layout.fillWidth: true; text: "TopoLab"; color: Theme.sidebarText; font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont; font.pixelSize: Palette.scaled(22, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold; font.letterSpacing: 0.2; wrapMode: Text.WordWrap }
+                            Text { Layout.fillWidth: true; text: languageController.languageCode && languageController.translate("INTERACTIVE TOPOLOGY LAB"); color: Theme.sidebarMuted; font.pixelSize: Palette.scaled(9, appearanceController.uiScale * languageController.fontScale); font.letterSpacing: 0.8; wrapMode: Text.WordWrap }
                         }
                     }
 
@@ -159,12 +159,12 @@ ApplicationWindow {
                         Layout.topMargin: 21
                         Layout.bottomMargin: 18
                         height: 1
-                        color: Theme.border
+                        color: Theme.sidebarBorder
                     }
 
                     Text {
                         text: languageController.languageCode && languageController.translate("WORKSPACE")
-                        color: Theme.textSecondary
+                        color: Theme.sidebarMuted
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.5
@@ -176,7 +176,7 @@ ApplicationWindow {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("MATHEMATICAL TOOLS")
-                        color: Theme.textSecondary
+                        color: Theme.sidebarMuted
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.5
@@ -197,7 +197,7 @@ ApplicationWindow {
                     Rectangle {
                         Layout.fillWidth: true
                         height: 1
-                        color: Theme.border
+                        color: Theme.sidebarBorder
                         Layout.bottomMargin: 13
                     }
 
@@ -205,8 +205,8 @@ ApplicationWindow {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.max(76, statusContent.implicitHeight + 22)
                         radius: 12
-                        color: Theme.statusSurface
-                        border.color: Theme.border
+                        color: Theme.sidebarPanel
+                        border.color: Theme.sidebarBorder
                         border.width: 1
                         ColumnLayout {
                             id: statusContent
@@ -214,17 +214,17 @@ ApplicationWindow {
                             anchors.margins: 11
                             spacing: 4
                             RowLayout {
-                                Text { text: languageController.languageCode && languageController.translate("ENGINE STATUS"); color: Theme.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale); font.letterSpacing: 1.1; font.weight: Font.Bold }
+                                Text { text: languageController.languageCode && languageController.translate("ENGINE STATUS"); color: Theme.sidebarMuted; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale); font.letterSpacing: 1.1; font.weight: Font.Bold }
                                 Item { Layout.fillWidth: true }
                                 Rectangle { width: 6; height: 6; radius: 3; color: Theme.success }
                             }
-                            Text { text: languageController.languageCode && languageController.translate("Interactive math workspace"); color: Theme.textPrimary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold }
-                            Text { text: languageController.languageCode && languageController.translate("Finite-space engine: ready"); color: Theme.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale) }
+                            Text { text: languageController.languageCode && languageController.translate("Interactive math workspace"); color: Theme.sidebarText; font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold }
+                            Text { text: languageController.languageCode && languageController.translate("Finite-space engine: ready"); color: Theme.sidebarMuted; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale) }
                         }
                     }
                     Text {
                         text: languageController.languageCode && languageController.translate("TOPOLAB  ·  VERSION ") + Qt.application.version
-                        color: Theme.textSecondary
+                        color: Theme.sidebarMuted
                         font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                         font.letterSpacing: 0.8
                         Layout.topMargin: 13
