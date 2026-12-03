@@ -121,11 +121,11 @@ ApplicationWindow {
                             width: 39; height: 39; radius: 12
                             color: Palette.terracotta
                             border.color: "#D17A58"; border.width: 1
-                            Text { anchors.centerIn: parent; text: "τ"; color: Palette.textPrimary; font.pixelSize: Palette.scaled(27, appearanceController.uiScale * languageController.fontScale); font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont }
+                            Text { anchors.centerIn: parent; text: "τ"; color: Palette.textPrimary; font.pixelSize: Palette.scaled(27, appearanceController.uiScale * languageController.fontScale); font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont }
                         }
                         ColumnLayout {
                             spacing: 1
-                            Text { Layout.fillWidth: true; text: "TopoLab"; color: Palette.textPrimary; font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont; font.pixelSize: Palette.scaled(22, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold; font.letterSpacing: 0.2; elide: Text.ElideRight }
+                            Text { Layout.fillWidth: true; text: "TopoLab"; color: Palette.textPrimary; font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont; font.pixelSize: Palette.scaled(22, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold; font.letterSpacing: 0.2; elide: Text.ElideRight }
                             Text { Layout.fillWidth: true; text: languageController.languageCode && languageController.translate("INTERACTIVE TOPOLOGY LAB"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(9, appearanceController.uiScale * languageController.fontScale); font.letterSpacing: 0.8; elide: Text.ElideRight }
                         }
                     }
@@ -238,7 +238,7 @@ ApplicationWindow {
                             Text {
                                 text: window.pageTitles[window.activePage]
                                 color: Palette.textPrimary
-                                font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                                font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                                 font.pixelSize: Palette.scaled(22, appearanceController.uiScale * languageController.fontScale)
                                 font.weight: Font.DemiBold
                                 elide: Text.ElideRight
@@ -345,7 +345,7 @@ ApplicationWindow {
                                 Text {
                                     text: languageController.languageCode && languageController.translate("Application info")
                                     color: Palette.textPrimary
-                                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                                     font.weight: Font.DemiBold
                                 }
@@ -391,7 +391,7 @@ ApplicationWindow {
                             Text {
                                 text: languageController.languageCode && languageController.translate("This workspace could not be loaded.")
                                 color: Palette.textPrimary
-                                font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                                font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                                 font.pixelSize: Palette.scaled(24, appearanceController.uiScale * languageController.fontScale)
                                 font.weight: Font.DemiBold
                                 wrapMode: Text.WordWrap
@@ -400,7 +400,7 @@ ApplicationWindow {
                             Text {
                                 text: languageController.languageCode && languageController.translate("TopoLab is still running. Check the application terminal for the QML error, then return to Overview or try another workspace.")
                                 color: Palette.textSecondary
-                                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                 font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                                 wrapMode: Text.WordWrap
                                 Layout.fillWidth: true
@@ -477,7 +477,7 @@ ApplicationWindow {
                 Text {
                     text: languageController.languageCode && languageController.translate("Settings")
                     color: Palette.textPrimary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                     font.pixelSize: Palette.scaled(17, appearanceController.uiScale * languageController.fontScale)
                     font.weight: Font.DemiBold
                 }
@@ -498,7 +498,7 @@ ApplicationWindow {
             Text {
                 text: languageController.languageCode && languageController.translate("Font size")
                 color: Palette.textPrimary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.DemiBold
             }
@@ -508,14 +508,14 @@ ApplicationWindow {
                 Text {
                     text: languageController.languageCode && languageController.translate("Interface text size")
                     color: Palette.textSecondary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                 }
                 Item { Layout.fillWidth: true }
                 Text {
                     text: Math.round(window.uiScale * 100) + "%"
                     color: Palette.cyan
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                     font.weight: Font.Bold
                 }
@@ -536,14 +536,14 @@ ApplicationWindow {
                 Text {
                     text: languageController.languageCode && languageController.translate("Compact")
                     color: Palette.textSecondary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 }
                 Item { Layout.fillWidth: true }
                 Text {
                     text: languageController.languageCode && languageController.translate("Large")
                     color: Palette.textSecondary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 }
                 HoverButton {
@@ -557,7 +557,7 @@ ApplicationWindow {
                     contentItem: Text {
                         text: parent.text
                         color: Palette.textPrimary
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
@@ -574,7 +574,7 @@ ApplicationWindow {
             Text {
                 text: languageController.languageCode && languageController.translate("Language")
                 color: Palette.textPrimary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.DemiBold
             }
@@ -594,7 +594,7 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 text: languageController.languageCode && languageController.translate("Your language preference is saved and applied immediately.")
                 color: Palette.textSecondary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 wrapMode: Text.WordWrap
             }
@@ -652,7 +652,7 @@ ApplicationWindow {
                         anchors.centerIn: parent
                         text: "τ"
                         color: Palette.textPrimary
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                         font.pixelSize: Palette.scaled(31, appearanceController.uiScale * languageController.fontScale)
                     }
                 }
@@ -663,14 +663,14 @@ ApplicationWindow {
                     Text {
                         text: "TopoLab"
                         color: Palette.textPrimary
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                         font.pixelSize: Palette.scaled(25, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
                     Text {
                         text: languageController.languageCode && languageController.translate("INTERACTIVE TOPOLOGY LABORATORY")
                         color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(9, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
@@ -682,7 +682,7 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 text: window.appDescription
                 color: Palette.textSecondary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(Palette.bodyLargeSize, appearanceController.uiScale * languageController.fontScale)
                 wrapMode: Text.WordWrap
             }
@@ -696,7 +696,7 @@ ApplicationWindow {
             Text {
                 text: languageController.languageCode && languageController.translate("CREATED BY")
                 color: Palette.cyan
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(Palette.labelSize, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.Bold
                 font.letterSpacing: 1.2
@@ -705,7 +705,7 @@ ApplicationWindow {
             Text {
                 text: window.creatorName
                 color: Palette.textPrimary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                 font.pixelSize: Palette.scaled(21, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.DemiBold
             }
@@ -713,7 +713,7 @@ ApplicationWindow {
             Text {
                 text: languageController.languageCode && languageController.translate("Version ") + Qt.application.version + (languageController.languageCode && languageController.translate("  ·  Built with Python, PySide6 and Qt Quick"))
                 color: Palette.textSecondary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                 wrapMode: Text.WordWrap
                 Layout.fillWidth: true
@@ -735,7 +735,7 @@ ApplicationWindow {
                 contentItem: Text {
                     text: parent.text
                     color: Palette.textPrimary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                     font.weight: Font.DemiBold
                     horizontalAlignment: Text.AlignHCenter
