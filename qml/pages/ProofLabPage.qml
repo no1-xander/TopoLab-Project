@@ -269,7 +269,7 @@ Item {
                                 anchors.margins: 12
                                 spacing: 7
                                 Text {
-                                    text: modelData.source
+                                    text: languageController.translate(modelData.source)
                                     color: Palette.cyan
                                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                                     font.weight: Font.Bold
@@ -296,7 +296,7 @@ Item {
                                     font.weight: Font.Bold
                                 }
                                 Text {
-                                    text: (modelData.assumptions || []).join("\n")
+                                    text: (modelData.assumptions || []).map(function(item) { return languageController.translate(item) }).join("\n")
                                     color: Palette.textSecondary
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
@@ -322,7 +322,7 @@ Item {
                                 Repeater {
                                     model: modelData.steps || []
                                     delegate: Text {
-                                        text: (index + 1) + ". " + modelData
+                                        text: languageController.isolateLtr((index + 1) + ". ") + languageController.translate(modelData)
                                         color: Palette.textSecondary
                                         wrapMode: Text.WordWrap
                                         Layout.fillWidth: true
