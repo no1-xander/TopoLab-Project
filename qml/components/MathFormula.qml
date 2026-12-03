@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
+import "../theme" as Theme
 
 // Displays a TeX-style expression as a high-resolution, transparent image.
 // Example: MathFormula { expression: "\\overline{A} = A \\cup A^{\\prime}" }
@@ -12,7 +13,7 @@ Item {
 
     property string expression: ""
     property int pointSize: Palette.formulaSize
-    property color formulaColor: Palette.textPrimary
+    property color formulaColor: Theme.textPrimary
     property bool centered: false
 
     property string renderedSource: root.expression.length > 0
@@ -39,7 +40,7 @@ Item {
         LayoutMirroring.enabled: false
         horizontalAlignment: Text.AlignLeft
         text: languageController.translate("Formula could not be rendered")
-        color: Palette.warning
+        color: Theme.warning
         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
     }
