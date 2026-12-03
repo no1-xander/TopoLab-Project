@@ -1,11 +1,12 @@
-## Unreleased — responsive controls and French interface coverage
+## Unreleased — responsive exercise layouts and French interface coverage
 
 ### Improved
-- Centered shared action-button content, enlarged shared interface icons slightly, and removed right-edge text ellipses from navigation, action controls, the application header, and topology-map labels.
+- Centered shared action-button content and the main-window Application info action, enlarged shared interface icons slightly, and removed right-edge text ellipses from navigation, action controls, the application header, and topology-map labels.
+- Reworked the Exercise & Quiz mode selector into a wrapping flow so longer labels stay inside their buttons; Complete Spaces theory lessons now use a responsive two-column grid on wider windows and one column on narrow windows.
 - Allowed action buttons, navigation entries, metric cards, exercise-index rows, and topology-map toggles to grow with wrapped text so larger text settings do not clip longer labels.
 - Added French translations for every static QML translation key, including the topology-map legend and empty-state guidance, plus French dynamic translations for line-numbered metric errors, Set Toolkit validation, and quiz feedback.
 - Applied the bundled Readex Pro font consistently to Arabic UI text throughout the QML interface and Qt application fallback.
-- Added regression tests for French static-key coverage, dynamic feedback, and wrapped/centered action controls.
+- Added regression tests for French static-key coverage, dynamic feedback, wrapped/centered action controls, and the two-column theory layout.
 
 ### Remaining localization work
 - The French exercise-bank statements, subquestions, solution explanations, quiz prompts/options, and Complete Spaces theory lessons are not yet fully translated. They must be translated and covered by dedicated tests before the French localization can be considered complete or v1.0.0 can move to release verification.
