@@ -254,6 +254,8 @@ Item {
 
                                 delegate: Text {
                                     required property string modelData
+                                    LayoutMirroring.enabled: false
+                                    horizontalAlignment: Text.AlignLeft
 
                                     Layout.fillWidth: true
                                     text: modelData
