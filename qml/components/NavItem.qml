@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
+import "../theme" as Theme
 import "."
 
 Item {
@@ -23,9 +24,9 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: Palette.radiusMedium
-        color: root.active ? "#493026" : (mouseArea.containsMouse && root.enabled ? "#302019" : "transparent")
+        color: root.active ? Theme.selectedSurface : (mouseArea.containsMouse && root.enabled ? Theme.hoverSurface : "transparent")
         border.width: root.active || (mouseArea.containsMouse && root.enabled) || root.activeFocus ? 1 : 0
-        border.color: root.activeFocus ? Palette.cyan : root.active ? "#80513D" : (mouseArea.containsMouse ? Palette.terracottaBright : "transparent")
+        border.color: root.activeFocus ? Theme.cyan : root.active ? Theme.selectedBorder : (mouseArea.containsMouse ? Theme.terracottaBright : "transparent")
         scale: mouseArea.pressed ? 0.985 : 1.0
 
         Rectangle {
@@ -35,7 +36,7 @@ Item {
             anchors.left: parent.left
             anchors.leftMargin: 1
             anchors.verticalCenter: parent.verticalCenter
-            color: Palette.cyan
+            color: Theme.cyan
             visible: root.active
         }
 
@@ -57,7 +58,7 @@ Item {
             Text {
                 Layout.fillWidth: true
                 text: root.label
-                color: root.active ? Palette.textPrimary : Palette.textSecondary
+                color: root.active ? Theme.textPrimary : Theme.textSecondary
                 font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale)
                 font.weight: root.active ? Font.DemiBold : Font.Medium
