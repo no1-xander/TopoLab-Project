@@ -217,6 +217,8 @@ def test_action_controls_wrap_labels_without_eliding_them():
     navigation = (root / "qml" / "components" / "NavItem.qml").read_text(encoding="utf-8")
 
     assert "anchors.centerIn: parent" in action
+    assert "width: Math.min(parent.width - root.horizontalPadding * 2, implicitWidth)" in action
+    assert "Layout.preferredWidth: Math.min(implicitWidth" in action
     assert "horizontalAlignment: Text.AlignHCenter" in action
     assert "wrapMode: Text.WordWrap" in action
     assert "elide: Text.ElideRight" not in action
@@ -237,7 +239,9 @@ def test_exercise_toolbar_wraps_and_complete_spaces_uses_two_columns():
     assert "Flow {" in proof_lab
     assert "width: Math.min(210, implicitWidth)" in proof_lab
     assert "GridLayout {" in proof_lab
-    assert "columns: width >= 900 ? 2 : 1" in proof_lab
+    assert "contentWidth: availableWidth" in proof_lab
+    assert "columns: 2" in proof_lab
+    assert "Layout.columnSpan: 2" in proof_lab
     assert "Layout.alignment: Qt.AlignTop" in proof_lab
     assert "id: appInfoContent" in main
     assert "horizontalAlignment: Text.AlignHCenter" in main
