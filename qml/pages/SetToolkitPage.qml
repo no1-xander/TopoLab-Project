@@ -225,7 +225,7 @@ Item {
                         readOnly: true
                         selectByMouse: true
                         wrapMode: TextEdit.Wrap
-                        text: languageController.isolateLtr(root.resultData.result || "Your result will appear here.")
+                        text: root.resultData.result ? languageController.isolateLtr(root.resultData.result) : languageController.translate("Your result will appear here.")
                         color: Palette.textPrimary
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale * languageController.fontScale)
