@@ -47,7 +47,7 @@ def test_arabic_mixed_direction_text_isolated_and_font_scale_is_adjusted(tmp_pat
     assert controller.fontScale == 1.0
 
     controller.setLanguage("ar")
-    mixed = controller.translate("Enter X and a topology τ. Validate the axioms, choose a subset, then see how its interior, closure and boundary relate.")
+    mixed = controller.translate("M1, M2, and M3 are satisfied. This is a metric space.")
     assert "\u2066" in mixed and "\u2069" in mixed
     assert controller.fontScale == 1.06
     assert controller.translate("A ⊆ X") == "A ⊆ X"
