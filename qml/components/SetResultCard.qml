@@ -9,6 +9,10 @@ Item {
     property string value: "∅"
     property string explanation: ""
     property color accent: Palette.cyan
+    readonly property bool isEmptySet: {
+        var normalized = String(root.value || "").trim()
+        return normalized === "∅" || normalized === "{}" || normalized.length === 0
+    }
 
     function formulaForSet(source) {
         var value = String(source || "").trim()
@@ -62,9 +66,24 @@ Item {
             font.letterSpacing: 0.5
         }
 
+        Text {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 46
+            visible: root.isEmptySet
+            text: "∅"
+            color: root.accent
+            font.family: "Segoe UI Symbol"
+            font.pixelSize: Palette.scaled(32, appearanceController.uiScale * languageController.fontScale)
+            font.weight: Font.Black
+            font.bold: true
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+        }
+
         MathFormula {
             Layout.fillWidth: true
             Layout.preferredHeight: 46
+            visible: !root.isEmptySet
             expression: root.formulaForSet(root.value)
             pointSize: Palette.scaled(21, appearanceController.uiScale * languageController.fontScale)
             formulaColor: Palette.textPrimary
