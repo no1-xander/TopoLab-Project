@@ -1,3 +1,16 @@
+## Unreleased — responsive controls and French interface coverage
+
+### Improved
+- Centered shared action-button content, enlarged shared interface icons slightly, and removed right-edge text ellipses from navigation, action controls, the application header, and topology-map labels.
+- Allowed action buttons, navigation entries, metric cards, exercise-index rows, and topology-map toggles to grow with wrapped text so larger text settings do not clip longer labels.
+- Added French translations for every static QML translation key, including the topology-map legend and empty-state guidance, plus French dynamic translations for line-numbered metric errors, Set Toolkit validation, and quiz feedback.
+- Applied the bundled Readex Pro font consistently to Arabic UI text throughout the QML interface and Qt application fallback.
+- Added regression tests for French static-key coverage, dynamic feedback, and wrapped/centered action controls.
+
+### Remaining localization work
+- The French exercise-bank statements, subquestions, solution explanations, quiz prompts/options, and Complete Spaces theory lessons are not yet fully translated. They must be translated and covered by dedicated tests before the French localization can be considered complete or v1.0.0 can move to release verification.
+- Windows runtime rendering and visual review remain required; CI validates the Python regression suite, not the final QML appearance.
+
 # TopoLab — Changelog
 
 ## Unreleased — Arabic typography, empty-set rendering, and localization
@@ -19,7 +32,7 @@
 - Added Arabic translations for common mathematical validation, metric-input, topology, set-operation, map/function, MathPad, set-result, formula-fallback, and quiz-feedback messages.
 - Added Unicode bidirectional isolates for parenthesized and mixed-bracket intervals such as (0;1), [0,1), and (0,1], set-builder expressions, Greek symbols, Latin identifiers, and compact formulas; sentence punctuation stays outside the isolated run. Added a script-detection helper for QML text alignment.
 - Kept formula rendering, metric expressions, mathematical sets, generated set lists, and mathematical input controls left-to-right instead of mirroring them with the surrounding interface; added script-aware alignment so formula-only exercise and quiz text stays LTR while Arabic prose aligns RTL. Free-writing proof drafts now align to the right in Arabic mode while remaining left-aligned in English/French.
-- Added a modest Arabic typography scale adjustment, improved page-heading line spacing and hierarchy, and switched the application fallback font to Segoe UI when Arabic is selected.
+- Added a modest Arabic typography scale adjustment, improved page-heading line spacing and hierarchy, and switched the application fallback font to bundled Readex Pro when Arabic is selected.
 - Localized the author credit as صلاح الدين بورقبة in Arabic.
 
 ### Scope and verification notes
@@ -37,7 +50,7 @@
 - Added French and Arabic translations for the main shell, navigation, page headings, primary controls, mathematical input panel, and reusable UI components.
 - Exposed the localized topology, set-theory, and metric-space glossary through the language controller.
 - Added Arabic right-to-left mirroring for the application shell, navigation, page layouts, and dialogs.
-- Kept mathematical entry controls left-to-right and selected Segoe UI for Arabic UI text to improve glyph coverage.
+- Kept mathematical entry controls left-to-right and selected bundled Readex Pro for Arabic UI text.
 
 ### Scope note
 - User-authored mathematical input, symbols, formulas, and set notation remain unchanged.
