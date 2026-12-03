@@ -171,8 +171,10 @@ Item {
                     contentItem: Text {
                         text: parent.text
                         color: Palette.textPrimary
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
-                        font.pixelSize: Palette.scaled(19, appearanceController.uiScale * languageController.fontScale)
+                        font.family: modelData === "∅" ? "Segoe UI Symbol" : (languageController.isRtl ? "Readex Pro" : Palette.displayFont)
+                        font.pixelSize: Palette.scaled(modelData === "∅" ? 25 : 19, appearanceController.uiScale * languageController.fontScale)
+                        font.weight: modelData === "∅" ? Font.Black : Font.Normal
+                        font.bold: modelData === "∅"
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                     }
