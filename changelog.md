@@ -5,9 +5,9 @@
 ### Improved
 - Added Arabic translations for the topology map title, legends, empty-state message, set-layer labels, and explanatory notes.
 - Added Arabic translations for exercise titles, topics, statements, subquestions, solution explanations, and quiz question prompts across the exercise bank.
-- Added Arabic translations for common mathematical validation, metric-input, topology, set-operation, map/function, and quiz-feedback messages.
+- Added Arabic translations for common mathematical validation, metric-input, topology, set-operation, map/function, MathPad, set-result, formula-fallback, and quiz-feedback messages.
 - Added Unicode bidirectional isolates to keep embedded Latin identifiers, English technical terms, and compact mathematical fragments ordered correctly inside Arabic sentences.
-- Kept formula rendering, metric expressions, mathematical sets, and mathematical input controls left-to-right instead of mirroring them with the surrounding interface.
+- Kept formula rendering, metric expressions, mathematical sets, generated set lists, and mathematical input controls left-to-right instead of mirroring them with the surrounding interface; added explicit LTR isolation for mathematical result strings.
 - Added a modest Arabic typography scale adjustment, improved page-heading line spacing and hierarchy, and switched the application fallback font to Segoe UI when Arabic is selected.
 - Localized the author credit as صلاح الدين بورقبة in Arabic.
 
