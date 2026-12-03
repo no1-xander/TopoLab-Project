@@ -65,7 +65,7 @@ Item {
 
                         Layout.fillWidth: true
                         text: "1, 2, 3"
-                        placeholderText: "Example: 1, 2, 3"
+                        placeholderText: languageController.translate("Example: 1, 2, 3")
 
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
