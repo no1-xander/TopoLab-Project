@@ -68,7 +68,14 @@ class LanguageController(QObject):
         # inside Arabic paragraphs without changing the underlying mathematical text.
         lri, pdi = "\u2066", "\u2069"
         pattern = re.compile(r"(?:[\(\[][^(\)\[\]\n]{1,100}[\)\]]|\{[^{}\n]{1,100}\}|[A-Za-z0-9α-ωΑ-Ωℝℕℤℚℂ∅∂ΣΠτ∈∉⊆⊂∪∩∀∃∑∏∫∞√≤≥≠≈→↦×][A-Za-z0-9α-ωΑ-Ωℝℕℤℚℂ∅∂ΣΠτ∈∉⊆⊂∪∩∀∃∑∏∫∞√≤≥≠≈→↦×_./:+<>=()\[\]{},;|%*^'’′₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹− -]*)")
-        return pattern.sub(lambda match: lri + match.group(0) + pdi, translated)
+        def isolate(match: re.Match[str]) -> str:
+            fragment = match.group(0)
+            core = fragment.rstrip(" \\t.,;:!?،؛")
+            if not core:
+                return fragment
+            return lri + core + pdi + fragment[len(core):]
+
+        return pattern.sub(isolate, translated)
 
     @Slot(str, result=str)
     def isolateLtr(self, source: str) -> str:
