@@ -28,11 +28,16 @@ def test_qml_theme_is_shared_and_appearance_toggle_is_exposed():
 
     assert "singleton Theme 1.0 Theme.qml" in (root / "qml" / "theme" / "qmldir").read_text(encoding="utf-8")
     assert 'canvas: light ? "#F8EFE7"' in theme
+    assert 'panel: light ? "#F2E5DA"' in theme
+    assert 'diagramSurface: light ? "#F7EDE4" : "#352019"' in theme
+    assert 'diagramInk: light ? "#29170F" : "#F8EDE4"' in theme
     assert "function setLightMode(enabled)" in theme
     assert '"qml/theme/Theme.qml"' in manifest
     assert '"qml/theme/qmldir"' in manifest
     assert "Theme.setLightMode(appearanceController.isLight)" in main
     assert "appearanceController.setLightMode(!appearanceController.isLight)" in main
+    for native_role in ("palette.window:", "palette.base:", "palette.text:", "palette.button:", "palette.buttonText:", "palette.highlight:"):
+        assert native_role in main
 
     qml_files = list((root / "qml").rglob("*.qml"))
     color_names = (
