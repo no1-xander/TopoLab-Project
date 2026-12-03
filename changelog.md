@@ -66,7 +66,7 @@ This is the single canonical project history. Git commit history remains the aut
 - No standalone Complete Spaces lecture PDF was supplied; the lesson content is based on the instructor's Sheet N3 and states its assumptions.
 
 ### Verification
-- GitHub Actions: 345 tests passed on Python 3.12.
+- GitHub Actions: 348 tests passed on Python 3.12 at the v0.24.0 baseline; the current v1.0.0 preparation branch passes 352 tests.
 - Windows Qt/QML launch and visual review remain pending.
 - No v1.0.0 release has been published.
 
