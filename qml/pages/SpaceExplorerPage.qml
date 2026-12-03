@@ -216,7 +216,7 @@ Item {
                         Layout.fillWidth: true
                         visible: validationResult.message !== undefined
 
-                        text: validationResult.message || ""
+                        text: languageController.translate(validationResult.message || "")
                         color: validationResult.isTopology
                                ? Palette.success
                                : Palette.warning
@@ -230,9 +230,7 @@ Item {
                         Layout.fillWidth: true
                         visible: (validationResult.errors || []).length > 0
 
-                        text: validationResult.errors
-                              ? validationResult.errors.join("\n")
-                              : ""
+                        text: (validationResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n")
 
                         color: Palette.textSecondary
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
@@ -518,8 +516,8 @@ Item {
                         visible: analysisResult.ok === false
 
                         text: analysisResult.errors
-                              ? analysisResult.errors.join("\n")
-                              : analysisResult.message || ""
+                              ? (analysisResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n")
+                              : languageController.translate(analysisResult.message || "")
 
                         color: Palette.warning
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
@@ -650,9 +648,7 @@ Item {
                         Layout.fillWidth: true
                         visible: root.pointResult.ok === false
 
-                        text: root.pointResult.errors
-                              ? root.pointResult.errors.join("\n")
-                              : ""
+                        text: (root.pointResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n")
 
                         color: Palette.warning
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
@@ -731,11 +727,11 @@ Item {
                         Layout.fillWidth: true
                         visible: root.hausdorffResult.ok === true
 
-                        text: root.hausdorffResult.message +
+                        text: languageController.translate(root.hausdorffResult.message +
                               (root.hausdorffResult.isHausdorff
                                ? "\nAll distinct pairs have been separated."
                                : "\nPairs that cannot be separated: " +
-                                 (root.hausdorffResult.inseparablePairs || []).join(", "))
+                                 (root.hausdorffResult.inseparablePairs || []).join(", ")))
 
                         color: root.hausdorffResult.isHausdorff
                                ? Palette.success
@@ -750,9 +746,7 @@ Item {
                         Layout.fillWidth: true
                         visible: root.hausdorffResult.ok === false
 
-                        text: root.hausdorffResult.errors
-                              ? root.hausdorffResult.errors.join("\n")
-                              : ""
+                        text: (root.hausdorffResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n")
 
                         color: Palette.warning
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
