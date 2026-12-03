@@ -67,6 +67,15 @@ class LanguageController(QObject):
                     translated_detail = "La distance d(" + repeated.group(1) + ", " + repeated.group(2) + ") est répétée."
                 elif outside:
                     translated_detail = outside.group(1) + " n’appartient pas à X."
+                else:
+                    translated_detail = {
+                        "empty elements are not allowed.": "Les éléments vides ne sont pas autorisés.",
+                        "duplicate elements were found.": "Des éléments en double ont été trouvés.",
+                        "use the format point, point, distance.": "Utilisez le format point, point, distance.",
+                        "both points must belong to X.": "Les deux points doivent appartenir à X.",
+                        "distance must be a real number.": "La distance doit être un nombre réel.",
+                        "distance must be finite.": "La distance doit être finie.",
+                    }.get(detail, translated_detail)
             translated = "Ligne " + line_error.group(1) + " : " + translated_detail
         elif line_error:
             detail = line_error.group(2)
