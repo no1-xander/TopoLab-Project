@@ -77,6 +77,11 @@ class LanguageController(QObject):
 
         return pattern.sub(isolate, translated)
 
+    @Slot(str, result=bool)
+    def hasArabicText(self, source: str) -> bool:
+        """Return whether a displayed string contains Arabic script text."""
+        return any("\\u0600" <= char <= "\\u06ff" for char in str(source or ""))
+
     @Slot(str, result=str)
     def isolateLtr(self, source: str) -> str:
         """Keep a mathematical or technical run left-to-right in Arabic UI text."""
