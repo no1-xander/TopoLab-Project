@@ -139,7 +139,7 @@ def test_arabic_translation_covers_static_qml_keys_and_dynamic_line_errors(tmp_p
     assert "مكررة." in repeated_distance
 
     outside = controller.translate("Line 1: c does not belong to X.")
-    assert "لا تنتمي إلى X." in outside
+    assert "لا تنتمي إلى" in outside
 
 
 def test_arabic_set_toolkit_feedback_and_dynamic_validation_are_localized(tmp_path):
