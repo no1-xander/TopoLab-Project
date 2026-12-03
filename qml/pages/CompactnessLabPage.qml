@@ -131,7 +131,7 @@ Item {
                                     anchors.margins: 9
                                     spacing: 4
                                     Text { text: modelData.label; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale) }
-                                    Text { text: root.spaceResult.ok ? (root.spaceResult[modelData.key] ? "YES" : "NO") : "—"; color: root.spaceResult.ok ? (root.spaceResult[modelData.key] ? Palette.success : Palette.warning) : Palette.textSecondary; font.pixelSize: Palette.resultScaled(15, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold }
+                                    Text { text: root.spaceResult.ok ? languageController.translate(root.spaceResult[modelData.key] ? "YES" : "NO") : "—"; color: root.spaceResult.ok ? (root.spaceResult[modelData.key] ? Palette.success : Palette.warning) : Palette.textSecondary; font.pixelSize: Palette.resultScaled(15, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold }
                                 }
                             }
                         }
