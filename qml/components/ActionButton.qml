@@ -49,7 +49,7 @@ Item {
         RowLayout {
             id: buttonContent
             anchors.centerIn: parent
-            width: Math.min(parent.width - root.horizontalPadding * 2, root.maximumButtonWidth - root.horizontalPadding * 2)
+            width: Math.min(parent.width - root.horizontalPadding * 2, implicitWidth)
             spacing: 9
 
             Icon {
@@ -68,7 +68,8 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 wrapMode: Text.WordWrap
-                Layout.fillWidth: true
+                Layout.preferredWidth: Math.min(implicitWidth, root.maximumButtonWidth - root.horizontalPadding * 2 - (root.iconName.length > 0 ? 29 : 0))
+                Layout.maximumWidth: root.maximumButtonWidth - root.horizontalPadding * 2 - (root.iconName.length > 0 ? 29 : 0)
                 Layout.alignment: Qt.AlignVCenter
             }
         }
