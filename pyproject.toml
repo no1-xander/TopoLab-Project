@@ -51,6 +51,8 @@ files = [
     "qml/pages/BasisLabPage.qml",
     "qml/pages/CompactnessLabPage.qml",
     "qml/theme/Palette.js",
+    "qml/theme/Theme.qml",
+    "qml/theme/qmldir",
     "qml/components/MathFormula.qml",
     "qml/components/ActionButton.qml",
     "qml/components/HoverButton.qml",
