@@ -136,3 +136,30 @@ def test_arabic_translation_covers_static_qml_keys_and_dynamic_line_errors(tmp_p
     repeated_distance = controller.translate("Line 2: distance d(a, b) is repeated.")
     assert "السطر" in repeated_distance
     assert "مكررة." in repeated_distance
+
+
+def test_arabic_set_toolkit_feedback_and_dynamic_validation_are_localized(tmp_path):
+    from topolab.services.set_controller import SetController
+
+    controller = LanguageController()
+    controller._settings = QSettings(str(tmp_path / "preferences.ini"), QSettings.IniFormat)
+    controller._language = "en"
+    controller._load_language()
+    controller.setLanguage("ar")
+
+    sets = SetController()
+    result = sets.calculate(0, "a,b", "b,c", "")
+    assert "اكتمل الحساب" in controller.translate(result["message"])
+    assert "تنتمي" in controller.translate(result["explanation"])
+
+    missing = sets.calculate(0, "a,,b", "b", "")
+    assert "عنصر مفقود" in controller.translate(missing["message"])
+
+    invalid = sets.calculate(0, "a!", "b", "")
+    assert "غير صالحة" in controller.translate(invalid["message"])
+
+    oversized = sets.calculate(4, "a,b,c,d,e,f,g,h,i", "", "")
+    assert "مجموعة الأجزاء" in controller.translate(oversized["message"])
+
+    power = sets.calculate(4, "a,b", "", "")
+    assert "تحتوي مجموعة الأجزاء" in controller.translate(power["explanation"])
