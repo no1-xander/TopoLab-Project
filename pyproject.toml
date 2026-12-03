@@ -66,6 +66,8 @@ files = [
     "topolab/languages/french/terms.json",
     "topolab/languages/arabic/pages.json",
     "topolab/languages/arabic/terms.json",
+    "assets/fonts/ReadexPro[HEXP,wght].ttf",
+    "assets/fonts/OFL-ReadexPro.txt",
     "assets/icons/home.svg",
     "assets/icons/network.svg",
     "assets/icons/layers.svg",
