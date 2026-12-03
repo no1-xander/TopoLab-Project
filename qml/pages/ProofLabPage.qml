@@ -100,16 +100,22 @@ Item {
                     ColumnLayout {
                         width: parent.width; spacing: 10
                         Text {
+                            LayoutMirroring.enabled: false
                             text: languageController.translate(exerciseController.currentExercise.sheet) + " · " + languageController.translate("EXERCISE") + " " + exerciseController.currentExercise.number
+                            horizontalAlignment: languageController.isRtl && languageController.hasArabicText(text) ? Text.AlignRight : Text.AlignLeft
                             color: Palette.cyan; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold
                         }
                         Text {
+                            LayoutMirroring.enabled: false
                             text: languageController.languageCode && languageController.translate(exerciseController.currentExercise.title)
+                            horizontalAlignment: languageController.isRtl && languageController.hasArabicText(text) ? Text.AlignRight : Text.AlignLeft
                             color: Palette.textPrimary; font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont; font.pixelSize: Palette.scaled(23, appearanceController.uiScale * languageController.fontScale)
                             wrapMode: Text.WordWrap; Layout.fillWidth: true
                         }
                         Text {
+                            LayoutMirroring.enabled: false
                             text: languageController.languageCode && languageController.translate(exerciseController.currentExercise.topic)
+                            horizontalAlignment: languageController.isRtl && languageController.hasArabicText(text) ? Text.AlignRight : Text.AlignLeft
                             color: Palette.textSecondary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap; Layout.fillWidth: true
                         }
                         Rectangle {
@@ -117,8 +123,10 @@ Item {
                             implicitHeight: statement.implicitHeight + 22
                             Text {
                                 id: statement
+                                LayoutMirroring.enabled: false
                                 anchors.fill: parent; anchors.margins: 11
                                 text: languageController.languageCode && languageController.translate(exerciseController.currentExercise.statement)
+                                horizontalAlignment: languageController.isRtl && languageController.hasArabicText(text) ? Text.AlignRight : Text.AlignLeft
                                 color: Palette.textPrimary; font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap
                             }
                         }
@@ -130,9 +138,9 @@ Item {
                                 Column {
                                     id: partContent
                                     anchors.fill: parent; anchors.margins: 10; spacing: 6
-                                    Text { text: languageController.isolateLtr(String(index + 1) + ".") + " " + languageController.translate(modelData); color: Palette.textPrimary; font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap; width: parent.width }
+                                    Text { LayoutMirroring.enabled: false; text: languageController.isolateLtr(String(index + 1) + ".") + " " + languageController.translate(modelData); horizontalAlignment: languageController.isRtl && languageController.hasArabicText(text) ? Text.AlignRight : Text.AlignLeft; color: Palette.textPrimary; font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap; width: parent.width }
                                     Text { text: languageController.languageCode && languageController.translate("SOLUTION EXPLANATION"); color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold }
-                                    Text { text: languageController.languageCode && languageController.translate((exerciseController.currentExercise.solutions || [])[index] || ""); color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap; width: parent.width }
+                                    Text { LayoutMirroring.enabled: false; text: languageController.languageCode && languageController.translate((exerciseController.currentExercise.solutions || [])[index] || ""); horizontalAlignment: languageController.isRtl && languageController.hasArabicText(text) ? Text.AlignRight : Text.AlignLeft; color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap; width: parent.width }
                                     Text { text: languageController.languageCode && languageController.translate("YOUR PROOF DRAFT · SAVED LOCALLY"); color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold }
                                     TextArea {
                                         id: proofDraft
@@ -173,10 +181,11 @@ Item {
                                     currentIndex: exerciseController.currentPartIndex
                                     onActivated: { exerciseController.setCurrentPart(currentIndex); root.resetQuiz() }
                                 }
-                                Text { text: languageController.languageCode && languageController.translate(exerciseController.currentQuiz.question || ""); color: Palette.textPrimary; font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold; wrapMode: Text.WordWrap; Layout.fillWidth: true }
+                                Text { LayoutMirroring.enabled: false; text: languageController.languageCode && languageController.translate(exerciseController.currentQuiz.question || ""); horizontalAlignment: languageController.isRtl && languageController.hasArabicText(text) ? Text.AlignRight : Text.AlignLeft; color: Palette.textPrimary; font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold; wrapMode: Text.WordWrap; Layout.fillWidth: true }
                                 Repeater {
                                     model: exerciseController.currentQuiz.options || []
                                     delegate: HoverButton {
+                                        LayoutMirroring.enabled: languageController.isRtl && languageController.hasArabicText(text)
                                         Layout.fillWidth: true
                                         text: ["A. ", "B. ", "C. ", "D. "][index] + languageController.translate(modelData)
                                         enabled: !root.quizRevealed
@@ -190,7 +199,9 @@ Item {
                                 }
                                 Text {
                                     visible: root.quizRevealed
+                                    LayoutMirroring.enabled: false
                                     text: languageController.translate(exerciseController.feedback)
+                                    horizontalAlignment: languageController.isRtl && languageController.hasArabicText(text) ? Text.AlignRight : Text.AlignLeft
                                     color: exerciseController.feedback.startsWith("Correct.") ? Palette.success : Palette.danger
                                     font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap; Layout.fillWidth: true
                                 }
