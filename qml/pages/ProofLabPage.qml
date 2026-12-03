@@ -135,9 +135,19 @@ Item {
                                     Text { text: languageController.languageCode && languageController.translate((exerciseController.currentExercise.solutions || [])[index] || ""); color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap; width: parent.width }
                                     Text { text: languageController.languageCode && languageController.translate("YOUR PROOF DRAFT · SAVED LOCALLY"); color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold }
                                     TextArea {
-            LayoutMirroring.enabled: false
+                                        id: proofDraft
+                                        LayoutMirroring.enabled: false
                                         horizontalAlignment: languageController.isRtl ? TextEdit.AlignRight : TextEdit.AlignLeft
-                                        width: parent.width; height: 78
+                                        width: parent.width; height: 92
+                                        padding: 10
+                                        color: Palette.textPrimary
+                                        selectionColor: Palette.cyan
+                                        background: Rectangle {
+                                            color: Palette.sidebar
+                                            radius: 8
+                                            border.color: proofDraft.activeFocus ? Palette.cyan : Palette.border
+                                            border.width: proofDraft.activeFocus ? 1.5 : 1
+                                        }
                                         text: exerciseController.draftFor(exerciseController.currentExercise.id, index)
                                         placeholderText: languageController.translate("Write your proof or reasoning here…")
                                         wrapMode: TextEdit.Wrap
