@@ -12,7 +12,7 @@ Rectangle {
     property color accent: Palette.cyan
 
     Layout.fillWidth: true
-    Layout.preferredHeight: 128
+    Layout.preferredHeight: Math.max(128, metricContent.implicitHeight + 30)
     radius: 16
     color: Palette.panel
     border.width: 1
@@ -29,6 +29,7 @@ Rectangle {
     }
 
     ColumnLayout {
+        id: metricContent
         anchors.fill: parent
         anchors.leftMargin: 18
         anchors.rightMargin: 16
@@ -40,6 +41,8 @@ Rectangle {
             Layout.fillWidth: true
             Text {
                 text: root.eyebrow.toUpperCase()
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
                 color: Palette.textSecondary
                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
@@ -61,6 +64,8 @@ Rectangle {
             font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
             font.pixelSize: Palette.scaled(28, appearanceController.uiScale * languageController.fontScale)
             font.weight: Font.Medium
+            wrapMode: Text.WordWrap
+            Layout.fillWidth: true
         }
 
         Text {
