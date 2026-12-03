@@ -23,10 +23,13 @@ def test_qml_theme_is_shared_and_appearance_toggle_is_exposed():
     root = Path(__file__).resolve().parents[1]
     theme = (root / "qml" / "theme" / "Theme.qml").read_text(encoding="utf-8")
     main = (root / "qml" / "Main.qml").read_text(encoding="utf-8")
+    manifest = (root / "pyproject.toml").read_text(encoding="utf-8")
 
     assert "singleton Theme 1.0 Theme.qml" in (root / "qml" / "theme" / "qmldir").read_text(encoding="utf-8")
     assert 'canvas: light ? "#F8EFE7"' in theme
     assert "function setLightMode(enabled)" in theme
+    assert '"qml/theme/Theme.qml"' in manifest
+    assert '"qml/theme/qmldir"' in manifest
     assert "Theme.setLightMode(appearanceController.isLight)" in main
     assert "appearanceController.setLightMode(!appearanceController.isLight)" in main
 
