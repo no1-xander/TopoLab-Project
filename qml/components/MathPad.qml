@@ -83,7 +83,7 @@ Item {
             Text {
                 text: languageController.languageCode && languageController.translate("MATHPAD")
                 color: Palette.textPrimary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.Bold
                 font.letterSpacing: 1.2
@@ -126,7 +126,7 @@ Item {
                         color: root.selectedCategory === modelData
                                ? Palette.parchment
                                : Palette.textSecondary
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                         horizontalAlignment: Text.AlignHCenter
@@ -199,7 +199,7 @@ Item {
                   ? "Select an input field to use MathPad."
                   : "Choose a symbol to insert it at the cursor.")
             color: Palette.textSecondary
-            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
             font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
             wrapMode: Text.WordWrap
         }
