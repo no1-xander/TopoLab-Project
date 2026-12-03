@@ -76,7 +76,7 @@ class LanguageController(QObject):
         value = str(source or "")
         if self._language != "ar" or not value:
             return value
-        return "\\u2066" + value + "\\u2069"
+        return "\u2066" + value + "\u2069"
 
     @Slot(str, str, result=str)
     def term(self, category: str, key: str) -> str:
