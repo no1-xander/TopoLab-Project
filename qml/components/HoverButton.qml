@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
+import "../theme" as Theme
 
 Button {
     id: root
@@ -16,7 +17,7 @@ Button {
 
     contentItem: Text {
         text: root.text
-        color: root.enabled ? Palette.textPrimary : Palette.textSecondary
+        color: root.enabled ? Theme.textPrimary : Theme.textSecondary
         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
         font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
         font.weight: Font.DemiBold
@@ -29,16 +30,16 @@ Button {
 
     background: Rectangle {
         radius: 9
-        color: !root.enabled ? Palette.panel
-             : root.down ? Palette.terracotta
-             : root.highlighted ? (root.hovered ? Palette.terracottaHover : Palette.terracotta)
-             : root.hovered ? Palette.panelSoft
-             : Palette.panelRaised
+        color: !root.enabled ? Theme.panel
+             : root.down ? Theme.terracotta
+             : root.highlighted ? (root.hovered ? Theme.terracottaHover : Theme.terracotta)
+             : root.hovered ? Theme.panelSoft
+             : Theme.panelRaised
         border.width: root.activeFocus || root.hovered ? 1.4 : 1
-        border.color: root.activeFocus ? Palette.cyan
-                    : root.highlighted || root.down ? Palette.terracottaBright
-                    : root.hovered ? Palette.terracottaBright
-                    : Palette.border
+        border.color: root.activeFocus ? Theme.cyan
+                    : root.highlighted || root.down ? Theme.terracottaBright
+                    : root.hovered ? Theme.terracottaBright
+                    : Theme.border
         Behavior on color { ColorAnimation { duration: 125 } }
         Behavior on border.color { ColorAnimation { duration: 125 } }
         Behavior on border.width { NumberAnimation { duration: 100 } }
