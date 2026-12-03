@@ -70,6 +70,14 @@ class LanguageController(QObject):
         pattern = re.compile(r"[A-Za-z0-9][A-Za-z0-9_./:+<>=≤≥∈∉⊆⊂∪∩{}(),;|%*^'’−-]*")
         return pattern.sub(lambda match: lri + match.group(0) + pdi, translated)
 
+    @Slot(str, result=str)
+    def isolateLtr(self, source: str) -> str:
+        """Keep a mathematical or technical run left-to-right in Arabic UI text."""
+        value = str(source or "")
+        if self._language != "ar" or not value:
+            return value
+        return "\\u2066" + value + "\\u2069"
+
     @Slot(str, str, result=str)
     def term(self, category: str, key: str) -> str:
         """Return a localized mathematical term without changing notation."""
