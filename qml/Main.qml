@@ -332,9 +332,8 @@ ApplicationWindow {
                             Layout.preferredWidth: 174
                             Layout.minimumWidth: 154
                             Layout.maximumWidth: 174
-                            Layout.preferredHeight: 40
+                            Layout.preferredHeight: Math.max(40, appInfoContent.implicitHeight + 18)
                             Layout.minimumHeight: 40
-                            Layout.maximumHeight: 40
                             onClicked: appInfoDialog.open()
                             background: Rectangle {
                                 radius: Palette.radiusMedium
@@ -344,14 +343,29 @@ ApplicationWindow {
                                 Behavior on color { ColorAnimation { duration: 140 } }
                             }
                             contentItem: RowLayout {
-                                spacing: 9
-                                Icon { name: "help-circle"; iconSize: 20; iconOpacity: 0.95 }
+                                id: appInfoContent
+                                anchors.fill: parent
+                                anchors.leftMargin: 10
+                                anchors.rightMargin: 10
+                                spacing: 8
+                                Icon {
+                                    name: "help-circle"
+                                    iconSize: 20
+                                    iconOpacity: 0.95
+                                    Layout.alignment: Qt.AlignVCenter
+                                }
                                 Text {
                                     text: languageController.languageCode && languageController.translate("Application info")
                                     color: Palette.textPrimary
                                     font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                                     font.weight: Font.DemiBold
+                                    horizontalAlignment: Text.AlignHCenter
+                                    verticalAlignment: Text.AlignVCenter
+                                    wrapMode: Text.WordWrap
+                                    elide: Text.ElideNone
+                                    Layout.fillWidth: true
+                                    Layout.fillHeight: true
                                 }
                             }
                         }
