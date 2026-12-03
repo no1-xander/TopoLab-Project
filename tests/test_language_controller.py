@@ -36,6 +36,8 @@ def test_unknown_or_mathematical_input_is_preserved(tmp_path):
 
     assert controller.translate("A ⊆ X") == "A ⊆ X"
     assert controller.isolateLtr("d(x,y)<r") == "\u2066d(x,y)<r\u2069"
+    assert controller.hasArabicText("مجموعة مفتوحة") is True
+    assert controller.hasArabicText("d(x,y)<r") is False
     interval = controller.translate("Consider the intervals (0;1) and [0,1].")
     assert "\u2066(0;1)\u2069" in interval
     assert "\u2066[0,1]\u2069" in interval
