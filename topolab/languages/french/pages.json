@@ -307,7 +307,11 @@
     "SET VISIBILITY": "VISIBILITÉ DES ENSEMBLES",
     "Toggle set outlines": "Afficher ou masquer les contours des ensembles",
     "No non-empty sets to display. The empty set has no elements to draw.": "Aucun ensemble non vide à afficher. L’ensemble vide ne contient aucun élément à représenter.",
-    "Each colored outline wraps only an element that belongs to that set. These badges show membership—not geometric neighborhoods. The empty set is required by every topology but is omitted here because it contains no elements.": "Chaque contour coloré entoure uniquement les éléments appartenant à l’ensemble correspondant. Ces repères indiquent l’appartenance, et non des voisinages géométriques. L’ensemble vide appartient à toute topologie, mais il n’est pas représenté ici puisqu’il ne contient aucun élément."
+    "Each colored outline wraps only an element that belongs to that set. These badges show membership—not geometric neighborhoods. The empty set is required by every topology but is omitted here because it contains no elements.": "Chaque contour coloré entoure uniquement les éléments appartenant à l’ensemble correspondant. Ces repères indiquent l’appartenance, et non des voisinages géométriques. L’ensemble vide appartient à toute topologie, mais il n’est pas représenté ici puisqu’il ne contient aucun élément.",
+    "Appearance": "Apparence",
+    "Switch to light mode": "Passer au mode clair",
+    "Switch to dark mode": "Passer au mode sombre",
+    "Use the light or dark appearance for the workspace.": "Choisissez l’apparence claire ou sombre de l’espace de travail."
   },
   "prefixes": {
     "Line ": "Ligne ",
