@@ -47,7 +47,7 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("01 / UNDERLYING SET")
                         color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
@@ -68,7 +68,7 @@ Item {
                         Layout.fillWidth: true
                         placeholderText: languageController.translate("Example: a, b, c")
                         text: "a, b, c"
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
                         color: Palette.textPrimary
                         selectByMouse: true
@@ -115,7 +115,7 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("02 / TOPOLOGY FAMILY")
                         color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
@@ -147,7 +147,7 @@ Item {
                         text: "∅\n{a}\n{a,b}\nX"
                         placeholderText: "∅\n{a}\n{a,b}\nX"
 
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
                         color: Palette.textPrimary
                         selectByMouse: true
@@ -196,7 +196,7 @@ Item {
                         contentItem: Text {
                             text: parent.text
                             color: Palette.parchment
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.DemiBold
                             horizontalAlignment: Text.AlignHCenter
@@ -220,7 +220,7 @@ Item {
                         color: validationResult.isTopology
                                ? Palette.success
                                : Palette.warning
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                         wrapMode: Text.WordWrap
@@ -251,7 +251,7 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("03 / TOPOLOGICAL OPERATORS")
                         color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
@@ -272,7 +272,7 @@ Item {
                         Layout.fillWidth: true
                         placeholderText: languageController.translate("Example: {b}")
                         text: "{b}"
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
                         color: Palette.textPrimary
                         selectByMouse: true
@@ -313,7 +313,7 @@ Item {
                         contentItem: Text {
                             text: parent.text
                             color: Palette.parchment
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.DemiBold
                             horizontalAlignment: Text.AlignHCenter
@@ -362,7 +362,7 @@ Item {
                         visible: root.analysisResult.ok === true
                         text: languageController.languageCode && languageController.translate("ADDITIONAL PROPERTIES")
                         color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 0.7
@@ -410,7 +410,7 @@ Item {
                                 Text {
                                     text: languageController.languageCode && languageController.translate("OPEN / CLOSED STATUS")
                                     color: Palette.cyan
-                                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                                     font.weight: Font.Bold
                                 }
@@ -420,7 +420,7 @@ Item {
                                           + "     " + languageController.translate("Closed: ") + languageController.translate(root.analysisResult.isClosed ? "Yes" : "No")
                                           + "\n" + languageController.translate("Clopen (both): ") + languageController.translate(root.analysisResult.isClopen ? "Yes" : "No")
                                     color: Palette.textPrimary
-                                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                     font.pixelSize: Palette.resultScaled(14, appearanceController.uiScale * languageController.fontScale)
                                     font.weight: Font.Medium
                                     wrapMode: Text.WordWrap
@@ -448,7 +448,7 @@ Item {
                                     Text {
                                         text: languageController.languageCode && languageController.translate("CLOSED SETS IN τ")
                                         color: Palette.cyan
-                                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                                         font.weight: Font.Bold
                                         font.letterSpacing: 0.5
@@ -459,7 +459,7 @@ Item {
                                     Text {
                                         text: (root.analysisResult.closedSets || []).length + " " + languageController.translate("sets")
                                         color: Palette.textSecondary
-                                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                         font.pixelSize: Palette.resultScaled(10, appearanceController.uiScale * languageController.fontScale)
                                     }
                                 }
@@ -485,18 +485,33 @@ Item {
                                             implicitWidth: setChipText.implicitWidth + 22
                                             implicitHeight: 36
 
-                                            Text {
+                                            RowLayout {
                                                 id: setChipText
                                                 anchors.centerIn: parent
                                                 LayoutMirroring.enabled: false
-                                                horizontalAlignment: Text.AlignHCenter
-                                                text: parent.setLabel === "∅"
-                                                      ? "∅   " + languageController.translate("Empty set")
-                                                      : languageController.isolateLtr(parent.setLabel)
-                                                color: Palette.textPrimary
-                                                font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
-                                                font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale)
-                                                font.weight: Font.DemiBold
+                                                spacing: 5
+
+                                                Text {
+                                                    visible: parent.parent.setLabel === "∅"
+                                                    text: "∅"
+                                                    color: Palette.cyan
+                                                    font.family: "Segoe UI Symbol"
+                                                    font.pixelSize: Palette.scaled(19, appearanceController.uiScale * languageController.fontScale)
+                                                    font.weight: Font.Black
+                                                    font.bold: true
+                                                    verticalAlignment: Text.AlignVCenter
+                                                }
+
+                                                Text {
+                                                    text: parent.parent.setLabel === "∅"
+                                                          ? languageController.translate("Empty set")
+                                                          : languageController.isolateLtr(parent.parent.setLabel)
+                                                    color: Palette.textPrimary
+                                                    font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
+                                                    font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale)
+                                                    font.weight: Font.DemiBold
+                                                    verticalAlignment: Text.AlignVCenter
+                                                }
                                             }
                                         }
                                     }
@@ -505,7 +520,7 @@ Item {
                                         visible: (root.analysisResult.closedSets || []).length === 0
                                         text: languageController.languageCode && languageController.translate("No closed sets were returned.")
                                         color: Palette.textSecondary
-                                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                                     }
                                 }
@@ -552,7 +567,7 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("04 / NEIGHBORHOOD LABORATORY")
                         color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
@@ -574,7 +589,7 @@ Item {
                         text: "b"
                         placeholderText: languageController.translate("Example: b")
 
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
                         color: Palette.textPrimary
                         selectByMouse: true
@@ -614,7 +629,7 @@ Item {
                         contentItem: Text {
                             text: parent.text
                             color: Palette.parchment
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
@@ -641,7 +656,7 @@ Item {
                               }).join("\n")
 
                         color: Palette.success
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                         font.pixelSize: Palette.resultScaled(15, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
@@ -671,7 +686,7 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("05 / HAUSDORFF LABORATORY")
                         color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
@@ -709,7 +724,7 @@ Item {
                         contentItem: Text {
                             text: parent.text
                             color: Palette.parchment
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
@@ -739,7 +754,7 @@ Item {
                                ? Palette.success
                                : Palette.warning
 
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
@@ -751,7 +766,7 @@ Item {
                         text: (root.hausdorffResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n")
 
                         color: Palette.warning
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
