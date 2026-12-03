@@ -274,7 +274,9 @@ Item {
                             LayoutMirroring.enabled: false
                             horizontalAlignment: Text.AlignLeft
                             Layout.fillWidth: true
-                            text: modelData
+                            LayoutMirroring.enabled: false
+                            horizontalAlignment: Text.AlignLeft
+                            text: languageController.isolateLtr(modelData)
                             color: Palette.textPrimary
                             font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
                             font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale * languageController.fontScale)
@@ -283,7 +285,7 @@ Item {
                     Text {
                         Layout.fillWidth: true
                         visible: root.metricResult.ok === true
-                        text: root.metricResult.epsilonNetNote || ""
+                        text: languageController.translate(root.metricResult.epsilonNetNote || "")
                         color: Palette.success
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
