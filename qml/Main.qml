@@ -515,6 +515,38 @@ ApplicationWindow {
             }
 
             Text {
+                text: languageController.languageCode && languageController.translate("Appearance")
+                color: Theme.textPrimary
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
+                font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
+                font.weight: Font.DemiBold
+            }
+
+            HoverButton {
+                Layout.fillWidth: true
+                text: languageController.languageCode && languageController.translate(
+                    appearanceController.isLight ? "Switch to dark mode" : "Switch to light mode"
+                )
+                highlighted: appearanceController.isLight
+                onClicked: appearanceController.setLightMode(!appearanceController.isLight)
+            }
+
+            Text {
+                Layout.fillWidth: true
+                text: languageController.languageCode && languageController.translate("Use the light or dark appearance for the workspace.")
+                color: Theme.textSecondary
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
+                font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
+                wrapMode: Text.WordWrap
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                height: 1
+                color: Theme.border
+            }
+
+            Text {
                 text: languageController.languageCode && languageController.translate("Font size")
                 color: Theme.textPrimary
                 font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
