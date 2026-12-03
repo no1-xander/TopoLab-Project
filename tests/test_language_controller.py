@@ -205,7 +205,7 @@ def test_french_translations_cover_every_static_qml_key_and_dynamic_feedback(tmp
         "The power set contains 4 subsets, including ∅ and A (2^2 = 4)."
     )
     assert "Pas tout à fait" in controller.translate("Not quite. The correct answer is: 2")
-    assert "Correct." in controller.translate("Correct. Well done.")
+    assert "Bonne réponse." in controller.translate("Correct. Well done.")
 
 
 def test_action_controls_wrap_labels_without_eliding_them():
