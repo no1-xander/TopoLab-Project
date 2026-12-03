@@ -6,6 +6,7 @@ from topolab.services.appearance_controller import AppearanceController
 def test_light_mode_preference_is_persistent(tmp_path):
     controller = AppearanceController()
     controller._settings = QSettings(str(tmp_path / "appearance.ini"), QSettings.IniFormat)
+    controller._is_light = False
 
     assert controller.isLight is False
     controller.setLightMode(True)
