@@ -24,8 +24,10 @@ Item {
         return languageController.translate(r.message)
             + "\n\n" + languageController.translate("Open sets: ") + languageController.isolateLtr((r.openSets || []).join(", "))
             + "\n" + languageController.translate("Closed sets: ") + languageController.isolateLtr((r.closedSets || []).join(", "))
-            + "\nint(A) = " + r.interior + "\ncl(A) = " + r.closure
-            + "\n∂A = " + r.boundary + "\nA′ = " + r.accumulationPoints
+            + "\n" + languageController.isolateLtr("int(A) = " + r.interior)
+            + "\n" + languageController.isolateLtr("cl(A) = " + r.closure)
+            + "\n" + languageController.isolateLtr("∂A = " + r.boundary)
+            + "\n" + languageController.isolateLtr("A′ = " + r.accumulationPoints)
             + "\n" + languageController.translate("Isolated points: ") + languageController.isolateLtr(r.isolatedPoints)
             + "\n" + languageController.translate("Hausdorff: ") + languageController.translate(r.hausdorff ? "Yes" : "No")
     }
