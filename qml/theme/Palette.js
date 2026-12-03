@@ -23,7 +23,7 @@ var success = "#82C6A2"
 var warning = "#E1B16D"
 var danger = "#E18B7B"
 
-// Windows includes Segoe UI and Georgia. These are used for interface text;
+// English uses Plus Jakarta Sans and Newsreader; Arabic uses bundled Readex Pro.
 // equations are rendered separately with Matplotlib's bundled STIX math fonts.
 var uiFont = "Plus Jakarta Sans"
 var displayFont = "Newsreader"
