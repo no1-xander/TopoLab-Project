@@ -15,6 +15,27 @@ ApplicationWindow {
     minimumHeight: 700
     title: languageController.languageCode && languageController.translate("TopoLab — Interactive Topology Laboratory")
     color: Theme.canvas
+
+    // Give native Qt Quick Controls the same palette as custom QML components.
+    // Without this, ComboBox, TextArea, dialogs, and menus can fall back to
+    // the platform's stark black/white defaults.
+    palette.window: Theme.canvas
+    palette.windowText: Theme.textPrimary
+    palette.base: Theme.panel
+    palette.alternateBase: Theme.panelRaised
+    palette.text: Theme.textPrimary
+    palette.button: Theme.panelRaised
+    palette.buttonText: Theme.textPrimary
+    palette.brightText: Theme.textPrimary
+    palette.highlight: Theme.cyan
+    palette.highlightedText: Theme.textDark
+    palette.placeholderText: Theme.textSecondary
+    palette.toolTipBase: Theme.panelRaised
+    palette.toolTipText: Theme.textPrimary
+    palette.mid: Theme.border
+    palette.dark: Theme.sidebar
+    palette.light: Theme.panelSoft
+
     property string creatorName: languageController.isRtl ? "صلاح الدين بورقبة" : "Salah Eddine Bouragba"
     property string appDescription: languageController.languageCode && languageController.translate("An interactive laboratory for learning and exploring topology.")
     property real uiScale: appearanceController.uiScale
