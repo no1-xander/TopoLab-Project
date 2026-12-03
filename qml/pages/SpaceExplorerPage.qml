@@ -66,7 +66,7 @@ Item {
                         id: universeInput
 
                         Layout.fillWidth: true
-                        placeholderText: "Example: a, b, c"
+                        placeholderText: languageController.translate("Example: a, b, c")
                         text: "a, b, c"
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
@@ -270,7 +270,7 @@ Item {
                         id: subsetInput
 
                         Layout.fillWidth: true
-                        placeholderText: "Example: {b}"
+                        placeholderText: languageController.translate("Example: {b}")
                         text: "{b}"
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
@@ -572,7 +572,7 @@ Item {
                         Layout.fillWidth: true
 
                         text: "b"
-                        placeholderText: "Example: b"
+                        placeholderText: languageController.translate("Example: b")
 
                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                         font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
