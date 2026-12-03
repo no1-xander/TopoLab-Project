@@ -44,7 +44,7 @@ Rectangle {
                 wrapMode: Text.WordWrap
                 Layout.fillWidth: true
                 color: Palette.textSecondary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 font.letterSpacing: 1.1
                 font.weight: Font.DemiBold
@@ -53,7 +53,7 @@ Rectangle {
             Text {
                 text: root.glyph
                 color: root.accent
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(19, appearanceController.uiScale * languageController.fontScale)
             }
         }
@@ -61,7 +61,7 @@ Rectangle {
         Text {
             text: root.value
             color: Palette.textPrimary
-            font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+            font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
             font.pixelSize: Palette.scaled(28, appearanceController.uiScale * languageController.fontScale)
             font.weight: Font.Medium
             wrapMode: Text.WordWrap
@@ -71,7 +71,7 @@ Rectangle {
         Text {
             text: root.detail
             color: Palette.textSecondary
-            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
             font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale)
             wrapMode: Text.WordWrap
             Layout.fillWidth: true
