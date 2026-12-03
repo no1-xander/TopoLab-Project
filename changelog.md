@@ -8,6 +8,7 @@
 - Added French translations for every static QML translation key, including the topology-map legend and empty-state guidance, plus French dynamic translations for line-numbered metric errors, Set Toolkit validation, and quiz feedback.
 - Applied the bundled Readex Pro font consistently to Arabic UI text throughout the QML interface and Qt application fallback.
 - Added regression tests for French static-key coverage, dynamic feedback, wrapped/centered action controls, and the two-column theory layout.
+- Fixed the QML singleton import form for the shared appearance theme: import the directory without a namespace alias so `Theme.*` resolves to the singleton type rather than an empty namespace; added a regression assertion.
 
 ### Remaining localization work
 - The French exercise-bank statements, subquestions, solution explanations, quiz prompts/options, and Complete Spaces theory lessons are not yet fully translated. They must be translated and covered by dedicated tests before the French localization can be considered complete or v1.0.0 can move to release verification.
