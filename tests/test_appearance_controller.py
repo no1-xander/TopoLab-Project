@@ -34,6 +34,8 @@ def test_qml_theme_is_shared_and_appearance_toggle_is_exposed():
     assert "function setLightMode(enabled)" in theme
     assert '"qml/theme/Theme.qml"' in manifest
     assert '"qml/theme/qmldir"' in manifest
+    assert 'import "theme"' in main
+    assert 'import "theme" as Theme' not in main
     assert "Theme.setLightMode(appearanceController.isLight)" in main
     assert "appearanceController.setLightMode(!appearanceController.isLight)" in main
     for native_role in ("palette.window:", "palette.base:", "palette.text:", "palette.button:", "palette.buttonText:", "palette.highlight:"):
