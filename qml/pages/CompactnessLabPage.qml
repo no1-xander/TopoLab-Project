@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
+import "../theme" as Theme
 import "../components"
 
 Item {
@@ -51,8 +52,8 @@ Item {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 11
-                    Text { text: languageController.languageCode && languageController.translate("01 / DEFINE THE TOPOLOGICAL SPACE"); color: Palette.cyan; font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold; font.letterSpacing: 1.1 }
-                    Text { text: languageController.languageCode && languageController.translate("Underlying set X"); color: Palette.textPrimary; font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold }
+                    Text { text: languageController.languageCode && languageController.translate("01 / DEFINE THE TOPOLOGICAL SPACE"); color: Theme.cyan; font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold; font.letterSpacing: 1.1 }
+                    Text { text: languageController.languageCode && languageController.translate("Underlying set X"); color: Theme.textPrimary; font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold }
                     TextField {
             LayoutMirroring.enabled: false
             horizontalAlignment: TextInput.AlignLeft
@@ -67,7 +68,7 @@ Item {
                             root.fipResult = ({})
                         }
                     }
-                    Text { text: languageController.languageCode && languageController.translate("Topology τ — enter one open set per line. Use ∅ for the empty set and X for the whole space."); color: Palette.textSecondary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap; Layout.fillWidth: true }
+                    Text { text: languageController.languageCode && languageController.translate("Topology τ — enter one open set per line. Use ∅ for the empty set and X for the whole space."); color: Theme.textSecondary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap; Layout.fillWidth: true }
                     TextArea {
             LayoutMirroring.enabled: false
             horizontalAlignment: TextEdit.AlignLeft
@@ -76,9 +77,9 @@ Item {
                         Layout.preferredHeight: 145
                         text: "∅\n{a}\n{b}\nX"
                         selectByMouse: true
-                        color: Palette.textPrimary
+                        color: Theme.textPrimary
                         font.family: "Consolas"
-                        background: Rectangle { color: Palette.sidebar; radius: 9; border.color: topologyField.activeFocus ? Palette.cyan : Palette.border; border.width: 1 }
+                        background: Rectangle { color: Theme.sidebar; radius: 9; border.color: topologyField.activeFocus ? Theme.cyan : Theme.border; border.width: 1 }
                         onTextChanged: {
                             root.spaceResult = ({})
                             root.subsetResult = ({})
@@ -106,9 +107,9 @@ Item {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 9
-                    Text { text: languageController.languageCode && languageController.translate("02 / SPACE CLASSIFICATION"); color: Palette.cyan; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold; font.letterSpacing: 1.1 }
-                    Text { Layout.fillWidth: true; text: languageController.translate(root.spaceResult.message || "Analyze a valid finite topology to see the result."); color: root.spaceResult.ok ? Palette.success : Palette.textSecondary; font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
-                    Text { Layout.fillWidth: true; visible: root.spaceResult.ok === false; text: (root.spaceResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n"); color: Palette.warning; font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
+                    Text { text: languageController.languageCode && languageController.translate("02 / SPACE CLASSIFICATION"); color: Theme.cyan; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold; font.letterSpacing: 1.1 }
+                    Text { Layout.fillWidth: true; text: languageController.translate(root.spaceResult.message || "Analyze a valid finite topology to see the result."); color: root.spaceResult.ok ? Theme.success : Theme.textSecondary; font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
+                    Text { Layout.fillWidth: true; visible: root.spaceResult.ok === false; text: (root.spaceResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n"); color: Theme.warning; font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
                     GridLayout {
                         Layout.fillWidth: true
                         columns: width > 600 ? 3 : 1
@@ -124,19 +125,19 @@ Item {
                                 Layout.fillWidth: true
                                 implicitHeight: 58
                                 radius: 9
-                                color: Palette.sidebar
-                                border.color: Palette.border
+                                color: Theme.sidebar
+                                border.color: Theme.border
                                 Column {
                                     anchors.fill: parent
                                     anchors.margins: 9
                                     spacing: 4
-                                    Text { text: modelData.label; color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale) }
-                                    Text { text: root.spaceResult.ok ? languageController.translate(root.spaceResult[modelData.key] ? "YES" : "NO") : "—"; color: root.spaceResult.ok ? (root.spaceResult[modelData.key] ? Palette.success : Palette.warning) : Palette.textSecondary; font.pixelSize: Palette.resultScaled(15, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold }
+                                    Text { text: modelData.label; color: Theme.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale) }
+                                    Text { text: root.spaceResult.ok ? languageController.translate(root.spaceResult[modelData.key] ? "YES" : "NO") : "—"; color: root.spaceResult.ok ? (root.spaceResult[modelData.key] ? Theme.success : Theme.warning) : Theme.textSecondary; font.pixelSize: Palette.resultScaled(15, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold }
                                 }
                             }
                         }
                     }
-                    Text { Layout.fillWidth: true; visible: root.spaceResult.ok === true; text: languageController.translate(root.spaceResult.scopeNote || ""); color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
+                    Text { Layout.fillWidth: true; visible: root.spaceResult.ok === true; text: languageController.translate(root.spaceResult.scopeNote || ""); color: Theme.textSecondary; font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
                 }
             }
 
@@ -146,13 +147,13 @@ Item {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 10
-                    Text { text: languageController.languageCode && languageController.translate("03 / SUBSPACE COMPACTNESS"); color: Palette.cyan; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold; font.letterSpacing: 1.1 }
-                    Text { text: languageController.languageCode && languageController.translate("Subset A"); color: Palette.textPrimary; font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale) }
+                    Text { text: languageController.languageCode && languageController.translate("03 / SUBSPACE COMPACTNESS"); color: Theme.cyan; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold; font.letterSpacing: 1.1 }
+                    Text { text: languageController.languageCode && languageController.translate("Subset A"); color: Theme.textPrimary; font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale) }
                     TextField { id: subsetField; Layout.fillWidth: true; text: "{a}"; placeholderText: "{a, b}"; selectByMouse: true; onTextChanged: root.subsetResult = ({}) }
                     HoverButton { text: languageController.languageCode && languageController.translate("Analyze induced subspace"); highlighted: true; onClicked: root.analyzeSubset() }
-                    Text { Layout.fillWidth: true; text: languageController.translate(root.subsetResult.message || "Enter A ⊆ X and analyze its induced topology."); color: root.subsetResult.ok ? Palette.success : Palette.textSecondary; font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
-                    Text { Layout.fillWidth: true; visible: root.subsetResult.ok === false; text: (root.subsetResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n"); color: Palette.warning; font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
-                    Text { visible: root.subsetResult.ok === true; text: languageController.languageCode && languageController.translate("Induced topology τ_A"); color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold }
+                    Text { Layout.fillWidth: true; text: languageController.translate(root.subsetResult.message || "Enter A ⊆ X and analyze its induced topology."); color: root.subsetResult.ok ? Theme.success : Theme.textSecondary; font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
+                    Text { Layout.fillWidth: true; visible: root.subsetResult.ok === false; text: (root.subsetResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n"); color: Theme.warning; font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
+                    Text { visible: root.subsetResult.ok === true; text: languageController.languageCode && languageController.translate("Induced topology τ_A"); color: Theme.textSecondary; font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold }
                     Repeater {
                         model: root.subsetResult.inducedTopology || []
                         delegate: Text {
@@ -160,15 +161,15 @@ Item {
                             LayoutMirroring.enabled: false
                             horizontalAlignment: Text.AlignLeft
                             text: modelData
-                            color: modelData === "∅" ? Palette.cyan : Palette.textPrimary
+                            color: modelData === "∅" ? Theme.cyan : Theme.textPrimary
                             font.family: modelData === "∅" ? "Segoe UI Symbol" : (languageController.isRtl ? "Readex Pro" : Palette.displayFont)
                             font.pixelSize: Palette.resultScaled(modelData === "∅" ? 22 : 16, appearanceController.uiScale * languageController.fontScale)
                             font.weight: modelData === "∅" ? Font.Black : Font.Normal
                             font.bold: modelData === "∅"
                         }
                     }
-                    Text { Layout.fillWidth: true; visible: root.subsetResult.ok === true; text: languageController.translate("Closed in X: ") + languageController.translate(root.subsetResult.isClosed ? "YES" : "NO") + "     " + languageController.translate("Compact as a subspace: ") + languageController.translate(root.subsetResult.isCompact ? "YES" : "NO"); color: Palette.textPrimary; font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale) }
-                    Text { Layout.fillWidth: true; visible: root.subsetResult.ok === true; text: languageController.translate("Compact-subset-is-closed theorem applies: ") + languageController.translate(root.subsetResult.compactClosedTheoremApplies ? "YES (ambient X is Hausdorff)" : "NO (ambient X is not Hausdorff)"); color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
+                    Text { Layout.fillWidth: true; visible: root.subsetResult.ok === true; text: languageController.translate("Closed in X: ") + languageController.translate(root.subsetResult.isClosed ? "YES" : "NO") + "     " + languageController.translate("Compact as a subspace: ") + languageController.translate(root.subsetResult.isCompact ? "YES" : "NO"); color: Theme.textPrimary; font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale) }
+                    Text { Layout.fillWidth: true; visible: root.subsetResult.ok === true; text: languageController.translate("Compact-subset-is-closed theorem applies: ") + languageController.translate(root.subsetResult.compactClosedTheoremApplies ? "YES (ambient X is Hausdorff)" : "NO (ambient X is not Hausdorff)"); color: Theme.textSecondary; font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
                 }
             }
 
@@ -178,8 +179,8 @@ Item {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 10
-                    Text { text: languageController.languageCode && languageController.translate("04 / FINITE-INTERSECTION PROPERTY"); color: Palette.cyan; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold; font.letterSpacing: 1.1 }
-                    Text { text: languageController.languageCode && languageController.translate("Enter a finite family of closed subsets, one per line."); color: Palette.textSecondary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
+                    Text { text: languageController.languageCode && languageController.translate("04 / FINITE-INTERSECTION PROPERTY"); color: Theme.cyan; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold; font.letterSpacing: 1.1 }
+                    Text { text: languageController.languageCode && languageController.translate("Enter a finite family of closed subsets, one per line."); color: Theme.textSecondary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
                     TextArea {
             LayoutMirroring.enabled: false
             horizontalAlignment: TextEdit.AlignLeft
@@ -189,22 +190,22 @@ Item {
                         text: "{a}\n{a, b}"
                         selectByMouse: true
                         onTextChanged: root.fipResult = ({})
-                        color: Palette.textPrimary
+                        color: Theme.textPrimary
                         font.family: "Consolas"
-                        background: Rectangle { color: Palette.sidebar; radius: 9; border.color: familyField.activeFocus ? Palette.cyan : Palette.border; border.width: 1 }
+                        background: Rectangle { color: Theme.sidebar; radius: 9; border.color: familyField.activeFocus ? Theme.cyan : Theme.border; border.width: 1 }
                     }
                     HoverButton { text: languageController.languageCode && languageController.translate("Check FIP"); highlighted: true; onClicked: root.analyzeFIP() }
-                    Text { Layout.fillWidth: true; text: languageController.translate(root.fipResult.message || "The checker verifies closedness and all nonempty finite intersections in your entered family."); color: root.fipResult.ok ? (root.fipResult.hasFIP ? Palette.success : Palette.warning) : Palette.textSecondary; font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
-                    Text { Layout.fillWidth: true; visible: root.fipResult.ok === true; text: languageController.translate("Total intersection: ") + languageController.isolateLtr(root.fipResult.totalIntersection) + "     " + languageController.translate("Nonempty: ") + languageController.translate(root.fipResult.totalIntersectionNonempty ? "YES" : "NO") + "     " + languageController.translate("Checks: ") + root.fipResult.finiteIntersectionChecks; color: Palette.textPrimary; font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
-                    Text { Layout.fillWidth: true; visible: root.fipResult.ok === false || (root.fipResult.errors || []).length > 0; text: (root.fipResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n"); color: Palette.warning; font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
-                    Text { Layout.fillWidth: true; visible: root.fipResult.ok === true; text: languageController.translate(root.fipResult.scopeNote || ""); color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
+                    Text { Layout.fillWidth: true; text: languageController.translate(root.fipResult.message || "The checker verifies closedness and all nonempty finite intersections in your entered family."); color: root.fipResult.ok ? (root.fipResult.hasFIP ? Theme.success : Theme.warning) : Theme.textSecondary; font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
+                    Text { Layout.fillWidth: true; visible: root.fipResult.ok === true; text: languageController.translate("Total intersection: ") + languageController.isolateLtr(root.fipResult.totalIntersection) + "     " + languageController.translate("Nonempty: ") + languageController.translate(root.fipResult.totalIntersectionNonempty ? "YES" : "NO") + "     " + languageController.translate("Checks: ") + root.fipResult.finiteIntersectionChecks; color: Theme.textPrimary; font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
+                    Text { Layout.fillWidth: true; visible: root.fipResult.ok === false || (root.fipResult.errors || []).length > 0; text: (root.fipResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n"); color: Theme.warning; font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
+                    Text { Layout.fillWidth: true; visible: root.fipResult.ok === true; text: languageController.translate(root.fipResult.scopeNote || ""); color: Theme.textSecondary; font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
                 }
             }
 
             Text {
                 Layout.fillWidth: true
                 text: languageController.languageCode && languageController.translate("Mathematical scope: this page computes explicit finite examples. General results such as Heine–Borel, Heine–Cantor, and compactness of arbitrary infinite spaces belong to the proof library and cannot be established by finite enumeration.")
-                color: Palette.textSecondary
+                color: Theme.textSecondary
                 font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                 wrapMode: Text.WordWrap
             }
