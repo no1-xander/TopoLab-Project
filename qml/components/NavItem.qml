@@ -24,9 +24,9 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: Palette.radiusMedium
-        color: root.active ? Theme.selectedSurface : (mouseArea.containsMouse && root.enabled ? Theme.hoverSurface : "transparent")
+        color: root.active ? Theme.sidebarSelected : (mouseArea.containsMouse && root.enabled ? Theme.sidebarHover : "transparent")
         border.width: root.active || (mouseArea.containsMouse && root.enabled) || root.activeFocus ? 1 : 0
-        border.color: root.activeFocus ? Theme.cyan : root.active ? Theme.selectedBorder : (mouseArea.containsMouse ? Theme.terracottaBright : "transparent")
+        border.color: root.activeFocus ? Theme.cyan : root.active ? Theme.sidebarBorder : (mouseArea.containsMouse ? Theme.terracottaBright : "transparent")
         scale: mouseArea.pressed ? 0.985 : 1.0
 
         Rectangle {
@@ -58,7 +58,7 @@ Item {
             Text {
                 Layout.fillWidth: true
                 text: root.label
-                color: root.active ? Theme.textPrimary : Theme.textSecondary
+                color: root.active ? Theme.sidebarText : Theme.sidebarMuted
                 font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale)
                 font.weight: root.active ? Font.DemiBold : Font.Medium
