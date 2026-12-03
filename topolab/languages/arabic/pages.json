@@ -1019,7 +1019,7 @@
     "cl(X\\A)=cl(A)": "cl(X\\A)=cl(A)",
     "int(A)=X\\cl(A)": "int(A)=X\\cl(A)",
     "cl(A)=A\\A′": "cl(A)=A\\A′",
-    "cl(A)=A∪A′ and ∂A=cl(A)\\int(A)": "cl(A)=A∪A′ و∂A=cl(A)\\int(A)",
+    "cl(A)=A∪A′ and ∂A=cl(A)\\int(A)": "cl(A)=A∪A′ و ∂A=cl(A)\\int(A)",
     "cl(A)=A′ only": "cl(A)=A′ فقط",
     "∂A=X\\A": "∂A=X\\A",
     "{1,2,3} minus {2}": "{1,2,3}\\{2}",
