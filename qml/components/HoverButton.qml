@@ -8,20 +8,21 @@ Button {
 
     hoverEnabled: true
     activeFocusOnTab: true
-    implicitHeight: 42
-    padding: 14
+    implicitHeight: Math.max(42, contentItem.implicitHeight + topPadding + bottomPadding)
+    padding: 10
     spacing: 8
     opacity: enabled ? 1.0 : 0.52
 
     contentItem: Text {
         text: root.text
         color: root.enabled ? Palette.textPrimary : Palette.textSecondary
-        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
         font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
         font.weight: Font.DemiBold
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
-        elide: Text.ElideRight
+        wrapMode: Text.WordWrap
+        elide: Text.ElideNone
     }
 
     background: Rectangle {
