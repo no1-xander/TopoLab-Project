@@ -19,6 +19,8 @@ ApplicationWindow {
     property string appDescription: languageController.languageCode && languageController.translate("An interactive laboratory for learning and exploring topology.")
     property real uiScale: appearanceController.uiScale
 
+    Component.onCompleted: Theme.setLightMode(appearanceController.isLight)
+
     property int activePage: 0
     property var backHistory: []
     property var forwardHistory: []
@@ -667,6 +669,11 @@ ApplicationWindow {
         target: navigationController
         function onBackRequested() { window.goBack() }
         function onForwardRequested() { window.goForward() }
+    }
+
+    Connections {
+        target: appearanceController
+        function onThemeChanged() { Theme.setLightMode(appearanceController.isLight) }
     }
 
     Dialog {
