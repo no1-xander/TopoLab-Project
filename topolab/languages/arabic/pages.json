@@ -1207,7 +1207,9 @@
     "Two sets are equal when they have exactly the same elements.": "تتساوى مجموعتان إذا وفقط إذا كان لهما العناصر نفسها تمامًا.",
     "This operation is not implemented.": "هذه العملية غير منفذة.",
     "The set whose complement is requested must be a subset of the universe.": "يجب أن تكون المجموعة المطلوب إيجاد متممتها مجموعة جزئية من المجموعة الكلية.",
-    "τ, e.g. ∅;X;a;d;a,d": "τ، مثلًا: ∅;X;a;d;a,d"
+    "τ, e.g. ∅;X;a;d;a,d": "τ، مثلًا: ∅;X;a;d;a,d",
+    "Check the elements of X. An element is missing.": "تحقّق من عناصر X؛ يوجد عنصر مفقود.",
+    "Check the subset notation. An element is missing.": "تحقّق من كتابة المجموعة الجزئية؛ يوجد عنصر مفقود."
   },
   "prefixes": {
     "Line ": "السطر ",
@@ -1242,6 +1244,7 @@
     "Every distance must be a finite, nonnegative real number; invalid entries: ": "يجب أن تكون كل مسافة عددًا حقيقيًا منتهيًا وغير سالب؛ المدخلات غير الصالحة: ",
     "M1 fails for ": "لا تتحقق M1 عند ",
     "M2 fails for ": "لا تتحقق M2 عند ",
-    "M3 fails for ": "لا تتحقق M3 عند "
+    "M3 fails for ": "لا تتحقق M3 عند ",
+    "These elements are outside X: ": "هذه العناصر تقع خارج X: "
   }
 }
