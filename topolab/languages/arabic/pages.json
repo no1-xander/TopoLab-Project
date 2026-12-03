@@ -1209,7 +1209,11 @@
     "The set whose complement is requested must be a subset of the universe.": "يجب أن تكون المجموعة المطلوب إيجاد متممتها مجموعة جزئية من المجموعة الكلية.",
     "τ, e.g. ∅;X;a;d;a,d": "τ، مثلًا: ∅;X;a;d;a,d",
     "Check the elements of X. An element is missing.": "تحقّق من عناصر X؛ يوجد عنصر مفقود.",
-    "Check the subset notation. An element is missing.": "تحقّق من كتابة المجموعة الجزئية؛ يوجد عنصر مفقود."
+    "Check the subset notation. An element is missing.": "تحقّق من كتابة المجموعة الجزئية؛ يوجد عنصر مفقود.",
+    "Appearance": "المظهر",
+    "Switch to light mode": "التبديل إلى الوضع الفاتح",
+    "Switch to dark mode": "التبديل إلى الوضع الداكن",
+    "Use the light or dark appearance for the workspace.": "اختر المظهر الفاتح أو الداكن لمساحة العمل."
   },
   "prefixes": {
     "Line ": "السطر ",
