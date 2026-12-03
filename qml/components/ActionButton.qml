@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
+import "../theme" as Theme
 import "."
 
 Item {
@@ -39,10 +40,10 @@ Item {
         anchors.fill: parent
         radius: Palette.radiusMedium
         color: root.primary
-               ? (mouseArea.pressed ? Palette.terracotta : mouseArea.containsMouse ? Palette.terracottaHover : Palette.terracottaBright)
-               : (mouseArea.containsMouse ? Palette.panelRaised : Palette.panel)
+               ? (mouseArea.pressed ? Theme.terracotta : mouseArea.containsMouse ? Theme.terracottaHover : Theme.terracottaBright)
+               : (mouseArea.containsMouse ? Theme.panelRaised : Theme.panel)
         border.width: root.activeFocus ? 2 : root.primary ? 0 : 1
-        border.color: root.activeFocus ? Palette.cyan : root.primary ? "transparent" : (mouseArea.containsMouse ? Palette.terracottaBright : Palette.border)
+        border.color: root.activeFocus ? Theme.cyan : root.primary ? "transparent" : (mouseArea.containsMouse ? Theme.terracottaBright : Theme.border)
         scale: mouseArea.pressed ? 0.985 : 1.0
 
         RowLayout {
@@ -60,7 +61,7 @@ Item {
 
             Text {
                 text: languageController.languageCode && languageController.translate(root.label)
-                color: Palette.textPrimary
+                color: Theme.textPrimary
                 font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(root.compact ? 13 : 14, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.DemiBold
