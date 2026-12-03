@@ -200,7 +200,7 @@
     "Analyze induced subspace": "حلّل الفضاء الجزئي المستحث",
     "Induced topology τ_A": "الطوبولوجيا المستحثة τ_A",
     "Closed in X: ": "مغلقة في X: ",
-    "Compact-subset-is-closed theorem applies: ": "تنطبق مبرهنة المجموعة المتراصة المغلقة: ",
+    "Compact-subset-is-closed theorem applies: ": "تنطبق مبرهنة المجموعة الجزئية المتراصة مغلقة: ",
     "04 / FINITE-INTERSECTION PROPERTY": "04 / خاصية التقاطع المنتهي",
     "Enter a finite family of closed subsets, one per line.": "أدخل عائلة منتهية من المجموعات المغلقة، مجموعة في كل سطر.",
     "Check FIP": "تحقّق من خاصية التقاطع المنتهي",
@@ -729,7 +729,18 @@
     "{p},{q}": "{p} و{q}",
     "Only Y": "Y فقط",
     "All subsets": "جميع المجموعات الجزئية",
-    "Only {p}": "{p} فقط"
+    "Only {p}": "{p} فقط",
+    "Closed: ": "مغلق: ",
+    "Clopen (both): ": "مفتوح ومغلق معًا: ",
+    "sets": "مجموعات",
+    "Empty set": "المجموعة الخالية",
+    "YES": "نعم",
+    "NO": "لا",
+    "Compact as a subspace: ": "متراص بوصفه فضاءً جزئيًا: ",
+    "Nonempty: ": "غير خالٍ: ",
+    "Checks: ": "عدد الاختبارات: ",
+    "YES (ambient X is Hausdorff)": "نعم (الفضاء المحيط X من نوع هاوسدورف)",
+    "NO (ambient X is not Hausdorff)": "لا (الفضاء المحيط X ليس من نوع هاوسدورف)"
   },
   "prefixes": {
     "Line ": "السطر ",
