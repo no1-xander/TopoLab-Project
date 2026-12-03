@@ -56,8 +56,19 @@ class LanguageController(QObject):
             return source
         ui = self._pages.get("ui", {})
         prefixes = self._pages.get("prefixes", {})
-        line_error = re.fullmatch(r"Line (\d+): (.*)", source) if self._language == "ar" else None
-        if line_error:
+        line_error = re.fullmatch(r"Line (\d+): (.*)", source) if self._language in {"ar", "fr"} else None
+        if line_error and self._language == "fr":
+            detail = line_error.group(2)
+            translated_detail = str(ui.get(detail, detail))
+            if translated_detail == detail:
+                repeated = re.fullmatch(r"distance d\((.*), (.*)\) is repeated\.", detail)
+                outside = re.fullmatch(r"(.+) does not belong to X\.", detail)
+                if repeated:
+                    translated_detail = "La distance d(" + repeated.group(1) + ", " + repeated.group(2) + ") est répétée."
+                elif outside:
+                    translated_detail = outside.group(1) + " n’appartient pas à X."
+            translated = "Ligne " + line_error.group(1) + " : " + translated_detail
+        elif line_error:
             detail = line_error.group(2)
             translated_detail = str(ui.get(detail, detail))
             if translated_detail == detail:
