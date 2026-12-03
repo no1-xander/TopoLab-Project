@@ -201,7 +201,7 @@ Item {
                             Text {
                                 id: statusLabel
                                 anchors.centerIn: parent
-                                text: root.resultData.ok ? "CALCULATED" : "READY"
+                                text: languageController.translate(root.resultData.ok ? "CALCULATED" : "READY")
                                 color: root.resultData.ok ? Palette.success : Palette.textSecondary
                                 font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                                 font.pixelSize: Palette.resultScaled(9, appearanceController.uiScale * languageController.fontScale)
