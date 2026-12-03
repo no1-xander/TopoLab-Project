@@ -70,7 +70,7 @@ Item {
                         Layout.fillWidth: true; Layout.fillHeight: true; clip: true
                         model: exerciseController.exercises
                         delegate: ItemDelegate {
-                            width: ListView.view.width; height: 66
+                            width: ListView.view.width; height: Math.max(66, exerciseLabelColumn.implicitHeight + 18)
                             hoverEnabled: true
                             highlighted: modelData.id === exerciseController.currentExercise.id
                             background: Rectangle {
@@ -82,6 +82,7 @@ Item {
                             }
                             onClicked: { exerciseController.selectExercise(modelData.id); root.resetQuiz() }
                             contentItem: Column {
+                                id: exerciseLabelColumn
                                 spacing: 3
                                 Text { text: languageController.translate(modelData.sheet) + " · " + languageController.translate("EXERCISE") + " " + modelData.number; color: Palette.cyan; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold }
                                 Text { text: languageController.languageCode && languageController.translate(modelData.title); color: Palette.textPrimary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap }
