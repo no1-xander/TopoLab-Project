@@ -4,7 +4,7 @@
 
 This register separates mathematical material already present in the repository, finite computational implementations, and theorem explanations or infinite-space demonstrations still required. A finite checker is not a substitute for a proof of a theorem about arbitrary spaces.
 
-**Engine audit:** see [docs/engine_audit.md](engine_audit.md) for the 2026-11-30 implementation, mathematical-correctness, verification, and QML-integration review. Release 0.19.0 adds the Compactness Controller and Chapter 3 Compactness Laboratory; all finite checkers remain explicitly distinguished from general proofs.
+**Engine audit:** see [docs/engine_audit.md](engine_audit.md) for the historical 2026-11-30 implementation, mathematical-correctness, verification, and QML-integration review. That snapshot covered v0.19.0. Current development is v0.24.0 and includes the separate Sheet N3 Complete Spaces material; all finite checkers remain explicitly distinguished from general proofs.
 
 ## Status key
 
