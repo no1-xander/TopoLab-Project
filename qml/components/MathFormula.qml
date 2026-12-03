@@ -40,7 +40,7 @@ Item {
         horizontalAlignment: Text.AlignLeft
         text: languageController.translate("Formula could not be rendered")
         color: Palette.warning
-        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
     }
 }
