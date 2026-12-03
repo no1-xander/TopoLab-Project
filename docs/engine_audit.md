@@ -136,7 +136,7 @@ The current exercise bank contains **32 numbered exercises** (the historical aud
 | Chapter 3, §3.7 Exercises 1–10 | 10 | 10 exercise entries; individual part counts are stored in the bank |
 | **Total** | **32** | **73 quiz entries** |
 
-Automated tests check all 32 exercise entries, the sheet filters, and the presence of a solution and keyed quiz for every stored exercise part. The 0.24.0 baseline recorded 345 passing tests before the current Arabic-localization regression tests were added. The exercise bank's explanations are study material; the application does not formally verify free-form student proofs.
+Automated tests check all 32 exercise entries, the sheet filters, and the presence of a solution and keyed quiz for every stored exercise part. The 0.24.0 baseline recorded 348 passing tests; the v1.0.0 release-preparation branch adds four localization regression tests and passes 352. The exercise bank's explanations are study material; the application does not formally verify free-form student proofs.
 
 The supplied N1 and N2 PDFs are the source for their respective exercise entries. Sheet N3 was transcribed from the instructor-provided photograph; the Chapter 2 and Chapter 3 exercise material is taken from the supplied chapter PDFs.
 
