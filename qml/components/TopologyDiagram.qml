@@ -418,7 +418,8 @@ Item {
                                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                                     verticalAlignment: Text.AlignVCenter
-                                    elide: Text.ElideRight
+                                    wrapMode: Text.WordWrap
+                                    elide: Text.ElideNone
                                 }
                             }
                         }
