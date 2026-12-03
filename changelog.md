@@ -6,6 +6,8 @@
 - Completed Arabic localization for the visible exercise/quiz content and Complete Spaces theory view, including source labels, assumptions, proof strategies, proof steps, and conclusions.
 - Routed remaining QML status labels and example placeholders through the language controller; localized Set Toolkit explanations and dynamic validation messages.
 - Added regression checks for Arabic coverage of static QML translation keys, displayed exercise/quiz content, all Complete Spaces theory lessons, and dynamic line-numbered errors.
+- Fixed a singleton-tuple data bug in the open-unit-interval completeness proof so its single assumption remains one item instead of being split into characters.
+- Removed an accidental tracked diff-summary artifact and reconciled historical audit counts with the current 32-exercise / 73-quiz repository state.
 - Added Arabic translations for the topology map title, legends, empty-state message, set-layer labels, and explanatory notes.
 - Added Arabic translations for exercise titles, topics, statements, and subquestions across N1–N3 and the Chapter 2–3 exercise sets; translated all 73 quiz prompts and explanations, the prose answer choices, and all exercise-bank solution explanations.
 - Added Arabic translations for common mathematical validation, metric-input, topology, set-operation, map/function, MathPad, set-result, formula-fallback, and quiz-feedback messages.
