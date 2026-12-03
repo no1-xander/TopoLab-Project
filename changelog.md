@@ -3,7 +3,7 @@
 ### Improved
 - Centered shared action-button content and the main-window Application info action, enlarged shared interface icons slightly, and removed right-edge text ellipses from navigation, action controls, the application header, and topology-map labels.
 - Reworked the Exercise & Quiz mode selector into a wrapping flow so longer labels stay inside their buttons; Complete Spaces theory lessons now use a responsive two-column grid on wider windows and one column on narrow windows.
-- Added a persistent light/dark appearance setting and a shared reactive QML theme. Light mode uses the approved warm-parchment canvas **#F8EFE7**, with surfaces, text, borders, and status colors adapted to the established terracotta/espresso/cyan identity.
+- Added a persistent light/dark appearance setting and a shared reactive QML theme. Light mode uses the approved warm-parchment canvas **#F8EFE7**, with softer beige surfaces rather than near-white cards. Native Qt controls now inherit the same text, input, selection, and button palette instead of falling back to stark platform black/white. Diagram surfaces and their text now adapt correctly in dark mode as well.
 - Allowed action buttons, navigation entries, metric cards, exercise-index rows, and topology-map toggles to grow with wrapped text so larger text settings do not clip longer labels.
 - Added French translations for every static QML translation key, including the topology-map legend and empty-state guidance, plus French dynamic translations for line-numbered metric errors, Set Toolkit validation, and quiz feedback.
 - Applied the bundled Readex Pro font consistently to Arabic UI text throughout the QML interface and Qt application fallback.
