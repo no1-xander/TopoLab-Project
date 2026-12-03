@@ -70,7 +70,7 @@ class LanguageController(QObject):
         pattern = re.compile(r"(?:[\(\[][^(\)\[\]\n]{1,100}[\)\]]|\{[^{}\n]{1,100}\}|[A-Za-z0-9α-ωΑ-Ωℝℕℤℚℂ∅∂ΣΠτ∈∉⊆⊂∪∩∀∃∑∏∫∞√≤≥≠≈→↦×][A-Za-z0-9α-ωΑ-Ωℝℕℤℚℂ∅∂ΣΠτ∈∉⊆⊂∪∩∀∃∑∏∫∞√≤≥≠≈→↦×_./:+<>=()\[\]{},;|%*^'’′₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹− -]*)")
         def isolate(match: re.Match[str]) -> str:
             fragment = match.group(0)
-            core = fragment.rstrip(" \\t.,;:!?،؛")
+            core = fragment.rstrip(" \t.,;:!?،؛")
             if not core:
                 return fragment
             return lri + core + pdi + fragment[len(core):]
