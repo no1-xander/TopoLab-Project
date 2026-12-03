@@ -193,11 +193,11 @@ Item {
 
         Text {
             Layout.fillWidth: true
-            text: root.targetField === null
+            text: languageController.translate(root.targetField === null
                   ? "Select an input field to use MathPad."
-                  : "Choose a symbol to insert it at the cursor."
+                  : "Choose a symbol to insert it at the cursor.")
             color: Palette.textSecondary
-            font.family: Palette.uiFont
+            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
             font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
             wrapMode: Text.WordWrap
         }
