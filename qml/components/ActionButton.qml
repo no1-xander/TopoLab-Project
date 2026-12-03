@@ -29,7 +29,7 @@ Item {
     property int minimumButtonWidth: compact ? 88 : 112
     property int maximumButtonWidth: compact ? 260 : 320
     implicitWidth: Math.max(minimumButtonWidth, Math.min(maximumButtonWidth, buttonContent.implicitWidth + horizontalPadding * 2))
-    implicitHeight: compact ? 40 : 48
+    implicitHeight: Math.max(compact ? 40 : 48, buttonContent.implicitHeight + 16)
     Layout.minimumWidth: minimumButtonWidth
     Layout.maximumWidth: maximumButtonWidth
     opacity: enabled ? 1.0 : 0.48
@@ -45,27 +45,30 @@ Item {
         border.color: root.activeFocus ? Palette.cyan : root.primary ? "transparent" : (mouseArea.containsMouse ? Palette.terracottaBright : Palette.border)
         scale: mouseArea.pressed ? 0.985 : 1.0
 
-        Row {
+        RowLayout {
             id: buttonContent
             anchors.centerIn: parent
+            width: Math.min(parent.width - root.horizontalPadding * 2, root.maximumButtonWidth - root.horizontalPadding * 2)
             spacing: 9
 
             Icon {
                 name: root.iconName
-                iconSize: root.compact ? 14 : 17
+                iconSize: root.compact ? 17 : 20
                 visible: root.iconName.length > 0
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Qt.AlignVCenter
             }
 
             Text {
                 text: languageController.languageCode && languageController.translate(root.label)
                 color: Palette.textPrimary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(root.compact ? 13 : 14, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.DemiBold
-                width: Math.min(implicitWidth, root.maximumButtonWidth - root.horizontalPadding * 2 - (root.iconName.length > 0 ? 26 : 0))
-                elide: Text.ElideRight
-                anchors.verticalCenter: parent.verticalCenter
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignVCenter
             }
         }
 
