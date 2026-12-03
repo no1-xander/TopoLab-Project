@@ -29,10 +29,10 @@ Item {
     function readableDescription(source) {
         var value = String(source || "").trim()
         if (value === "∅" || value === "{}" || value.length === 0)
-            return "The empty set — it contains no elements."
+            return languageController.translate("The empty set — it contains no elements.")
         if (value.startsWith("{") && value.endsWith("}"))
             value = value.slice(1, -1).trim()
-        return "Elements: " + value
+        return languageController.translate("Elements: ") + languageController.isolateLtr(value)
     }
 
     implicitHeight: content.implicitHeight + 24
@@ -54,10 +54,10 @@ Item {
 
         Text {
             Layout.fillWidth: true
-            text: root.label
+            text: languageController.translate(root.label)
             color: root.accent
             font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-            font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+            font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
             font.weight: Font.Bold
             font.letterSpacing: 0.5
         }
@@ -66,7 +66,7 @@ Item {
             Layout.fillWidth: true
             Layout.preferredHeight: 46
             expression: root.formulaForSet(root.value)
-            pointSize: Palette.scaled(21, appearanceController.uiScale)
+            pointSize: Palette.scaled(21, appearanceController.uiScale * languageController.fontScale)
             formulaColor: Palette.textPrimary
         }
 
@@ -76,7 +76,7 @@ Item {
                   + (root.explanation.length ? "  " + root.explanation : "")
             color: Palette.textSecondary
             font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
-            font.pixelSize: Palette.resultScaled(14, appearanceController.uiScale)
+            font.pixelSize: Palette.resultScaled(14, appearanceController.uiScale * languageController.fontScale)
             font.weight: Font.Medium
             wrapMode: Text.WordWrap
         }
