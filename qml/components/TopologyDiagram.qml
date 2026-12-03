@@ -378,7 +378,7 @@ Item {
                                 required property int index
                                 required property var modelData
                                 width: Math.min(250, visibilityColumn.width - 12)
-                                height: 38
+                                height: Math.max(38, layerLabelText.implicitHeight + 12)
                                 hoverEnabled: true
                                 checked: modelData.visible
                                 spacing: 7
@@ -412,6 +412,7 @@ Item {
                                 }
 
                                 contentItem: Text {
+                                    id: layerLabelText
                                     leftPadding: layerToggle.indicator.width + layerToggle.spacing
                                     text: modelData.label
                                     color: layerToggle.checked ? Palette.textPrimary : Palette.textSecondary
