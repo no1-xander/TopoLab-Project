@@ -8,6 +8,7 @@ Button {
 
     hoverEnabled: true
     activeFocusOnTab: true
+    implicitWidth: Math.min(240, Math.max(88, contentItem.implicitWidth + leftPadding + rightPadding))
     implicitHeight: Math.max(42, contentItem.implicitHeight + topPadding + bottomPadding)
     padding: 10
     spacing: 8
@@ -23,6 +24,7 @@ Button {
         verticalAlignment: Text.AlignVCenter
         wrapMode: Text.WordWrap
         elide: Text.ElideNone
+        minimumPixelSize: font.pixelSize
     }
 
     background: Rectangle {
