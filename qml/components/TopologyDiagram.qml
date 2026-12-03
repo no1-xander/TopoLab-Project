@@ -218,7 +218,7 @@ Item {
                     Text {
                         text: languageController.translate("TOPOLOGY MAP")
                         color: Palette.textPrimary
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 0.8
@@ -226,7 +226,7 @@ Item {
                     Text {
                         text: languageController.translate("Colored outlines show membership in each visible set.")
                         color: Palette.textSecondary
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
@@ -235,7 +235,7 @@ Item {
                 Text {
                     text: root.layerOptions.length + " " + languageController.translate("set layers")
                     color: Palette.textSecondary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 }
             }
@@ -253,7 +253,7 @@ Item {
                     wrapMode: Text.WordWrap
                     text: languageController.translate("Enter a finite underlying set to populate the map.")
                     color: Palette.textSecondary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                 }
                 Canvas {
@@ -320,7 +320,7 @@ Item {
                 Text {
                     text: languageController.translate("Elements of X")
                     color: Palette.textSecondary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 }
                 Item { Layout.fillWidth: true }
@@ -329,7 +329,7 @@ Item {
                           + root.layerOptions.filter(function (layer) { return layer.visible }).length
                           + languageController.translate(" sets shown")
                     color: Palette.textSecondary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 }
             }
@@ -353,7 +353,7 @@ Item {
                         Text {
                             text: languageController.translate("SET VISIBILITY")
                             color: Palette.textPrimary
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.Bold
                             font.letterSpacing: 0.9
@@ -362,7 +362,7 @@ Item {
                         Text {
                             text: languageController.translate("Toggle set outlines")
                             color: Palette.textSecondary
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                         }
                     }
@@ -415,7 +415,7 @@ Item {
                                     leftPadding: layerToggle.indicator.width + layerToggle.spacing
                                     text: modelData.label
                                     color: layerToggle.checked ? Palette.textPrimary : Palette.textSecondary
-                                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                                     verticalAlignment: Text.AlignVCenter
                                     wrapMode: Text.WordWrap
@@ -428,7 +428,7 @@ Item {
                             visible: root.layerOptions.length === 0
                             text: languageController.translate("No non-empty sets to display. The empty set has no elements to draw.")
                             color: Palette.textSecondary
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         }
                     }
@@ -439,7 +439,7 @@ Item {
                 Layout.fillWidth: true
                 text: languageController.translate("Each colored outline wraps only an element that belongs to that set. These badges show membership—not geometric neighborhoods. The empty set is required by every topology but is omitted here because it contains no elements.")
                 color: Palette.textSecondary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 wrapMode: Text.WordWrap
             }
