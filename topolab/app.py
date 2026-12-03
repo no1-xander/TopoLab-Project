@@ -30,6 +30,7 @@ def load_application_fonts() -> None:
         "Newsreader_14pt-Bold.ttf",
         "PlusJakartaSans-Regular.ttf",
         "PlusJakartaSans-Bold.ttf",
+        "ReadexPro[HEXP,wght].ttf",
     ]
     for filename in font_files:
         font_path = FONT_DIRECTORY / filename
