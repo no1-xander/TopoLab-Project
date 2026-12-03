@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
-import "../theme" as Theme
+import "../theme"
 
 // Displays a TeX-style expression as a high-resolution, transparent image.
 // Example: MathFormula { expression: "\\overline{A} = A \\cup A^{\\prime}" }
