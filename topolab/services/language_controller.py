@@ -56,14 +56,14 @@ class LanguageController(QObject):
             return source
         ui = self._pages.get("ui", {})
         prefixes = self._pages.get("prefixes", {})
-        line_error = re.fullmatch(r"Line (\\d+): (.*)", source) if self._language == "ar" else None
+        line_error = re.fullmatch(r"Line (\d+): (.*)", source) if self._language == "ar" else None
         if line_error:
             detail = line_error.group(2)
             translated_detail = str(ui.get(detail, detail))
             if translated_detail == detail:
                 line_messages = (
-                    (r"distance d\\((.*), (.*)\\) is repeated\\.", lambda m: "المسافة d(" + m.group(1) + ", " + m.group(2) + ") مكررة."),
-                    (r"(.+) does not belong to X\\.", lambda m: m.group(1) + " لا ينتمي إلى X."),
+                    (r"distance d\((.*), (.*)\) is repeated\.", lambda m: "المسافة d(" + m.group(1) + ", " + m.group(2) + ") مكررة."),
+                    (r"(.+) does not belong to X\.", lambda m: m.group(1) + " لا ينتمي إلى X."),
                 )
                 for pattern, formatter in line_messages:
                     match = re.fullmatch(pattern, detail)
