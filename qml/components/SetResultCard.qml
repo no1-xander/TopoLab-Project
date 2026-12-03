@@ -60,7 +60,7 @@ Item {
             Layout.fillWidth: true
             text: languageController.translate(root.label)
             color: root.accent
-            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
             font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
             font.weight: Font.Bold
             font.letterSpacing: 0.5
@@ -94,7 +94,7 @@ Item {
             text: root.readableDescription(root.value)
                   + (root.explanation.length ? "  " + root.explanation : "")
             color: Palette.textSecondary
-            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
             font.pixelSize: Palette.resultScaled(14, appearanceController.uiScale * languageController.fontScale)
             font.weight: Font.Medium
             wrapMode: Text.WordWrap
