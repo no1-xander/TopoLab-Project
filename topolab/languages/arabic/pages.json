@@ -743,7 +743,8 @@
     "NO (ambient X is not Hausdorff)": "لا (الفضاء المحيط X ليس من نوع هاوسدورف)",
     "Formula could not be rendered": "تعذّر عرض الصيغة الرياضية",
     "CALCULATED": "تم الحساب",
-    "READY": "جاهز"
+    "READY": "جاهز",
+    "Consider the intervals (0;1) and [0,1].": "اعتبر الفترتين (0;1) و[0,1]."
   },
   "prefixes": {
     "Line ": "السطر ",
