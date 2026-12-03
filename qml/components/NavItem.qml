@@ -17,7 +17,7 @@ Item {
     signal activated()
 
     implicitWidth: 224
-    implicitHeight: 48
+    implicitHeight: Math.max(48, navigationContent.implicitHeight + 14)
     opacity: enabled ? 1.0 : 0.48
 
     Rectangle {
@@ -40,16 +40,17 @@ Item {
         }
 
         RowLayout {
+            id: navigationContent
             anchors.fill: parent
             anchors.leftMargin: 15
             anchors.rightMargin: 12
             spacing: 13
 
             Icon {
-                Layout.preferredWidth: 22
-                Layout.preferredHeight: 22
+                Layout.preferredWidth: 24
+                Layout.preferredHeight: 24
                 name: root.iconName
-                iconSize: 21
+                iconSize: 24
                 iconOpacity: root.active ? 1.0 : 0.72
             }
 
@@ -57,11 +58,12 @@ Item {
                 Layout.fillWidth: true
                 text: root.label
                 color: root.active ? Palette.textPrimary : Palette.textSecondary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale)
                 font.weight: root.active ? Font.DemiBold : Font.Medium
                 verticalAlignment: Text.AlignVCenter
-                elide: Text.ElideRight
+                wrapMode: Text.WordWrap
+                elide: Text.ElideNone
             }
         }
 
