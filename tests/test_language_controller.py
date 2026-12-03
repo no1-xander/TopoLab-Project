@@ -194,7 +194,7 @@ def test_french_translations_cover_every_static_qml_key_and_dynamic_feedback(tmp
     project_root = Path(__file__).resolve().parents[1]
     for qml_file in (project_root / "qml").rglob("*.qml"):
         source = qml_file.read_text(encoding="utf-8")
-        for key in re.findall(r'languageController\\.translate\\(\\s*"([^"]+)"\\s*\\)', source):
+        for key in re.findall(r'languageController\.translate\("([^"]+)"\)', source):
             assert key in ui, f"Missing French QML translation in {qml_file}: {key}"
 
     assert controller.translate("Line 3: distance must be finite.") == "Ligne 3 : La distance doit être finie."
