@@ -761,6 +761,15 @@
     "Closure A  ": "ملاصقة A  ",
     "Boundary A  ": "حدّ A  ",
     "Open τ": "مفتوحة τ",
-    "Closed F": "مغلقة F"
+    "Closed F": "مغلقة F",
+    "The family is a basis. Its generated topology ": "العائلة أساس، والطوبولوجيا التي تولّدها هي ",
+    "The family is not a basis. Check the covering ": "العائلة ليست أساسًا. تحقّق من شرط التغطية ",
+    "The finite intersections and generated topology ": "التقاطعات المنتهية والطوبولوجيا المولّدة هي ",
+    "The induced topology is {U ∩ A : U is open in X}. ": "الطوبولوجيا المستحثة هي {U ∩ A : U مفتوحة في X}. ",
+    "The power set is limited to ": "مجموعة الأجزاء محدودة بـ ",
+    "The Cartesian product is limited to ": "الجداء الديكارتي محدود بـ ",
+    "The power set contains ": "تحتوي مجموعة الأجزاء على ",
+    "The family is a basis.": "العائلة أساس.",
+    "The family is not a basis.": "العائلة ليست أساسًا."
   }
 }
