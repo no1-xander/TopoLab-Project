@@ -31,7 +31,15 @@ def test_qml_theme_is_shared_and_appearance_toggle_is_exposed():
     assert "appearanceController.setLightMode(!appearanceController.isLight)" in main
 
     qml_files = list((root / "qml").rglob("*.qml"))
+    color_names = (
+        "canvas", "sidebar", "panel", "panelRaised", "panelSoft", "terracotta",
+        "terracottaBright", "terracottaHover", "parchment", "parchmentMuted",
+        "textPrimary", "textSecondary", "textDark", "cyan", "cyanSoft", "border",
+        "success", "warning", "danger",
+    )
     for qml_file in qml_files:
         source = qml_file.read_text(encoding="utf-8")
-        if "Palette.canvas" in source or "Palette.panel" in source:
+        if "Theme." in source:
             assert "as Theme" in source, f"Missing reactive theme import in {qml_file}"
+        for name in color_names:
+            assert f"Palette.{name}" not in source, f"Static palette color remains in {qml_file}: {name}"
