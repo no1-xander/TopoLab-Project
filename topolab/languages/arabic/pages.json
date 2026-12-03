@@ -1206,7 +1206,8 @@
     "The first coordinate comes from A and the second coordinate comes from B; order matters.": "ينتمي الإحداثي الأول إلى A والثاني إلى B؛ والترتيب مهم.",
     "Two sets are equal when they have exactly the same elements.": "تتساوى مجموعتان إذا وفقط إذا كان لهما العناصر نفسها تمامًا.",
     "This operation is not implemented.": "هذه العملية غير منفذة.",
-    "The set whose complement is requested must be a subset of the universe.": "يجب أن تكون المجموعة المطلوب إيجاد متممتها مجموعة جزئية من المجموعة الكلية."
+    "The set whose complement is requested must be a subset of the universe.": "يجب أن تكون المجموعة المطلوب إيجاد متممتها مجموعة جزئية من المجموعة الكلية.",
+    "τ, e.g. ∅;X;a;d;a,d": "τ، مثلًا: ∅;X;a;d;a,d"
   },
   "prefixes": {
     "Line ": "السطر ",
