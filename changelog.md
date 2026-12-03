@@ -4,10 +4,10 @@
 
 ### Improved
 - Added Arabic translations for the topology map title, legends, empty-state message, set-layer labels, and explanatory notes.
-- Added Arabic translations for exercise titles, topics, statements, and subquestions across N1–N3 and the Chapter 2–3 exercise sets; translated solution explanations for the core N1, N2, and N3 exercises.
+- Added Arabic translations for exercise titles, topics, statements, and subquestions across N1–N3 and the Chapter 2–3 exercise sets; translated all 73 quiz prompts and explanations, the prose answer choices, and all exercise-bank solution explanations.
 - Added Arabic translations for common mathematical validation, metric-input, topology, set-operation, map/function, MathPad, set-result, formula-fallback, and quiz-feedback messages.
-- Added Unicode bidirectional isolates for parenthesized and mixed-bracket intervals such as (0;1), [0,1), and (0,1], set-builder expressions, Greek symbols, Latin identifiers, and compact formulas; sentence punctuation stays outside the isolated run.
-- Kept formula rendering, metric expressions, mathematical sets, generated set lists, and mathematical input controls left-to-right instead of mirroring them with the surrounding interface; added explicit LTR isolation for mathematical result strings. Free-writing proof drafts now align to the right in Arabic mode while remaining left-aligned in English/French.
+- Added Unicode bidirectional isolates for parenthesized and mixed-bracket intervals such as (0;1), [0,1), and (0,1], set-builder expressions, Greek symbols, Latin identifiers, and compact formulas; sentence punctuation stays outside the isolated run. Added a script-detection helper for QML text alignment.
+- Kept formula rendering, metric expressions, mathematical sets, generated set lists, and mathematical input controls left-to-right instead of mirroring them with the surrounding interface; added script-aware alignment so formula-only exercise and quiz text stays LTR while Arabic prose aligns RTL. Free-writing proof drafts now align to the right in Arabic mode while remaining left-aligned in English/French.
 - Added a modest Arabic typography scale adjustment, improved page-heading line spacing and hierarchy, and switched the application fallback font to Segoe UI when Arabic is selected.
 - Localized the author credit as صلاح الدين بورقبة in Arabic.
 
