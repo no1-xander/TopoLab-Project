@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
+import "../theme" as Theme
 
 ColumnLayout {
     id: root
@@ -11,7 +12,7 @@ ColumnLayout {
 
     Text {
         text: languageController.languageCode && languageController.translate(root.eyebrow).toUpperCase()
-        color: Palette.cyan
+        color: Theme.cyan
         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
         font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
         font.letterSpacing: languageController.isRtl ? 0 : 1.6
@@ -20,7 +21,7 @@ ColumnLayout {
     }
     Text {
         text: languageController.languageCode && languageController.translate(root.title)
-        color: Palette.textPrimary
+        color: Theme.textPrimary
         font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
         font.pixelSize: Palette.scaled(Palette.titleSize, appearanceController.uiScale * languageController.fontScale)
         font.weight: Font.Medium
@@ -30,7 +31,7 @@ ColumnLayout {
     }
     Text {
         text: languageController.languageCode && languageController.translate(root.description)
-        color: Palette.textSecondary
+        color: Theme.textSecondary
         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
         font.pixelSize: Palette.scaled(Palette.bodyLargeSize, appearanceController.uiScale * languageController.fontScale)
         lineHeight: languageController.isRtl ? 1.34 : 1.18
