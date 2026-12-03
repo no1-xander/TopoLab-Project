@@ -85,6 +85,12 @@ class LanguageController(QObject):
             translated = str(ui.get(source, source))
             if translated == source and self._language == "ar":
                 dynamic_messages = (
+                    (r"(.+): use balanced braces, for example \{a, b\}\.", lambda m: {"Set A": "المجموعة A", "Set B": "المجموعة B", "Universe E": "المجموعة الكلية E"}.get(m.group(1), m.group(1)) + ": استعمل أقواسًا معقوفة متوازنة، مثل {a, b}."),
+                    (r"(.+): an element is missing\.", lambda m: {"Set A": "المجموعة A", "Set B": "المجموعة B", "Universe E": "المجموعة الكلية E"}.get(m.group(1), m.group(1)) + ": يوجد عنصر مفقود."),
+                    (r"(.+): invalid element label (.+)\. Use letters, numbers, or underscores\.", lambda m: {"Set A": "المجموعة A", "Set B": "المجموعة B", "Universe E": "المجموعة الكلية E"}.get(m.group(1), m.group(1)) + ": تسمية العنصر " + m.group(2) + " غير صالحة. استعمل حروفًا أو أرقامًا أو شرطات سفلية."),
+                    (r"(.+): duplicate elements are not allowed\.", lambda m: {"Set A": "المجموعة A", "Set B": "المجموعة B", "Universe E": "المجموعة الكلية E"}.get(m.group(1), m.group(1)) + ": لا يُسمح بالعناصر المكررة."),
+                    (r"The power set is limited to (\d+) elements in this interactive view \(2\^n subsets\)\.", lambda m: "تقتصر مجموعة الأجزاء في هذا العرض التفاعلي على " + m.group(1) + " عناصر (أي 2^n مجموعة جزئية)."),
+                    (r"The power set contains (\d+) subsets, including ∅ and A \(2\^(\d+) = (\d+)\)\.", lambda m: "تحتوي مجموعة الأجزاء على " + m.group(1) + " مجموعة جزئية، بما فيها ∅ وA، لأن 2^" + m.group(2) + " = " + m.group(3) + "."),
                     (r"(.+) contains elements outside X: (.+)\.", lambda m: "تحتوي المجموعة " + m.group(1) + " على عناصر خارج X: " + m.group(2) + "."),
                     (r"Not closed under unions: (.+) ∪ (.+) = (.+), which is missing\.", lambda m: "لا تنغلق العائلة تحت الاتحاد: " + m.group(1) + " ∪ " + m.group(2) + " = " + m.group(3) + "؛ فالمجموعة الناتجة غير موجودة."),
                     (r"Not closed under intersections: (.+) ∩ (.+) = (.+), which is missing\.", lambda m: "لا تنغلق العائلة تحت التقاطع: " + m.group(1) + " ∩ " + m.group(2) + " = " + m.group(3) + "؛ فالمجموعة الناتجة غير موجودة."),
