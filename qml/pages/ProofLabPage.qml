@@ -66,6 +66,7 @@ Item {
             }
         }
         RowLayout {
+            visible: root.mode !== "theory"
             Layout.fillWidth: true
             Layout.fillHeight: true
             spacing: 12
@@ -253,6 +254,7 @@ Item {
                 anchors.margins: 16
                 clip: true
                 contentWidth: availableWidth
+                contentHeight: theoryGrid.implicitHeight + 8
                 GridLayout {
                     id: theoryGrid
                     width: availableWidth
