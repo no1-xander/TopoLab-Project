@@ -178,7 +178,7 @@ Item {
                                 Icon {
                                     anchors.centerIn: parent
                                     name: actionCard.modelData.icon
-                                    iconSize: 23
+                                    iconSize: 25
                                 }
                             }
 
