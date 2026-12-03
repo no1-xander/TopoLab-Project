@@ -205,7 +205,7 @@ Item {
                         Layout.fillWidth: true
                         visible: basisResult.message !== undefined
 
-                        text: basisResult.message || ""
+                        text: languageController.translate(basisResult.message || "")
 
                         color: basisResult.ok === false
                                ? Palette.warning
@@ -272,9 +272,7 @@ Item {
                                  && basisResult.errors
                                  && basisResult.errors.length > 0
 
-                        text: basisResult.errors
-                              ? basisResult.errors.join("\n")
-                              : ""
+                        text: (basisResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n")
 
                         color: Palette.warning
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
@@ -387,7 +385,7 @@ Item {
                         Layout.fillWidth: true
                         visible: subbasisResult.message !== undefined
 
-                        text: subbasisResult.message || ""
+                        text: languageController.translate(subbasisResult.message || "")
 
                         color: subbasisResult.ok === false
                                ? Palette.warning
@@ -501,9 +499,7 @@ Item {
                                  && subbasisResult.errors
                                  && subbasisResult.errors.length > 0
 
-                        text: subbasisResult.errors
-                              ? subbasisResult.errors.join("\n")
-                              : ""
+                        text: (subbasisResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n")
 
                         color: Palette.warning
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
