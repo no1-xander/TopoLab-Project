@@ -15,3 +15,23 @@ def test_light_mode_preference_is_persistent(tmp_path):
     controller.setLightMode(False)
     assert controller.isLight is False
     assert controller._settings.value("appearance/light_mode", type=bool) is False
+
+
+def test_qml_theme_is_shared_and_appearance_toggle_is_exposed():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    theme = (root / "qml" / "theme" / "Theme.qml").read_text(encoding="utf-8")
+    main = (root / "qml" / "Main.qml").read_text(encoding="utf-8")
+
+    assert "singleton Theme 1.0 Theme.qml" in (root / "qml" / "theme" / "qmldir").read_text(encoding="utf-8")
+    assert 'canvas: light ? "#F8EFE7"' in theme
+    assert "function setLightMode(enabled)" in theme
+    assert "Theme.setLightMode(appearanceController.isLight)" in main
+    assert "appearanceController.setLightMode(!appearanceController.isLight)" in main
+
+    qml_files = list((root / "qml").rglob("*.qml"))
+    for qml_file in qml_files:
+        source = qml_file.read_text(encoding="utf-8")
+        if "Palette.canvas" in source or "Palette.panel" in source:
+            assert "as Theme" in source, f"Missing reactive theme import in {qml_file}"
