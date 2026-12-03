@@ -35,6 +35,7 @@ def test_unknown_or_mathematical_input_is_preserved(tmp_path):
     controller.setLanguage("ar")
 
     assert controller.translate("A ⊆ X") == "A ⊆ X"
+    assert controller.isolateLtr("d(x,y)<r") == "\u2066d(x,y)<r\u2069"
     assert controller.translate("user-entered text") == "user-entered text"
 
 
