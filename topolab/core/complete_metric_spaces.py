@@ -141,7 +141,7 @@ _COMPLETE_METRIC_PROOFS = (
         "open_unit_interval_incomplete", "Exercise Sheet N3, Exercise 2",
         "The open interval (0,1) is not complete",
         "The metric subspace ((0,1),|x−y|) is not complete.",
-        ("The metric on (0,1) is induced by the usual metric on ℝ."),
+        ("The metric on (0,1) is induced by the usual metric on ℝ.",),
         "Exhibit a Cauchy sequence whose real limit is not in the subspace.",
         (
             "For n≥1, let xₙ=1/(n+1). Every term belongs to (0,1).",
