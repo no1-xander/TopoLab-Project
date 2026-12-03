@@ -1,3 +1,10 @@
+## Unreleased — Figma-aligned appearance and Theory workspace repair
+
+### Improved
+- Refined the shared light/dark semantic palette using the supplied TopoLab Figma tokens: espresso sidebar `#10100C`, terracotta `#AC4B2D`, hover terracotta `#C45B39`, parchment `#F4E5D7`, and cyan `#15B4D4`.
+- Kept the existing TopoLab workspace structure and navigation intact; the espresso navigation rail remains consistent in both appearances while the workspace surfaces adapt between light and dark.
+- Fixed the Exercise & Quiz layout so the inactive study/quiz row no longer reserves the entire vertical workspace while Theory is selected. Theory now receives the available height, with its lessons arranged in the existing two-column grid and an explicit scroll content height.
+
 ## Unreleased — responsive exercise layouts and French interface coverage
 
 ### Improved
