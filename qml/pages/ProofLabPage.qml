@@ -252,9 +252,11 @@ Item {
                 anchors.fill: parent
                 anchors.margins: 16
                 clip: true
+                contentWidth: availableWidth
                 GridLayout {
-                    width: parent.width
-                    columns: width >= 900 ? 2 : 1
+                    id: theoryGrid
+                    width: availableWidth
+                    columns: 2
                     columnSpacing: 14
                     rowSpacing: 14
                     Text {
@@ -262,11 +264,14 @@ Item {
                         color: Theme.cyan
                         font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
+                        Layout.columnSpan: 2
+                        Layout.fillWidth: true
                     }
                     Text {
                         text: languageController.languageCode && languageController.translate("Core definitions and eight theorem proof walkthroughs for Exercise Sheet N3.")
                         color: Theme.textSecondary
                         wrapMode: Text.WordWrap
+                        Layout.columnSpan: 2
                         Layout.fillWidth: true
                     }
                     Repeater {
