@@ -58,3 +58,80 @@ def test_arabic_mixed_direction_text_isolated_and_font_scale_is_adjusted(tmp_pat
     assert "\u2066" in mixed and "\u2069" in mixed
     assert controller.fontScale == 1.06
     assert controller.translate("A ⊆ X") == "A ⊆ X"
+
+
+
+def test_arabic_translations_cover_visible_exercise_and_quiz_content(tmp_path):
+    import re
+
+    from topolab.data.exercise_bank import get_exercises
+    from topolab.data.quiz_bank import get_quiz
+
+    controller = LanguageController()
+    controller._settings = QSettings(str(tmp_path / "preferences.ini"), QSettings.IniFormat)
+    controller._language = "en"
+    controller._load_language()
+    controller.setLanguage("ar")
+    ui = controller._pages["ui"]
+
+    for exercise in get_exercises():
+        for field in ("title", "topic", "statement"):
+            assert exercise[field] in ui, f"Missing Arabic translation: {exercise[field]}"
+        for field in ("parts", "solutions"):
+            for source in exercise[field]:
+                assert source in ui, f"Missing Arabic translation: {source}"
+
+        for part_index in range(len(exercise["parts"])):
+            quiz = get_quiz(exercise["id"], part_index)
+            assert quiz is not None
+            for field in ("question", "explanation"):
+                assert quiz[field] in ui, f"Missing Arabic translation: {quiz[field]}"
+            for option in quiz["options"]:
+                # Pure mathematical notation and symbolic alternatives remain unchanged.
+                if not re.fullmatch(r"[A-Za-z0-9α-ωΑ-Ωℝℕℤℚℂ∅∂ΣΠτ∈∉⊆⊂∪∩∀∃∑∏∫∞√≤≥≠≈→↦×_./:+<>=()\\[\\]{},;|%*^'’′₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹− -]+", option):
+                    assert option in ui, f"Missing Arabic quiz-option translation: {option}"
+
+
+def test_arabic_translations_cover_complete_metric_theory_view(tmp_path):
+    from topolab.services.exercise_controller import ExerciseController
+
+    controller = LanguageController()
+    controller._settings = QSettings(str(tmp_path / "preferences.ini"), QSettings.IniFormat)
+    controller._language = "en"
+    controller._load_language()
+    controller.setLanguage("ar")
+    ui = controller._pages["ui"]
+
+    lessons = ExerciseController(tmp_path / "progress.json").completeMetricLessons
+    assert len(lessons) == 12
+    for lesson in lessons:
+        for field in ("source", "title", "statement", "strategy", "conclusion"):
+            assert lesson[field] in ui, f"Missing Arabic translation: {lesson[field]}"
+        for field in ("assumptions", "steps"):
+            for source in lesson[field]:
+                assert source in ui, f"Missing Arabic translation: {source}"
+
+
+def test_arabic_translation_covers_static_qml_keys_and_dynamic_line_errors(tmp_path):
+    from pathlib import Path
+
+    controller = LanguageController()
+    controller._settings = QSettings(str(tmp_path / "preferences.ini"), QSettings.IniFormat)
+    controller._language = "en"
+    controller._load_language()
+    controller.setLanguage("ar")
+    ui = controller._pages["ui"]
+
+    project_root = Path(__file__).resolve().parents[1]
+    for qml_file in (project_root / "qml").rglob("*.qml"):
+        source = qml_file.read_text(encoding="utf-8")
+        for key in re.findall(r'languageController\\.translate\\(\\s*"([^"]+)"\\s*\\)', source):
+            assert key in ui, f"Missing Arabic QML translation in {qml_file}: {key}"
+
+    line_error = controller.translate("Line 3: distance must be finite.")
+    assert "السطر" in line_error
+    assert "يجب أن تكون المسافة منتهية." in line_error
+
+    repeated_distance = controller.translate("Line 2: distance d(a, b) is repeated.")
+    assert "السطر" in repeated_distance
+    assert "مكررة." in repeated_distance
