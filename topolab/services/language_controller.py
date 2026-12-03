@@ -67,7 +67,7 @@ class LanguageController(QObject):
         # Unicode LRI/PDI isolate Latin words, identifiers, and compact formula runs
         # inside Arabic paragraphs without changing the underlying mathematical text.
         lri, pdi = "\u2066", "\u2069"
-        pattern = re.compile(r"(?:\([^()\n]{1,100}\)|\[[^\[\]\n]{1,100}\]|\{[^{}\n]{1,100}\}|[A-Za-z0-9α-ωΑ-Ωℝℕℤℚℂ∅∂ΣΠτ∈∉⊆⊂∪∩∀∃∑∏∫∞√≤≥≠≈→↦×][A-Za-z0-9α-ωΑ-Ωℝℕℤℚℂ∅∂ΣΠτ∈∉⊆⊂∪∩∀∃∑∏∫∞√≤≥≠≈→↦×_./:+<>=(),;|%*^'’′₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹− -]*)")
+        pattern = re.compile(r"(?:[\(\[][^(\)\[\]\n]{1,100}[\)\]]|\{[^{}\n]{1,100}\}|[A-Za-z0-9α-ωΑ-Ωℝℕℤℚℂ∅∂ΣΠτ∈∉⊆⊂∪∩∀∃∑∏∫∞√≤≥≠≈→↦×][A-Za-z0-9α-ωΑ-Ωℝℕℤℚℂ∅∂ΣΠτ∈∉⊆⊂∪∩∀∃∑∏∫∞√≤≥≠≈→↦×_./:+<>=()\[\]{},;|%*^'’′₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹− -]*)")
         return pattern.sub(lambda match: lri + match.group(0) + pdi, translated)
 
     @Slot(str, result=str)
