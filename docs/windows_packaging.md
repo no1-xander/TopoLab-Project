@@ -12,4 +12,4 @@ extra_args = --quiet --noinclude-qt-translations --include-data-dir=assets/fonts
 3. Keep the build in standalone mode for the next verification pass.
 4. Run `pyside6-deploy main.py`, then launch the newly generated executable from its `.dist` directory.
 
-The local icon SVGs are loaded at runtime from `assets/icons`; they must be present beside the packaged `qml` directory. Do not reuse the previous 0.19.0 executable as verification for this UI revision.
+The local icon SVGs are loaded at runtime from `assets/icons`; they must be present beside the packaged `qml` directory. Do not reuse an executable from an earlier development version (including 0.24.0) as verification for the current release candidate.
