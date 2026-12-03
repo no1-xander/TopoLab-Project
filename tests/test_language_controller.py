@@ -224,3 +224,21 @@ def test_action_controls_wrap_labels_without_eliding_them():
     assert "elide: Text.ElideNone" in hover
     assert "wrapMode: Text.WordWrap" in navigation
     assert "elide: Text.ElideNone" in navigation
+
+
+
+def test_exercise_toolbar_wraps_and_complete_spaces_uses_two_columns():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    proof_lab = (root / "qml" / "pages" / "ProofLabPage.qml").read_text(encoding="utf-8")
+    main = (root / "qml" / "Main.qml").read_text(encoding="utf-8")
+
+    assert "Flow {" in proof_lab
+    assert "width: Math.min(210, implicitWidth)" in proof_lab
+    assert "GridLayout {" in proof_lab
+    assert "columns: width >= 900 ? 2 : 1" in proof_lab
+    assert "Layout.alignment: Qt.AlignTop" in proof_lab
+    assert "id: appInfoContent" in main
+    assert "horizontalAlignment: Text.AlignHCenter" in main
+    assert "wrapMode: Text.WordWrap" in main
