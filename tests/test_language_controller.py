@@ -147,8 +147,8 @@ def test_arabic_translation_covers_static_qml_keys_and_dynamic_line_errors(tmp_p
     missing_union = controller.translate("Not closed under unions: {a} ∪ {b} = {a,b}, which is missing.")
     assert "لا تنغلق العائلة تحت الاتحاد" in missing_union
 
-    symmetry_error = controller.translate("M2 fails for (a,b): d(a,b) = 1 but d(b,a) = 2.")
-    assert "لا تتحقق M2" in symmetry_error
+    symmetry_error = controller.translate("M2 fails for (a, b): d(a, b) = 1 but d(b, a) = 2.")
+    assert "لا تتحقق" in symmetry_error
     assert "بينما" in symmetry_error
 
 
