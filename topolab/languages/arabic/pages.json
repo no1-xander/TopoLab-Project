@@ -210,7 +210,7 @@
     "Mathematical scope: this page computes explicit finite examples. General results such as Heine–Borel, Heine–Cantor, and compactness of arbitrary infinite spaces belong to the proof library and cannot be established by finite enumeration.": "النطاق الرياضي: تحسب هذه الصفحة أمثلة منتهية صريحة. أما النتائج العامة مثل هاينه–بوريل وهاينه–كانتور وتراص الفضاءات اللانهائية عمومًا فتوجد في مكتبة البراهين ولا يمكن إثباتها بالتعداد المنتهي.",
     "Hausdorff": "هاوسدورف",
     "Open-cover compact": "متراص بتغطية مفتوحة",
-    "Compact (course definition)": "متراص (تعريف المقياس)",
+    "Compact (course definition)": "متراص (وفق تعريف المقرر)",
     "An interactive laboratory for learning and exploring topology.": "مختبر تفاعلي لتعلّم الطوبولوجيا واستكشافها.",
     "A workspace for mathematical exploration": "مساحة مخصصة للاستكشاف الرياضي",
     "Define X and inspect a proposed topology": "عرّف X وافحص طوبولوجيا مقترحة",
