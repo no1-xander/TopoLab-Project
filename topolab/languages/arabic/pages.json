@@ -239,7 +239,7 @@
     "Continue": "متابعة",
     "LABEL": "التسمية",
     "Description": "الوصف",
-    "The empty set — it contains no elements.": "المجموعة الخالية — لا تحتوي على أي عنصر.",
+    "The empty set — it contains no elements.": "المجموعة الخالية — لا تحتوي على أي عناصر.",
     "Elements: ": "العناصر: ",
     "TOPOLAB  ·  VERSION ": "TOPOLAB  ·  الإصدار ",
     "This workspace could not be loaded.": "تعذّر تحميل مساحة العمل هذه.",
@@ -740,7 +740,10 @@
     "Nonempty: ": "غير خالٍ: ",
     "Checks: ": "عدد الاختبارات: ",
     "YES (ambient X is Hausdorff)": "نعم (الفضاء المحيط X من نوع هاوسدورف)",
-    "NO (ambient X is not Hausdorff)": "لا (الفضاء المحيط X ليس من نوع هاوسدورف)"
+    "NO (ambient X is not Hausdorff)": "لا (الفضاء المحيط X ليس من نوع هاوسدورف)",
+    "Formula could not be rendered": "تعذّر عرض الصيغة الرياضية",
+    "CALCULATED": "تم الحساب",
+    "READY": "جاهز"
   },
   "prefixes": {
     "Line ": "السطر ",
