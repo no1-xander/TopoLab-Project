@@ -109,7 +109,7 @@ Item {
                             LayoutMirroring.enabled: false
                             text: languageController.languageCode && languageController.translate(exerciseController.currentExercise.title)
                             horizontalAlignment: languageController.isRtl && languageController.hasArabicText(text) ? Text.AlignRight : Text.AlignLeft
-                            color: Palette.textPrimary; font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont; font.pixelSize: Palette.scaled(23, appearanceController.uiScale * languageController.fontScale)
+                            color: Palette.textPrimary; font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont; font.pixelSize: Palette.scaled(23, appearanceController.uiScale * languageController.fontScale)
                             wrapMode: Text.WordWrap; Layout.fillWidth: true
                         }
                         Text {
@@ -159,7 +159,7 @@ Item {
                                         text: exerciseController.draftFor(exerciseController.currentExercise.id, index)
                                         placeholderText: languageController.translate("Write your proof or reasoning here…")
                                         wrapMode: TextEdit.Wrap
-                                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                         font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                                         onTextChanged: exerciseController.saveDraft(exerciseController.currentExercise.id, index, text)
                                     }
@@ -277,7 +277,7 @@ Item {
                                 Text {
                                     text: languageController.languageCode && languageController.translate(modelData.title)
                                     color: Palette.textPrimary
-                                    font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                                    font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                                     font.pixelSize: Palette.scaled(18, appearanceController.uiScale * languageController.fontScale)
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
