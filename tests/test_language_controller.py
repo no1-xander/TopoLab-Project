@@ -141,6 +141,16 @@ def test_arabic_translation_covers_static_qml_keys_and_dynamic_line_errors(tmp_p
     outside = controller.translate("Line 1: c does not belong to X.")
     assert "لا تنتمي إلى" in outside
 
+    invalid_element = controller.translate("Invalid element: a!")
+    assert "عنصر غير صالح" in invalid_element
+
+    missing_union = controller.translate("Not closed under unions: {a} ∪ {b} = {a,b}, which is missing.")
+    assert "لا تنغلق العائلة تحت الاتحاد" in missing_union
+
+    symmetry_error = controller.translate("M2 fails for (a,b): d(a,b) = 1 but d(b,a) = 2.")
+    assert "لا تتحقق M2" in symmetry_error
+    assert "بينما" in symmetry_error
+
 
 def test_arabic_set_toolkit_feedback_and_dynamic_validation_are_localized(tmp_path):
     from topolab.services.set_controller import SetController
