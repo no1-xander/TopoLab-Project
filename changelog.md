@@ -3,6 +3,9 @@
 ## Unreleased — Arabic localization, mixed-direction math, and exercise coverage
 
 ### Improved
+- Completed Arabic localization for the visible exercise/quiz content and Complete Spaces theory view, including source labels, assumptions, proof strategies, proof steps, and conclusions.
+- Routed remaining QML status labels and example placeholders through the language controller; localized Set Toolkit explanations and dynamic validation messages.
+- Added regression checks for Arabic coverage of static QML translation keys, displayed exercise/quiz content, all Complete Spaces theory lessons, and dynamic line-numbered errors.
 - Added Arabic translations for the topology map title, legends, empty-state message, set-layer labels, and explanatory notes.
 - Added Arabic translations for exercise titles, topics, statements, and subquestions across N1–N3 and the Chapter 2–3 exercise sets; translated all 73 quiz prompts and explanations, the prose answer choices, and all exercise-bank solution explanations.
 - Added Arabic translations for common mathematical validation, metric-input, topology, set-operation, map/function, MathPad, set-result, formula-fallback, and quiz-feedback messages.
@@ -13,7 +16,7 @@
 
 ### Scope and verification notes
 - Mathematical notation and user-entered expressions remain unchanged.
-- Some quiz answer choices and parts of the longer theorem/lesson walkthroughs still need translation entries; unknown source strings intentionally fall back to their original wording.
+- The visible exercise bank, all 73 quiz prompts/options/explanations, and all 12 Complete Spaces theory lessons (four core definitions plus eight proof walkthroughs) now have Arabic entries. General Chapter 1–3 proof-library modules that are not currently surfaced by the QML interface remain outside this localization pass; unknown source strings still fall back to their original wording.
 - The topology diagram's content is not mirrored; only the surrounding interface layout follows RTL.
 - Windows runtime rendering and visual review remain required. CI validates the Python regression suite, not the final QML appearance.
 
