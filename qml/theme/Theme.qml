@@ -18,6 +18,10 @@ QtObject {
     readonly property color terracotta: "#AC4B2D"
     readonly property color terracottaBright: "#AC4B2D"
     readonly property color terracottaHover: "#C45B39"
+    readonly property color terracottaPressed: "#873B25"
+    readonly property color buttonDisabledSurface: light ? "#E8D8CC" : "#3A2922"
+    readonly property color buttonDisabledBorder: light ? "#D7BFAE" : "#5B4035"
+    readonly property color buttonDisabledText: light ? "#A58C7D" : "#92796C"
     readonly property color parchment: "#F4E5D7"
     readonly property color parchmentMuted: light ? "#806655" : "#D9C1B1"
 
