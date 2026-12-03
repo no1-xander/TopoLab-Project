@@ -2,7 +2,11 @@ pragma Singleton
 import QtQuick
 
 QtObject {
-    readonly property bool light: appearanceController.isLight
+    property bool light: false
+
+    function setLightMode(enabled) {
+        light = Boolean(enabled)
+    }
 
     // Warm parchment surfaces preserve TopoLab's academic, terracotta identity.
     readonly property color canvas: light ? "#F8EFE7" : "#2A1712"
