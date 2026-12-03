@@ -143,7 +143,7 @@ ApplicationWindow {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("WORKSPACE")
-                        color: "#8F7567"
+                        color: Theme.textSecondary
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.5
@@ -155,7 +155,7 @@ ApplicationWindow {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("MATHEMATICAL TOOLS")
-                        color: "#8F7567"
+                        color: Theme.textSecondary
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.5
@@ -203,7 +203,7 @@ ApplicationWindow {
                     }
                     Text {
                         text: languageController.languageCode && languageController.translate("TOPOLAB  ·  VERSION ") + Qt.application.version
-                        color: "#80685C"
+                        color: Theme.textSecondary
                         font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                         font.letterSpacing: 0.8
                         Layout.topMargin: 13
@@ -467,7 +467,7 @@ ApplicationWindow {
                         Text { text: "·"; color: Theme.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale) }
                         Text { text: languageController.languageCode && languageController.translate("Local session"); color: Theme.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale) }
                         Item { Layout.fillWidth: true }
-                        Text { text: languageController.languageCode && languageController.translate("COURSE WORKSPACE  /  CHAPTERS 1–3"); color: "#8F7567"; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale); font.letterSpacing: 0.7 }
+                        Text { text: languageController.languageCode && languageController.translate("COURSE WORKSPACE  /  CHAPTERS 1–3"); color: Theme.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale); font.letterSpacing: 0.7 }
                     }
                 }
             }
