@@ -33,17 +33,22 @@ Item {
     implicitHeight: Math.max(compact ? 40 : 48, buttonContent.implicitHeight + 16)
     Layout.minimumWidth: minimumButtonWidth
     Layout.maximumWidth: maximumButtonWidth
-    opacity: enabled ? 1.0 : 0.48
+    opacity: 1.0
 
     Rectangle {
         id: surface
         anchors.fill: parent
         radius: Palette.radiusMedium
-        color: root.primary
-               ? (mouseArea.pressed ? Theme.terracotta : mouseArea.containsMouse ? Theme.terracottaHover : Theme.terracottaBright)
-               : (mouseArea.containsMouse ? Theme.panelRaised : Theme.panel)
+        color: !root.enabled
+               ? Theme.buttonDisabledSurface
+               : root.primary
+                 ? (mouseArea.pressed ? Theme.terracottaPressed : mouseArea.containsMouse ? Theme.terracottaHover : Theme.terracotta)
+                 : (mouseArea.pressed ? Theme.panelSoft : mouseArea.containsMouse ? Theme.panelRaised : Theme.panel)
         border.width: root.activeFocus ? 2 : root.primary ? 0 : 1
-        border.color: root.activeFocus ? Theme.cyan : root.primary ? "transparent" : (mouseArea.containsMouse ? Theme.terracottaBright : Theme.border)
+        border.color: root.activeFocus ? Theme.cyan
+                    : !root.enabled ? Theme.buttonDisabledBorder
+                    : root.primary ? "transparent"
+                    : (mouseArea.containsMouse ? Theme.terracottaBright : Theme.border)
         scale: mouseArea.pressed ? 0.985 : 1.0
 
         RowLayout {
@@ -61,7 +66,7 @@ Item {
 
             Text {
                 text: languageController.languageCode && languageController.translate(root.label)
-                color: Theme.textPrimary
+                color: !root.enabled ? Theme.buttonDisabledText : root.primary ? Theme.parchment : Theme.textPrimary
                 font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(root.compact ? 13 : 14, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.DemiBold
