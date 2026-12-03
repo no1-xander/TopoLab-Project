@@ -22,11 +22,11 @@ Item {
         if (!r) return ""
         if (!r.valid) return languageController.translate(r.message) + "\n" + languageController.translate((r.errors || []).join("\n"))
         return languageController.translate(r.message)
-            + "\n\n" + languageController.translate("Open sets: ") + (r.openSets || []).join(", ")
-            + "\n" + languageController.translate("Closed sets: ") + (r.closedSets || []).join(", ")
+            + "\n\n" + languageController.translate("Open sets: ") + languageController.isolateLtr((r.openSets || []).join(", "))
+            + "\n" + languageController.translate("Closed sets: ") + languageController.isolateLtr((r.closedSets || []).join(", "))
             + "\nint(A) = " + r.interior + "\ncl(A) = " + r.closure
             + "\n∂A = " + r.boundary + "\nA′ = " + r.accumulationPoints
-            + "\n" + languageController.translate("Isolated points: ") + r.isolatedPoints
+            + "\n" + languageController.translate("Isolated points: ") + languageController.isolateLtr(r.isolatedPoints)
             + "\n" + languageController.translate("Hausdorff: ") + languageController.translate(r.hausdorff ? "Yes" : "No")
     }
 
