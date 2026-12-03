@@ -8,6 +8,7 @@ class AppearanceController(QObject):
     """Store and expose the user's interface text scale."""
 
     uiScaleChanged = Signal()
+    themeChanged = Signal()
 
     def __init__(self) -> None:
         super().__init__()
@@ -16,10 +17,24 @@ class AppearanceController(QObject):
             self._settings.value("appearance/text_scale", 1.0, type=float)
         )
         self._ui_scale = min(1.15, max(0.85, self._ui_scale))
+        self._is_light = bool(self._settings.value("appearance/light_mode", False, type=bool))
 
     @Property(float, notify=uiScaleChanged)
     def uiScale(self) -> float:
         return self._ui_scale
+
+    @Property(bool, notify=themeChanged)
+    def isLight(self) -> bool:
+        return self._is_light
+
+    @Slot(bool)
+    def setLightMode(self, enabled: bool) -> None:
+        normalized = bool(enabled)
+        if normalized == self._is_light:
+            return
+        self._is_light = normalized
+        self._settings.setValue("appearance/light_mode", normalized)
+        self.themeChanged.emit()
 
     @Slot(float)
     def setUiScale(self, value: float) -> None:
