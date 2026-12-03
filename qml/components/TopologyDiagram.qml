@@ -245,6 +245,7 @@ Item {
                 Layout.preferredHeight: 330
                 Layout.minimumHeight: 240
                 Text {
+                    z: 1
                     anchors.centerIn: parent
                     visible: root.parseUniverse().length === 0
                     width: parent.width - 40
