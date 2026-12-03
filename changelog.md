@@ -1,5 +1,11 @@
 # TopoLab — Changelog
 
+## Unreleased — Arabic typography, empty-set rendering, and localization
+
+### Improved
+- Bundled the official Readex Pro variable font and its SIL Open Font License; Arabic interface text now uses Readex Pro without requiring a system-wide font installation.
+- Reworked standalone empty-set output into a larger, bold symbol in result cards, MathPad, closed-set chips, and induced-topology results.
+
 ## Unreleased — Arabic localization, mixed-direction math, and exercise coverage
 
 ### Improved
