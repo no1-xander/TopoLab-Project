@@ -125,8 +125,8 @@ ApplicationWindow {
                         }
                         ColumnLayout {
                             spacing: 1
-                            Text { Layout.fillWidth: true; text: "TopoLab"; color: Palette.textPrimary; font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont; font.pixelSize: Palette.scaled(22, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold; font.letterSpacing: 0.2; elide: Text.ElideRight }
-                            Text { Layout.fillWidth: true; text: languageController.languageCode && languageController.translate("INTERACTIVE TOPOLOGY LAB"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(9, appearanceController.uiScale * languageController.fontScale); font.letterSpacing: 0.8; elide: Text.ElideRight }
+                            Text { Layout.fillWidth: true; text: "TopoLab"; color: Palette.textPrimary; font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont; font.pixelSize: Palette.scaled(22, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold; font.letterSpacing: 0.2; wrapMode: Text.WordWrap }
+                            Text { Layout.fillWidth: true; text: languageController.languageCode && languageController.translate("INTERACTIVE TOPOLOGY LAB"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(9, appearanceController.uiScale * languageController.fontScale); font.letterSpacing: 0.8; wrapMode: Text.WordWrap }
                         }
                     }
 
@@ -179,12 +179,13 @@ ApplicationWindow {
 
                     Rectangle {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 76
+                        Layout.preferredHeight: Math.max(76, statusContent.implicitHeight + 22)
                         radius: 12
                         color: "#2B1A14"
                         border.color: Palette.border
                         border.width: 1
                         ColumnLayout {
+                            id: statusContent
                             anchors.fill: parent
                             anchors.margins: 11
                             spacing: 4
@@ -219,11 +220,12 @@ ApplicationWindow {
 
                 Rectangle {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 84
+                    Layout.preferredHeight: Math.max(84, pageHeaderContent.implicitHeight + 24)
                     color: "#2D1913"
                     border.width: 0
 
                     RowLayout {
+                        id: pageHeaderContent
                         anchors.fill: parent
                         layoutDirection: languageController.isRtl ? Qt.RightToLeft : Qt.LeftToRight
                         anchors.leftMargin: window.width < 1180 ? 18 : 27
@@ -241,13 +243,15 @@ ApplicationWindow {
                                 font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                                 font.pixelSize: Palette.scaled(22, appearanceController.uiScale * languageController.fontScale)
                                 font.weight: Font.DemiBold
-                                elide: Text.ElideRight
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
                             }
                             Text {
                                 text: window.pageSubtitles[window.activePage]
                                 color: Palette.textSecondary
                                 font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
-                                elide: Text.ElideRight
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
                             }
                         }
 
@@ -341,7 +345,7 @@ ApplicationWindow {
                             }
                             contentItem: RowLayout {
                                 spacing: 9
-                                Icon { name: "help-circle"; iconSize: 17; iconOpacity: 0.95 }
+                                Icon { name: "help-circle"; iconSize: 20; iconOpacity: 0.95 }
                                 Text {
                                     text: languageController.languageCode && languageController.translate("Application info")
                                     color: Palette.textPrimary
