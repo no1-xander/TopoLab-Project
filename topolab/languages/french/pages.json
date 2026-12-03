@@ -295,7 +295,19 @@
     "Write your proof or reasoning here…": "Rédigez votre démonstration ou votre raisonnement ici…",
     "X, e.g. a,b,c,d": "X, par exemple : a,b,c,d",
     "τ, e.g. ∅;X;a;d;a,d": "τ, par exemple : ∅;X;a;d;a,d",
-    "A, e.g. a,b,c": "A, par exemple : a,b,c"
+    "A, e.g. a,b,c": "A, par exemple : a,b,c",
+    "Formula could not be rendered": "La formule n’a pas pu être affichée.",
+    "TOPOLOGY MAP": "CARTE DE LA TOPOLOGIE",
+    "Colored outlines show membership in each visible set.": "Les contours colorés indiquent l’appartenance à chaque ensemble affiché.",
+    "set layers": "couches d’ensembles",
+    "Enter a finite underlying set to populate the map.": "Saisissez un ensemble sous-jacent fini pour afficher la carte.",
+    "Elements of X": "Éléments de X",
+    " points · ": " points · ",
+    " sets shown": " ensembles affichés",
+    "SET VISIBILITY": "VISIBILITÉ DES ENSEMBLES",
+    "Toggle set outlines": "Afficher ou masquer les contours des ensembles",
+    "No non-empty sets to display. The empty set has no elements to draw.": "Aucun ensemble non vide à afficher. L’ensemble vide ne contient aucun élément à représenter.",
+    "Each colored outline wraps only an element that belongs to that set. These badges show membership—not geometric neighborhoods. The empty set is required by every topology but is omitted here because it contains no elements.": "Chaque contour coloré entoure uniquement les éléments appartenant à l’ensemble correspondant. Ces repères indiquent l’appartenance, et non des voisinages géométriques. L’ensemble vide appartient à toute topologie, mais il n’est pas représenté ici puisqu’il ne contient aucun élément."
   },
   "prefixes": {
     "Line ": "Ligne ",
