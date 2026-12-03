@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
-import "../theme" as Theme
+import "../theme"
 import "."
 
 Item {
