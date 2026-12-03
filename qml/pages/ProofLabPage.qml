@@ -41,18 +41,28 @@ Item {
             title: languageController.languageCode && languageController.translate("Exercise & quiz laboratory")
             description: languageController.languageCode && languageController.translate("Study the supplied subquestions, practise each concept, and test your own finite examples.")
         }
-        RowLayout {
+        ColumnLayout {
             Layout.fillWidth: true
-            ComboBox {
-                id: sheetPicker
-                model: ["All exercises", "Sheet N1", "Sheet N2", "Sheet N3 · Complete Spaces", "Chapter 2 · 15.1–15.5", "Chapter 3 · §3.7 (1–10)"].map(function(item) { return languageController.translate(item) })
-                onActivated: { exerciseController.setSheet(["ALL", "N1", "N2", "N3", "CH2", "CH3"][currentIndex]); root.resetQuiz() }
+            spacing: 8
+            RowLayout {
+                Layout.fillWidth: true
+                ComboBox {
+                    id: sheetPicker
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: 420
+                    model: ["All exercises", "Sheet N1", "Sheet N2", "Sheet N3 · Complete Spaces", "Chapter 2 · 15.1–15.5", "Chapter 3 · §3.7 (1–10)"].map(function(item) { return languageController.translate(item) })
+                    onActivated: { exerciseController.setSheet(["ALL", "N1", "N2", "N3", "CH2", "CH3"][currentIndex]); root.resetQuiz() }
+                }
+                Item { Layout.fillWidth: true }
             }
-            Item { Layout.fillWidth: true }
-            HoverButton { text: languageController.languageCode && languageController.translate("Study"); highlighted: root.mode === "study"; onClicked: { root.mode = "study"; root.resetQuiz() } }
-            HoverButton { text: languageController.languageCode && languageController.translate("Theory"); highlighted: root.mode === "theory"; onClicked: { root.mode = "theory"; root.resetQuiz() } }
-            HoverButton { text: languageController.languageCode && languageController.translate("Quiz"); highlighted: root.mode === "quiz"; onClicked: { root.mode = "quiz"; root.resetQuiz() } }
-            HoverButton { text: languageController.languageCode && languageController.translate("Example checker"); highlighted: root.mode === "example"; onClicked: { root.mode = "example"; root.resetQuiz() } }
+            Flow {
+                Layout.fillWidth: true
+                spacing: 8
+                HoverButton { width: Math.min(210, implicitWidth); height: implicitHeight; text: languageController.languageCode && languageController.translate("Study"); highlighted: root.mode === "study"; onClicked: { root.mode = "study"; root.resetQuiz() } }
+                HoverButton { width: Math.min(210, implicitWidth); height: implicitHeight; text: languageController.languageCode && languageController.translate("Theory"); highlighted: root.mode === "theory"; onClicked: { root.mode = "theory"; root.resetQuiz() } }
+                HoverButton { width: Math.min(210, implicitWidth); height: implicitHeight; text: languageController.languageCode && languageController.translate("Quiz"); highlighted: root.mode === "quiz"; onClicked: { root.mode = "quiz"; root.resetQuiz() } }
+                HoverButton { width: Math.min(210, implicitWidth); height: implicitHeight; text: languageController.languageCode && languageController.translate("Example checker"); highlighted: root.mode === "example"; onClicked: { root.mode = "example"; root.resetQuiz() } }
+            }
         }
         RowLayout {
             Layout.fillWidth: true
@@ -241,9 +251,11 @@ Item {
                 anchors.fill: parent
                 anchors.margins: 16
                 clip: true
-                ColumnLayout {
+                GridLayout {
                     width: parent.width
-                    spacing: 12
+                    columns: width >= 900 ? 2 : 1
+                    columnSpacing: 14
+                    rowSpacing: 14
                     Text {
                         text: languageController.languageCode && languageController.translate("COMPLETE METRIC SPACES · THEORY")
                         color: Palette.cyan
@@ -260,6 +272,7 @@ Item {
                         model: exerciseController.completeMetricLessons
                         delegate: Rectangle {
                             Layout.fillWidth: true
+                            Layout.alignment: Qt.AlignTop
                             radius: 9
                             color: Palette.panelRaised
                             border.color: Palette.border
@@ -274,6 +287,8 @@ Item {
                                     color: Palette.cyan
                                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                                     font.weight: Font.Bold
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
                                 }
                                 Text {
                                     text: languageController.languageCode && languageController.translate(modelData.title)
