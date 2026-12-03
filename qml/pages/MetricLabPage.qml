@@ -46,7 +46,7 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("01 / UNDERLYING SET")
                         color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
@@ -65,7 +65,7 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("02 / DISTANCE TABLE")
                         color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
@@ -74,7 +74,7 @@ Item {
                         Layout.fillWidth: true
                         text: languageController.languageCode && languageController.translate("Enter every ordered pair exactly once, one per line: x, y, d(x,y). The table must include both d(x,y) and d(y,x).")
                         color: Palette.textSecondary
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
@@ -109,7 +109,7 @@ Item {
                             Text {
                                 text: languageController.languageCode && languageController.translate("BALL CENTRE")
                                 color: Palette.textSecondary
-                                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                                 font.weight: Font.Bold
                             }
@@ -129,7 +129,7 @@ Item {
                             Text {
                                 text: languageController.languageCode && languageController.translate("RADIUS r > 0")
                                 color: Palette.textSecondary
-                                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                                 font.weight: Font.Bold
                             }
@@ -176,7 +176,7 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("03 / AXIOM VERIFICATION")
                         color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
@@ -185,7 +185,7 @@ Item {
                         Layout.fillWidth: true
                         text: languageController.languageCode && languageController.translate(root.metricResult.message || "Run the verification to inspect the result.")
                         color: root.metricResult.ok ? Palette.success : Palette.textSecondary
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
@@ -194,7 +194,7 @@ Item {
                         visible: root.metricResult.ok === false && (root.metricResult.errors || []).length > 0
                         text: languageController.translate((root.metricResult.errors || []).join("\n"))
                         color: Palette.warning
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
@@ -205,7 +205,7 @@ Item {
                               + languageController.translate("    M2 checks: ") + root.metricResult.symmetryChecks
                               + languageController.translate("    M3 checks: ") + root.metricResult.triangleChecks
                         color: Palette.textSecondary
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale)
                     }
                 }
@@ -220,7 +220,7 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("04 / METRIC BALLS")
                         color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
@@ -230,14 +230,14 @@ Item {
                         spacing: 12
                         ColumnLayout {
                             Layout.fillWidth: true
-                            Text { text: languageController.languageCode && languageController.translate("OPEN BALL"); color: Palette.textSecondary; font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold }
-                            Text { LayoutMirroring.enabled: false; horizontalAlignment: Text.AlignLeft; text: root.metricResult.openBall || "—"; color: Palette.textPrimary; font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont; font.pixelSize: Palette.resultScaled(18, appearanceController.uiScale * languageController.fontScale) }
+                            Text { text: languageController.languageCode && languageController.translate("OPEN BALL"); color: Palette.textSecondary; font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold }
+                            Text { LayoutMirroring.enabled: false; horizontalAlignment: Text.AlignLeft; text: root.metricResult.openBall || "—"; color: Palette.textPrimary; font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont; font.pixelSize: Palette.resultScaled(18, appearanceController.uiScale * languageController.fontScale) }
                             MathFormula { LayoutMirroring.enabled: false; Layout.fillWidth: true; Layout.preferredHeight: 32; expression: "d(x,y)<r"; pointSize: 16; centered: true }
                         }
                         ColumnLayout {
                             Layout.fillWidth: true
-                            Text { text: languageController.languageCode && languageController.translate("CLOSED BALL"); color: Palette.textSecondary; font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold }
-                            Text { LayoutMirroring.enabled: false; horizontalAlignment: Text.AlignLeft; text: root.metricResult.closedBall || "—"; color: Palette.textPrimary; font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont; font.pixelSize: Palette.resultScaled(18, appearanceController.uiScale * languageController.fontScale) }
+                            Text { text: languageController.languageCode && languageController.translate("CLOSED BALL"); color: Palette.textSecondary; font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold }
+                            Text { LayoutMirroring.enabled: false; horizontalAlignment: Text.AlignLeft; text: root.metricResult.closedBall || "—"; color: Palette.textPrimary; font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont; font.pixelSize: Palette.resultScaled(18, appearanceController.uiScale * languageController.fontScale) }
                             MathFormula { LayoutMirroring.enabled: false; Layout.fillWidth: true; Layout.preferredHeight: 32; expression: "d(x,y)\\leq r"; pointSize: 16; centered: true }
                         }
                     }
@@ -253,7 +253,7 @@ Item {
                     Text {
                         text: languageController.languageCode && languageController.translate("05 / INDUCED METRIC TOPOLOGY")
                         color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
@@ -263,7 +263,7 @@ Item {
                         visible: root.metricResult.ok === true
                         text: languageController.languageCode && languageController.translate("For a finite metric space, each singleton is open. Therefore the induced metric topology is the discrete topology P(X).")
                         color: Palette.textSecondary
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
@@ -276,7 +276,7 @@ Item {
                             Layout.fillWidth: true
                             text: languageController.isolateLtr(modelData)
                             color: Palette.textPrimary
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                             font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale * languageController.fontScale)
                         }
                     }
@@ -285,7 +285,7 @@ Item {
                         visible: root.metricResult.ok === true
                         text: languageController.translate(root.metricResult.epsilonNetNote || "")
                         color: Palette.success
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
