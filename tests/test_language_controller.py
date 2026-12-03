@@ -88,7 +88,7 @@ def test_arabic_translations_cover_visible_exercise_and_quiz_content(tmp_path):
                 assert quiz[field] in ui, f"Missing Arabic translation: {quiz[field]}"
             for option in quiz["options"]:
                 # Pure mathematical notation and symbolic alternatives remain unchanged.
-                if not re.fullmatch(r"[A-Za-z0-9α-ωΑ-Ωℝℕℤℚℂ∅∂ΣΠτ∈∉⊆⊂∪∩∀∃∑∏∫∞√≤≥≠≈→↦×_./:+<>=()\\[\\]{},;|%*^'’′₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹− -]+", option):
+                if not re.fullmatch(r"[A-Za-z0-9α-ωΑ-Ωℝℕℤℚℂ∅∂ΣΠτ∈∉⊆⊂∪∩∀∃∑∏∫∞√≤≥≠≈→↦×_./:+<>=()\[\]{},;|%*^'’′₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹− -]+", option):
                     assert option in ui, f"Missing Arabic quiz-option translation: {option}"
 
 
@@ -113,6 +113,7 @@ def test_arabic_translations_cover_complete_metric_theory_view(tmp_path):
 
 
 def test_arabic_translation_covers_static_qml_keys_and_dynamic_line_errors(tmp_path):
+    import re
     from pathlib import Path
 
     controller = LanguageController()
@@ -125,7 +126,7 @@ def test_arabic_translation_covers_static_qml_keys_and_dynamic_line_errors(tmp_p
     project_root = Path(__file__).resolve().parents[1]
     for qml_file in (project_root / "qml").rglob("*.qml"):
         source = qml_file.read_text(encoding="utf-8")
-        for key in re.findall(r'languageController\\.translate\\(\\s*"([^"]+)"\\s*\\)', source):
+        for key in re.findall(r'languageController\.translate\(\s*"([^"]+)"\s*\)', source):
             assert key in ui, f"Missing Arabic QML translation in {qml_file}: {key}"
 
     line_error = controller.translate("Line 3: distance must be finite.")
