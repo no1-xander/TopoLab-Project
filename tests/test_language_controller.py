@@ -87,8 +87,9 @@ def test_arabic_translations_cover_visible_exercise_and_quiz_content(tmp_path):
             for field in ("question", "explanation"):
                 assert quiz[field] in ui, f"Missing Arabic translation: {quiz[field]}"
             for option in quiz["options"]:
-                # Pure mathematical notation and symbolic alternatives remain unchanged.
-                if not re.fullmatch(r"[A-Za-z0-9α-ωΑ-Ωℝℕℤℚℂ∅∂ΣΠτ∈∉⊆⊂∪∩∀∃∑∏∫∞√≤≥≠≈→↦×_./:+<>=()\[\]{},;|%*^'’′₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹− -]+", option):
+                # Leave notation-only alternatives unchanged; translate prose mixed with formulas.
+                words = re.findall(r"[A-Za-z]{3,}", option)
+                if any(word.lower() not in {"int", "max", "min", "sup", "inf"} for word in words):
                     assert option in ui, f"Missing Arabic quiz-option translation: {option}"
 
 
