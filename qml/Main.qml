@@ -433,9 +433,9 @@ ApplicationWindow {
                         anchors.leftMargin: 27
                         anchors.rightMargin: 27
                         Text {
-                            text: pageLoader.status === Loader.Ready ? "PAGE READY"
-                                  : pageLoader.status === Loader.Error ? "PAGE ERROR"
-                                  : pageLoader.status === Loader.Loading ? "LOADING" : "STARTING"
+                            text: pageLoader.status === Loader.Ready ? languageController.translate("PAGE READY")
+                                  : pageLoader.status === Loader.Error ? languageController.translate("PAGE ERROR")
+                                  : pageLoader.status === Loader.Loading ? languageController.translate("LOADING") : languageController.translate("STARTING")
                             color: pageLoader.status === Loader.Error ? Palette.danger
                                    : pageLoader.status === Loader.Ready ? Palette.success
                                    : Palette.warning
