@@ -17,6 +17,6 @@ def test_readex_pro_is_registered_and_included_in_project_manifest():
     app_source = (ROOT / "topolab" / "app.py").read_text(encoding="utf-8")
     manifest = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert "ReadexPro[HEXP,wght].ttf" in app_source
-    assert 'QFont("Readex Pro" if languageController.isRtl else "Plus Jakarta Sans")' in app_source
+    assert 'QFont("Readex Pro" if language_controller.isRtl else "Plus Jakarta Sans")' in app_source
     assert "assets/fonts/ReadexPro[HEXP,wght].ttf" in manifest
     assert "assets/fonts/OFL-ReadexPro.txt" in manifest
