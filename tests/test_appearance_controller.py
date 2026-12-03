@@ -51,6 +51,6 @@ def test_qml_theme_is_shared_and_appearance_toggle_is_exposed():
     for qml_file in qml_files:
         source = qml_file.read_text(encoding="utf-8")
         if "Theme." in source:
-            assert "as Theme" in source, f"Missing reactive theme import in {qml_file}"
+            assert "as Theme" not in source, f"Theme singleton must not be hidden behind a directory alias in {qml_file}"
         for name in color_names:
             assert f"Palette.{name}" not in source, f"Static palette color remains in {qml_file}: {name}"
