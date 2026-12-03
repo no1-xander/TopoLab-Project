@@ -130,17 +130,19 @@ Item {
                                 Column {
                                     id: partContent
                                     anchors.fill: parent; anchors.margins: 10; spacing: 6
-                                    Text { text: (index + 1) + ". " + languageController.translate(modelData); color: Palette.textPrimary; font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap; width: parent.width }
+                                    Text { text: languageController.isolateLtr(String(index + 1) + ".") + " " + languageController.translate(modelData); color: Palette.textPrimary; font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap; width: parent.width }
                                     Text { text: languageController.languageCode && languageController.translate("SOLUTION EXPLANATION"); color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold }
                                     Text { text: languageController.languageCode && languageController.translate((exerciseController.currentExercise.solutions || [])[index] || ""); color: Palette.textSecondary; font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap; width: parent.width }
                                     Text { text: languageController.languageCode && languageController.translate("YOUR PROOF DRAFT · SAVED LOCALLY"); color: Palette.cyan; font.pixelSize: Palette.scaled(9, appearanceController.uiScale * languageController.fontScale); font.weight: Font.Bold }
                                     TextArea {
             LayoutMirroring.enabled: false
-            horizontalAlignment: TextEdit.AlignLeft
+                                        horizontalAlignment: languageController.isRtl ? TextEdit.AlignRight : TextEdit.AlignLeft
                                         width: parent.width; height: 78
                                         text: exerciseController.draftFor(exerciseController.currentExercise.id, index)
-                                        placeholderText: "Write your proof or reasoning here…"
+                                        placeholderText: languageController.translate("Write your proof or reasoning here…")
                                         wrapMode: TextEdit.Wrap
+                                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                        font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                                         onTextChanged: exerciseController.saveDraft(exerciseController.currentExercise.id, index, text)
                                     }
                                     Text { text: languageController.languageCode && languageController.translate("Saved on this device. The draft is not automatically proof-checked."); color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale); wrapMode: Text.WordWrap; width: parent.width }
