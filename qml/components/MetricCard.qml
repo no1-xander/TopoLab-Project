@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
+import "../theme" as Theme
 
 Rectangle {
     id: root
@@ -9,14 +10,14 @@ Rectangle {
     property string value: "—"
     property string detail: languageController.languageCode && languageController.translate("Description")
     property string glyph: "◈"
-    property color accent: Palette.cyan
+    property color accent: Theme.cyan
 
     Layout.fillWidth: true
     Layout.preferredHeight: Math.max(128, metricContent.implicitHeight + 30)
     radius: 16
-    color: Palette.panel
+    color: Theme.panel
     border.width: 1
-    border.color: Palette.border
+    border.color: Theme.border
 
     Rectangle {
         width: 3
@@ -43,7 +44,7 @@ Rectangle {
                 text: root.eyebrow.toUpperCase()
                 wrapMode: Text.WordWrap
                 Layout.fillWidth: true
-                color: Palette.textSecondary
+                color: Theme.textSecondary
                 font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 font.letterSpacing: 1.1
@@ -60,7 +61,7 @@ Rectangle {
 
         Text {
             text: root.value
-            color: Palette.textPrimary
+            color: Theme.textPrimary
             font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
             font.pixelSize: Palette.scaled(28, appearanceController.uiScale * languageController.fontScale)
             font.weight: Font.Medium
@@ -70,7 +71,7 @@ Rectangle {
 
         Text {
             text: root.detail
-            color: Palette.textSecondary
+            color: Theme.textSecondary
             font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
             font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale)
             wrapMode: Text.WordWrap
