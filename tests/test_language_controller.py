@@ -39,6 +39,8 @@ def test_unknown_or_mathematical_input_is_preserved(tmp_path):
     interval = controller.translate("Consider the intervals (0;1) and [0,1].")
     assert "\u2066(0;1)\u2069" in interval
     assert "\u2066[0,1]\u2069" in interval
+    topological = controller.translate("On X=[0,1), consider τ={[0,α): 0≤α≤1}.")
+    assert "\u2066τ={[0,α): 0≤α≤1}\u2069" in topological
     assert controller.translate("user-entered text") == "user-entered text"
 
 
