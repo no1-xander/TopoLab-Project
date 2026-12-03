@@ -38,9 +38,9 @@ Item {
         visible: root.expression.length > 0 && root.renderedSource.length === 0
         LayoutMirroring.enabled: false
         horizontalAlignment: Text.AlignLeft
-        text: "Formula could not be rendered"
+        text: languageController.translate("Formula could not be rendered")
         color: Palette.warning
-        font.family: Palette.uiFont
-        font.pixelSize: Palette.scaled(11, appearanceController.uiScale)
+        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+        font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
     }
 }
