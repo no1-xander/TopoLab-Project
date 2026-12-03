@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
+import "../theme" as Theme
 import "."
 
 Item {
@@ -65,8 +66,8 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 14
-        color: Palette.panel
-        border.color: Palette.border
+        color: Theme.panel
+        border.color: Theme.border
         border.width: 1
     }
 
@@ -82,7 +83,7 @@ Item {
 
             Text {
                 text: languageController.languageCode && languageController.translate("MATHPAD")
-                color: Palette.textPrimary
+                color: Theme.textPrimary
                 font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.Bold
@@ -95,7 +96,7 @@ Item {
 
             Text {
                 text: languageController.languageCode && languageController.translate("MATHEMATICAL INPUT")
-                color: Palette.textSecondary
+                color: Theme.textSecondary
                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 font.letterSpacing: 0.8
             }
@@ -124,8 +125,8 @@ Item {
                     contentItem: Text {
                         text: parent.text
                         color: root.selectedCategory === modelData
-                               ? Palette.parchment
-                               : Palette.textSecondary
+                               ? Theme.parchment
+                               : Theme.textSecondary
                         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
@@ -136,10 +137,10 @@ Item {
                     background: Rectangle {
                         radius: 8
                         color: root.selectedCategory === modelData
-                               ? (parent.down ? Palette.terracotta : Palette.terracottaBright)
-                               : (parent.down ? Palette.panelSoft
-                                  : parent.hovered ? Palette.panelSoft : Palette.panelRaised)
-                        border.color: parent.hovered ? Palette.terracottaBright : Palette.border
+                               ? (parent.down ? Theme.terracotta : Theme.terracottaBright)
+                               : (parent.down ? Theme.panelSoft
+                                  : parent.hovered ? Theme.panelSoft : Theme.panelRaised)
+                        border.color: parent.hovered ? Theme.terracottaBright : Theme.border
                         border.width: 1
                         Behavior on color { ColorAnimation { duration: 120 } }
                         Behavior on border.color { ColorAnimation { duration: 120 } }
@@ -170,7 +171,7 @@ Item {
 
                     contentItem: Text {
                         text: parent.text
-                        color: Palette.textPrimary
+                        color: Theme.textPrimary
                         font.family: modelData === "∅" ? "Segoe UI Symbol" : (languageController.isRtl ? "Readex Pro" : Palette.displayFont)
                         font.pixelSize: Palette.scaled(modelData === "∅" ? 25 : 19, appearanceController.uiScale * languageController.fontScale)
                         font.weight: modelData === "∅" ? Font.Black : Font.Normal
@@ -182,9 +183,9 @@ Item {
                     background: Rectangle {
                         radius: 8
                         color: parent.down
-                               ? Palette.terracotta
-                               : parent.hovered ? Palette.panelSoft : Palette.panelRaised
-                        border.color: parent.hovered ? Palette.terracottaBright : Palette.border
+                               ? Theme.terracotta
+                               : parent.hovered ? Theme.panelSoft : Theme.panelRaised
+                        border.color: parent.hovered ? Theme.terracottaBright : Theme.border
                         border.width: 1
                         Behavior on color { ColorAnimation { duration: 110 } }
                         Behavior on border.color { ColorAnimation { duration: 110 } }
@@ -198,7 +199,7 @@ Item {
             text: languageController.translate(root.targetField === null
                   ? "Select an input field to use MathPad."
                   : "Choose a symbol to insert it at the cursor.")
-            color: Palette.textSecondary
+            color: Theme.textSecondary
             font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
             font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
             wrapMode: Text.WordWrap
