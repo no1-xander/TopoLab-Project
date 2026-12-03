@@ -416,9 +416,9 @@ Item {
                                 }
                                 Text {
                                     Layout.fillWidth: true
-                                    text: languageController.languageCode && languageController.translate("Open: ") + (root.analysisResult.isOpen ? "Yes" : "No")
-                                          + "     Closed: " + (root.analysisResult.isClosed ? "Yes" : "No")
-                                          + "\nClopen (both): " + (root.analysisResult.isClopen ? "Yes" : "No")
+                                    text: languageController.translate("Open: ") + languageController.translate(root.analysisResult.isOpen ? "Yes" : "No")
+                                          + "     " + languageController.translate("Closed: ") + languageController.translate(root.analysisResult.isClosed ? "Yes" : "No")
+                                          + "\n" + languageController.translate("Clopen (both): ") + languageController.translate(root.analysisResult.isClopen ? "Yes" : "No")
                                     color: Palette.textPrimary
                                     font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                                     font.pixelSize: Palette.resultScaled(14, appearanceController.uiScale * languageController.fontScale)
@@ -457,7 +457,7 @@ Item {
                                     Item { Layout.fillWidth: true }
 
                                     Text {
-                                        text: (root.analysisResult.closedSets || []).length + " sets"
+                                        text: (root.analysisResult.closedSets || []).length + " " + languageController.translate("sets")
                                         color: Palette.textSecondary
                                         font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
                                         font.pixelSize: Palette.resultScaled(10, appearanceController.uiScale * languageController.fontScale)
@@ -488,9 +488,11 @@ Item {
                                             Text {
                                                 id: setChipText
                                                 anchors.centerIn: parent
+                                                LayoutMirroring.enabled: false
+                                                horizontalAlignment: Text.AlignHCenter
                                                 text: parent.setLabel === "∅"
-                                                      ? "∅   Empty set"
-                                                      : parent.setLabel
+                                                      ? "∅   " + languageController.translate("Empty set")
+                                                      : languageController.isolateLtr(parent.setLabel)
                                                 color: Palette.textPrimary
                                                 font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
                                                 font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale)
