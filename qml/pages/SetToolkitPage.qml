@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
+import "../theme"
 import "../components"
 
 Item {
@@ -49,8 +50,8 @@ Item {
                     spacing: 14
                     Text {
                         text: languageController.languageCode && languageController.translate("OPERATION")
-                        color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        color: Theme.cyan
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
@@ -80,7 +81,7 @@ Item {
                         Layout.preferredHeight: 48
                         expression: root.operationFormulas[operationBox.currentIndex] || ""
                         pointSize: 25
-                        formulaColor: Palette.cyan
+                        formulaColor: Theme.cyan
                     }
                     GridLayout {
                         Layout.fillWidth: true
@@ -92,8 +93,8 @@ Item {
                             spacing: 6
                             Text {
                                 text: languageController.languageCode && languageController.translate("SET A")
-                                color: Palette.textSecondary
-                                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                color: Theme.textSecondary
+                                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                 font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                                 font.weight: Font.DemiBold
                             }
@@ -115,8 +116,8 @@ Item {
                             spacing: 6
                             Text {
                                 text: languageController.languageCode && languageController.translate("SET B")
-                                color: Palette.textSecondary
-                                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                color: Theme.textSecondary
+                                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                 font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                                 font.weight: Font.DemiBold
                             }
@@ -137,8 +138,8 @@ Item {
                             spacing: 6
                             Text {
                                 text: languageController.languageCode && languageController.translate("UNIVERSE E")
-                                color: Palette.textSecondary
-                                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                color: Theme.textSecondary
+                                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                 font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                                 font.weight: Font.DemiBold
                             }
@@ -186,8 +187,8 @@ Item {
                         Layout.fillWidth: true
                         Text {
                             text: languageController.languageCode && languageController.translate("RESULT")
-                            color: Palette.cyan
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                            color: Theme.cyan
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.Bold
                             font.letterSpacing: 1.2
@@ -195,15 +196,15 @@ Item {
                         Item { Layout.fillWidth: true }
                         Rectangle {
                             radius: 8
-                            color: root.resultData.ok ? Palette.cyanSoft : Palette.panelRaised
+                            color: root.resultData.ok ? Theme.cyanSoft : Theme.panelRaised
                             implicitWidth: statusLabel.implicitWidth + 18
                             implicitHeight: statusLabel.implicitHeight + 8
                             Text {
                                 id: statusLabel
                                 anchors.centerIn: parent
                                 text: languageController.translate(root.resultData.ok ? "CALCULATED" : "READY")
-                                color: root.resultData.ok ? Palette.success : Palette.textSecondary
-                                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                color: root.resultData.ok ? Theme.success : Theme.textSecondary
+                                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                 font.pixelSize: Palette.resultScaled(9, appearanceController.uiScale * languageController.fontScale)
                                 font.weight: Font.Bold
                             }
@@ -212,8 +213,8 @@ Item {
                     Text {
                         Layout.fillWidth: true
                         text: languageController.translate(root.resultData.message || "")
-                        color: root.resultData.ok ? Palette.success : Palette.warning
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        color: root.resultData.ok ? Theme.success : Theme.warning
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
@@ -226,13 +227,13 @@ Item {
                         selectByMouse: true
                         wrapMode: TextEdit.Wrap
                         text: root.resultData.result ? languageController.isolateLtr(root.resultData.result) : languageController.translate("Your result will appear here.")
-                        color: Palette.textPrimary
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        color: Theme.textPrimary
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale * languageController.fontScale)
                         background: Rectangle {
-                            color: Palette.sidebar
+                            color: Theme.inputSurface
                             radius: 10
-                            border.color: Palette.border
+                            border.color: Theme.border
                             border.width: 1
                         }
                     }
@@ -240,8 +241,8 @@ Item {
                         Layout.fillWidth: true
                         visible: (root.resultData.explanation || "").length > 0
                         text: languageController.translate(root.resultData.explanation || "")
-                        color: Palette.textSecondary
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        color: Theme.textSecondary
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
@@ -254,8 +255,8 @@ Item {
                 Text {
                     Layout.fillWidth: true
                     text: languageController.languageCode && languageController.translate("Scope note: this workspace currently computes finite sets whose elements are simple labels. It does not enumerate infinite sets, intervals, or symbolic expressions. The power-set and Cartesian-product views include size limits to keep the interface responsive.")
-                    color: Palette.parchmentMuted
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    color: Theme.textSecondary
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                     wrapMode: Text.WordWrap
                 }

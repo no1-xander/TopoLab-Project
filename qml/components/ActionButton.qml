@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
+import "../theme"
 import "."
 
 Item {
@@ -29,43 +30,52 @@ Item {
     property int minimumButtonWidth: compact ? 88 : 112
     property int maximumButtonWidth: compact ? 260 : 320
     implicitWidth: Math.max(minimumButtonWidth, Math.min(maximumButtonWidth, buttonContent.implicitWidth + horizontalPadding * 2))
-    implicitHeight: compact ? 40 : 48
+    implicitHeight: Math.max(compact ? 40 : 48, buttonContent.implicitHeight + 16)
     Layout.minimumWidth: minimumButtonWidth
     Layout.maximumWidth: maximumButtonWidth
-    opacity: enabled ? 1.0 : 0.48
+    opacity: 1.0
 
     Rectangle {
         id: surface
         anchors.fill: parent
         radius: Palette.radiusMedium
-        color: root.primary
-               ? (mouseArea.pressed ? Palette.terracotta : mouseArea.containsMouse ? Palette.terracottaHover : Palette.terracottaBright)
-               : (mouseArea.containsMouse ? Palette.panelRaised : Palette.panel)
+        color: !root.enabled
+               ? Theme.buttonDisabledSurface
+               : root.primary
+                 ? (mouseArea.pressed ? Theme.terracottaPressed : mouseArea.containsMouse ? Theme.terracottaHover : Theme.terracotta)
+                 : (mouseArea.pressed ? Theme.panelSoft : mouseArea.containsMouse ? Theme.panelRaised : Theme.panel)
         border.width: root.activeFocus ? 2 : root.primary ? 0 : 1
-        border.color: root.activeFocus ? Palette.cyan : root.primary ? "transparent" : (mouseArea.containsMouse ? Palette.terracottaBright : Palette.border)
+        border.color: root.activeFocus ? Theme.cyan
+                    : !root.enabled ? Theme.buttonDisabledBorder
+                    : root.primary ? "transparent"
+                    : (mouseArea.containsMouse ? Theme.terracottaBright : Theme.border)
         scale: mouseArea.pressed ? 0.985 : 1.0
 
-        Row {
+        RowLayout {
             id: buttonContent
             anchors.centerIn: parent
+            width: Math.min(parent.width - root.horizontalPadding * 2, implicitWidth)
             spacing: 9
 
             Icon {
                 name: root.iconName
-                iconSize: root.compact ? 14 : 17
+                iconSize: root.compact ? 17 : 20
                 visible: root.iconName.length > 0
-                anchors.verticalCenter: parent.verticalCenter
+                Layout.alignment: Qt.AlignVCenter
             }
 
             Text {
                 text: languageController.languageCode && languageController.translate(root.label)
-                color: Palette.textPrimary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                color: !root.enabled ? Theme.buttonDisabledText : root.primary ? Theme.parchment : Theme.textPrimary
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(root.compact ? 13 : 14, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.DemiBold
-                width: Math.min(implicitWidth, root.maximumButtonWidth - root.horizontalPadding * 2 - (root.iconName.length > 0 ? 26 : 0))
-                elide: Text.ElideRight
-                anchors.verticalCenter: parent.verticalCenter
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+                wrapMode: Text.WordWrap
+                Layout.preferredWidth: Math.min(implicitWidth, root.maximumButtonWidth - root.horizontalPadding * 2 - (root.iconName.length > 0 ? 29 : 0))
+                Layout.maximumWidth: root.maximumButtonWidth - root.horizontalPadding * 2 - (root.iconName.length > 0 ? 29 : 0)
+                Layout.alignment: Qt.AlignVCenter
             }
         }
 

@@ -1,16 +1,19 @@
 # TopoLab Engine Audit
 
-**Audit snapshot:** 2026-11-30  
+**Historical audit snapshot:** 2026-11-30  
 **Repository:** `no1-xander/TopoLab-Project`  
-**Audited branch:** `main`  
-**Current release:** `0.19.0`  
-**Functional implementation commit (331 tests passed):** `884ab77495bcc4a84e6c3fd16cac8ea4287a3e9c`
+**Audited branch at that time:** `main`  
+**Version at audit snapshot:** `0.19.0`  
+**Current development version (2026-12-03):** `0.24.0`  
+**Historical implementation commit (331 tests passed):** `884ab77495bcc4a84e6c3fd16cac8ea4287a3e9c`
+
+> This report records the 0.19.0 engine audit, not a fresh certification of the current 0.24.0 tree. Later Complete Spaces, exercise-bank, UI, and localization work is tracked in the changelog and current release-preparation review.
 
 ## 1. Executive summary
 
-TopoLab already contains a substantial mathematical foundation for the three supplied course chapters. Its strongest areas are finite set/topology/metric computation, source-aligned exercise material, and separate proof walkthroughs for general theorems. The repository contains 29 numbered exercises and 65 keyed quiz questions from the supplied exercise sources.
+TopoLab already contains a substantial mathematical foundation for the three supplied course chapters. Its strongest areas are finite set/topology/metric computation, source-aligned exercise material, and separate proof walkthroughs for general theorems. The current repository contains 32 numbered exercises and 73 keyed quiz questions. The original 2026-11-30 audit snapshot covered 29 exercises and 65 quiz questions; Sheet N3 (Complete Spaces) was added afterward.
 
-The main remaining engineering challenge is keeping the **mathematics present in the Python core** aligned with what students can reach through the QML application. In release 0.19.0, the Chapter 3 finite compactness core is now exposed through a dedicated controller and Compactness Laboratory page, including space classification, induced-subspace analysis, and finite-family FIP checks.
+The main remaining engineering challenge is keeping the **mathematics present in the Python core** aligned with what students can reach through the QML application. In the 0.19.0 milestone, the Chapter 3 finite compactness core was exposed through a dedicated controller and Compactness Laboratory page, including space classification, induced-subspace analysis, and finite-family FIP checks.
 
 The static review found and corrected a false negative in the finite continuous-image compactness checker: it had treated a non-Hausdorff codomain as sufficient reason to report that the image was not compact. It now checks Hausdorffness and compactness in the image's induced subspace topology. A regression test covers a one-point image inside a two-point indiscrete codomain.
 
@@ -20,7 +23,7 @@ A confirmed release-consistency issue was found during the audit: the package ve
 
 ## 2. Audit scope and source material
 
-This audit uses the five PDFs supplied with the project conversation:
+This historical audit used the five PDFs supplied at that time:
 
 1. Chapter 1 — Set Theory Reminder
 2. Chapter 2 — Topological Spaces
@@ -28,7 +31,7 @@ This audit uses the five PDFs supplied with the project conversation:
 4. Sheet of Exercises N1
 5. Sheet of Exercises N2
 
-No separate Sheet N3 PDF was present in the supplied materials. The report therefore does not claim coverage of an N3 sheet.
+No separate Sheet N3 PDF was present at the time of the historical audit. Sheet N3 (Complete Spaces) was added later from an instructor-provided photograph and is included in the current exercise bank.
 
 The review compared the source headings, definitions, theorem statements, examples, and exercise lists with the repository's course coverage register, core modules, proof libraries, exercise bank, QML pages, service registration, tests, and release metadata.
 
@@ -122,19 +125,20 @@ The finite compactness core is exposed through the registered controller and Com
 
 ## 5. Exercise and quiz coverage
 
-The exercise bank contains **29 numbered exercises**:
+The current exercise bank contains **32 numbered exercises** (the historical audit snapshot contained 29):
 
 | Source | Exercises | Listed subparts |
 |---|---:|---:|
 | Sheet N1 | 10 | Included in the exercise bank |
 | Sheet N2 | 4 | Included in the exercise bank |
+| Sheet N3 — Complete Spaces | 3 | 8 |
 | Chapter 2, Exercises 15.1–15.5 | 5 | 15 |
 | Chapter 3, §3.7 Exercises 1–10 | 10 | 10 exercise entries; individual part counts are stored in the bank |
-| **Total** | **29** | **65 quiz entries** |
+| **Total** | **32** | **73 quiz entries** |
 
-Automated tests check the 29 exercise entries, the sheet filters, and the presence of a solution and keyed quiz for every stored exercise part. The exercise bank's explanations are study material; the application does not formally verify free-form student proofs.
+Automated tests check all 32 exercise entries, the sheet filters, and the presence of a solution and keyed quiz for every stored exercise part. The 0.24.0 baseline recorded 348 passing tests; the v1.0.0 release-preparation branch adds four localization regression tests and passes 352. The exercise bank's explanations are study material; the application does not formally verify free-form student proofs.
 
-The supplied N1 and N2 PDFs are the source for their respective exercise entries. The separate Chapter 2 and Chapter 3 exercise material is taken from the supplied chapter PDFs.
+The supplied N1 and N2 PDFs are the source for their respective exercise entries. Sheet N3 was transcribed from the instructor-provided photograph; the Chapter 2 and Chapter 3 exercise material is taken from the supplied chapter PDFs.
 
 ## 6. Confirmed findings and risks
 

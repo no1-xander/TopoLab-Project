@@ -6,7 +6,7 @@ An interactive topology-learning laboratory built with Python, PySide6, and Qt Q
 
 ## Current development status
 
-**Development version 0.24.0 — Complete Metric Spaces (not yet released; 345 automated tests passed)**
+**Development version 0.24.0 — Complete Metric Spaces (not yet released; 352 tests pass on the v1.0.0 preparation branch; v0.24.0 baseline: 348 tests)**
 
 The current technical review is documented in [docs/engine_audit.md](docs/engine_audit.md); course-by-course implementation status remains in [docs/course_coverage.md](docs/course_coverage.md).
 

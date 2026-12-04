@@ -1,19 +1,53 @@
+## Unreleased — Figma-aligned appearance and Theory workspace repair
+
+### Improved
+- Refined the shared light/dark semantic palette using the supplied TopoLab Figma tokens: espresso sidebar `#10100C`, terracotta `#AC4B2D`, hover terracotta `#C45B39`, parchment `#F4E5D7`, and cyan `#15B4D4`.
+- Kept the existing TopoLab workspace structure and navigation intact; the espresso navigation rail remains consistent in both appearances while the workspace surfaces adapt between light and dark.
+- Fixed the Exercise & Quiz layout so the inactive study/quiz row no longer reserves the entire vertical workspace while Theory is selected. Theory now receives the available height, with its lessons arranged in the existing two-column grid and an explicit scroll content height.
+
+## Unreleased — responsive exercise layouts and French interface coverage
+
+### Improved
+- Centered shared action-button content and the main-window Application info action, enlarged shared interface icons slightly, and removed right-edge text ellipses from navigation, action controls, the application header, and topology-map labels.
+- Reworked the Exercise & Quiz mode selector into a wrapping flow so longer labels stay inside their buttons; Complete Spaces theory lessons now use a responsive two-column grid on wider windows and one column on narrow windows.
+- Added a persistent light/dark appearance setting and a shared reactive QML theme. Light mode uses the approved warm-parchment canvas **#F8EFE7**, with softer beige surfaces rather than near-white cards. Native Qt controls now inherit the same text, input, selection, and button palette instead of falling back to stark platform black/white. Diagram surfaces and their text now adapt correctly in dark mode as well.
+- Allowed action buttons, navigation entries, metric cards, exercise-index rows, and topology-map toggles to grow with wrapped text so larger text settings do not clip longer labels.
+- Added French translations for every static QML translation key, including the topology-map legend and empty-state guidance, plus French dynamic translations for line-numbered metric errors, Set Toolkit validation, and quiz feedback.
+- Applied the bundled Readex Pro font consistently to Arabic UI text throughout the QML interface and Qt application fallback.
+- Added regression tests for French static-key coverage, dynamic feedback, wrapped/centered action controls, and the two-column theory layout.
+- Fixed the QML singleton import form for the shared appearance theme: import the directory without a namespace alias so `Theme.*` resolves to the singleton type rather than an empty namespace; added a regression assertion.
+
+### Remaining localization work
+- The French exercise-bank statements, subquestions, solution explanations, quiz prompts/options, and Complete Spaces theory lessons are not yet fully translated. They must be translated and covered by dedicated tests before the French localization can be considered complete or v1.0.0 can move to release verification.
+- Windows runtime rendering and visual review remain required; CI validates the Python regression suite, not the final QML appearance. In particular, verify contrast and spacing across all laboratories in both themes.
+
 # TopoLab — Changelog
+
+## Unreleased — Arabic typography, empty-set rendering, and localization
+
+### Improved
+- Bundled the official Readex Pro variable font and its SIL Open Font License; Arabic interface text now uses Readex Pro without requiring a system-wide font installation.
+- Reworked standalone empty-set output into a larger, bold symbol in result cards, MathPad, closed-set chips, and induced-topology results.
 
 ## Unreleased — Arabic localization, mixed-direction math, and exercise coverage
 
 ### Improved
+- Completed Arabic localization for the visible exercise/quiz content and Complete Spaces theory view, including source labels, assumptions, proof strategies, proof steps, and conclusions.
+- Routed remaining QML status labels and example placeholders through the language controller; localized Set Toolkit explanations and dynamic validation messages.
+- Added regression checks for Arabic coverage of static QML translation keys, displayed exercise/quiz content, all Complete Spaces theory lessons, and dynamic line-numbered errors.
+- Fixed a singleton-tuple data bug in the open-unit-interval completeness proof so its single assumption remains one item instead of being split into characters.
+- Removed an accidental tracked diff-summary artifact and reconciled historical audit counts with the current 32-exercise / 73-quiz repository state.
 - Added Arabic translations for the topology map title, legends, empty-state message, set-layer labels, and explanatory notes.
 - Added Arabic translations for exercise titles, topics, statements, and subquestions across N1–N3 and the Chapter 2–3 exercise sets; translated all 73 quiz prompts and explanations, the prose answer choices, and all exercise-bank solution explanations.
 - Added Arabic translations for common mathematical validation, metric-input, topology, set-operation, map/function, MathPad, set-result, formula-fallback, and quiz-feedback messages.
 - Added Unicode bidirectional isolates for parenthesized and mixed-bracket intervals such as (0;1), [0,1), and (0,1], set-builder expressions, Greek symbols, Latin identifiers, and compact formulas; sentence punctuation stays outside the isolated run. Added a script-detection helper for QML text alignment.
 - Kept formula rendering, metric expressions, mathematical sets, generated set lists, and mathematical input controls left-to-right instead of mirroring them with the surrounding interface; added script-aware alignment so formula-only exercise and quiz text stays LTR while Arabic prose aligns RTL. Free-writing proof drafts now align to the right in Arabic mode while remaining left-aligned in English/French.
-- Added a modest Arabic typography scale adjustment, improved page-heading line spacing and hierarchy, and switched the application fallback font to Segoe UI when Arabic is selected.
+- Added a modest Arabic typography scale adjustment, improved page-heading line spacing and hierarchy, and switched the application fallback font to bundled Readex Pro when Arabic is selected.
 - Localized the author credit as صلاح الدين بورقبة in Arabic.
 
 ### Scope and verification notes
 - Mathematical notation and user-entered expressions remain unchanged.
-- Some quiz answer choices and parts of the longer theorem/lesson walkthroughs still need translation entries; unknown source strings intentionally fall back to their original wording.
+- The visible exercise bank, all 73 quiz prompts/options/explanations, and all 12 Complete Spaces theory lessons (four core definitions plus eight proof walkthroughs) now have Arabic entries. General Chapter 1–3 proof-library modules that are not currently surfaced by the QML interface remain outside this localization pass; unknown source strings still fall back to their original wording.
 - The topology diagram's content is not mirrored; only the surrounding interface layout follows RTL.
 - Windows runtime rendering and visual review remain required. CI validates the Python regression suite, not the final QML appearance.
 
@@ -26,7 +60,7 @@
 - Added French and Arabic translations for the main shell, navigation, page headings, primary controls, mathematical input panel, and reusable UI components.
 - Exposed the localized topology, set-theory, and metric-space glossary through the language controller.
 - Added Arabic right-to-left mirroring for the application shell, navigation, page layouts, and dialogs.
-- Kept mathematical entry controls left-to-right and selected Segoe UI for Arabic UI text to improve glyph coverage.
+- Kept mathematical entry controls left-to-right and selected bundled Readex Pro for Arabic UI text.
 
 ### Scope note
 - User-authored mathematical input, symbols, formulas, and set notation remain unchanged.
@@ -63,7 +97,7 @@ This is the single canonical project history. Git commit history remains the aut
 - No standalone Complete Spaces lecture PDF was supplied; the lesson content is based on the instructor's Sheet N3 and states its assumptions.
 
 ### Verification
-- GitHub Actions: 345 tests passed on Python 3.12.
+- GitHub Actions: 348 tests passed on Python 3.12 at the v0.24.0 baseline; the current v1.0.0 preparation branch passes 352 tests.
 - Windows Qt/QML launch and visual review remain pending.
 - No v1.0.0 release has been published.
 

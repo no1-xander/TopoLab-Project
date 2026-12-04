@@ -4,6 +4,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 import "../theme/Palette.js" as Palette
+import "../theme"
 import "../components"
 
 Item {
@@ -44,8 +45,8 @@ Item {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("01 / UNDERLYING SET")
-                        color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        color: Theme.cyan
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
@@ -53,7 +54,7 @@ Item {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("Define the universe X")
-                        color: Palette.textPrimary
+                        color: Theme.textPrimary
                         font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
@@ -65,19 +66,19 @@ Item {
 
                         Layout.fillWidth: true
                         text: "1, 2, 3"
-                        placeholderText: "Example: 1, 2, 3"
+                        placeholderText: languageController.translate("Example: 1, 2, 3")
 
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
-                        color: Palette.textPrimary
+                        color: Theme.textPrimary
                         selectByMouse: true
 
                         background: Rectangle {
                             radius: 9
-                            color: Palette.sidebar
+                            color: Theme.sidebar
                             border.color: universeInput.activeFocus
-                                          ? Palette.cyan
-                                          : Palette.border
+                                          ? Theme.cyan
+                                          : Theme.border
                             border.width: 1
                         }
 
@@ -94,7 +95,7 @@ Item {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("Separate elements with commas. The elements must be letters, numbers, or underscores.")
-                        color: Palette.textSecondary
+                        color: Theme.textSecondary
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
@@ -113,8 +114,8 @@ Item {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("02 / BASIS LABORATORY")
-                        color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        color: Theme.cyan
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
@@ -122,14 +123,14 @@ Item {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("Test a family of subsets")
-                        color: Palette.textPrimary
+                        color: Theme.textPrimary
                         font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
 
                     Text {
                         text: languageController.languageCode && languageController.translate("Enter one subset per line. The application checks the covering and intersection conditions.")
-                        color: Palette.textSecondary
+                        color: Theme.textSecondary
                         font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
@@ -146,18 +147,18 @@ Item {
                         text: "{1, 2}\n{2, 3}\n{2}"
                         placeholderText: "{1, 2}\n{2, 3}\n{2}"
 
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
-                        color: Palette.textPrimary
+                        color: Theme.textPrimary
                         selectByMouse: true
                         wrapMode: TextEdit.NoWrap
 
                         background: Rectangle {
                             radius: 9
-                            color: Palette.sidebar
+                            color: Theme.sidebar
                             border.color: basisInput.activeFocus
-                                          ? Palette.cyan
-                                          : Palette.border
+                                          ? Theme.cyan
+                                          : Theme.border
                             border.width: 1
                         }
 
@@ -184,8 +185,8 @@ Item {
 
                         contentItem: Text {
                             text: parent.text
-                            color: Palette.parchment
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                            color: Theme.parchment
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.DemiBold
                             horizontalAlignment: Text.AlignHCenter
@@ -194,9 +195,9 @@ Item {
 
                         background: Rectangle {
                             radius: 9
-                            color: parent.down ? Palette.terracotta
-                                 : parent.hovered ? Palette.panelSoft : Palette.panelRaised
-                            border.color: parent.activeFocus ? Palette.cyan : parent.hovered ? Palette.terracottaBright : Palette.terracotta
+                            color: parent.down ? Theme.terracotta
+                                 : parent.hovered ? Theme.panelSoft : Theme.panelRaised
+                            border.color: parent.activeFocus ? Theme.cyan : parent.hovered ? Theme.terracottaBright : Theme.terracotta
                             border.width: 1
                         }
                     }
@@ -208,12 +209,12 @@ Item {
                         text: languageController.translate(basisResult.message || "")
 
                         color: basisResult.ok === false
-                               ? Palette.warning
+                               ? Theme.warning
                                : basisResult.isBasis
-                                 ? Palette.success
-                                 : Palette.warning
+                                 ? Theme.success
+                                 : Theme.warning
 
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                         wrapMode: Text.WordWrap
@@ -225,8 +226,8 @@ Item {
 
                         text: languageController.languageCode && languageController.translate("GENERATED TOPOLOGY τ")
 
-                        color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        color: Theme.cyan
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
@@ -238,8 +239,8 @@ Item {
                         visible: basisResult.isBasis === true
 
                         radius: 9
-                        color: Palette.sidebar
-                        border.color: Palette.border
+                        color: Theme.sidebar
+                        border.color: Theme.border
                         border.width: 1
 
                         ColumnLayout {
@@ -259,8 +260,8 @@ Item {
 
                                     Layout.fillWidth: true
                                     text: modelData
-                                    color: Palette.textPrimary
-                                    font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                                    color: Theme.textPrimary
+                                    font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                                     font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale * languageController.fontScale)
                                     wrapMode: Text.WordWrap
                                 }
@@ -276,7 +277,7 @@ Item {
 
                         text: (basisResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n")
 
-                        color: Palette.warning
+                        color: Theme.warning
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
@@ -294,8 +295,8 @@ Item {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("03 / SUBBASIS LABORATORY")
-                        color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        color: Theme.cyan
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
@@ -303,14 +304,14 @@ Item {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("Generate a topology from a subbasis")
-                        color: Palette.textPrimary
+                        color: Theme.textPrimary
                         font.pixelSize: Palette.scaled(Palette.sectionTitleSize, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
 
                     Text {
                         text: languageController.languageCode && languageController.translate("Enter a family of subsets. TopoLab calculates all distinct finite intersections, then generates the topology.")
-                        color: Palette.textSecondary
+                        color: Theme.textSecondary
                         font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
@@ -327,18 +328,18 @@ Item {
                         text: "{1, 2}\n{2, 3}"
                         placeholderText: "{1, 2}\n{2, 3}"
 
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
-                        color: Palette.textPrimary
+                        color: Theme.textPrimary
                         selectByMouse: true
                         wrapMode: TextEdit.NoWrap
 
                         background: Rectangle {
                             radius: 9
-                            color: Palette.sidebar
+                            color: Theme.sidebar
                             border.color: subbasisInput.activeFocus
-                                          ? Palette.cyan
-                                          : Palette.border
+                                          ? Theme.cyan
+                                          : Theme.border
                             border.width: 1
                         }
 
@@ -365,8 +366,8 @@ Item {
 
                         contentItem: Text {
                             text: parent.text
-                            color: Palette.parchment
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                            color: Theme.parchment
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.DemiBold
                             horizontalAlignment: Text.AlignHCenter
@@ -376,9 +377,9 @@ Item {
                         background: Rectangle {
                             radius: 9
                             color: parent.down
-                                   ? Palette.terracotta
-                                   : Palette.panelRaised
-                            border.color: Palette.terracotta
+                                   ? Theme.terracotta
+                                   : Theme.panelRaised
+                            border.color: Theme.terracotta
                             border.width: 1
                         }
                     }
@@ -390,10 +391,10 @@ Item {
                         text: languageController.translate(subbasisResult.message || "")
 
                         color: subbasisResult.ok === false
-                               ? Palette.warning
-                               : Palette.success
+                               ? Theme.warning
+                               : Theme.success
 
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                         wrapMode: Text.WordWrap
@@ -406,8 +407,8 @@ Item {
 
                         text: languageController.languageCode && languageController.translate("FINITE INTERSECTIONS")
 
-                        color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        color: Theme.cyan
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
@@ -419,8 +420,8 @@ Item {
                         visible: subbasisResult.ok === true
 
                         radius: 9
-                        color: Palette.sidebar
-                        border.color: Palette.border
+                        color: Theme.sidebar
+                        border.color: Theme.border
                         border.width: 1
 
                         ColumnLayout {
@@ -438,8 +439,8 @@ Item {
 
                                     Layout.fillWidth: true
                                     text: modelData
-                                    color: Palette.textPrimary
-                                    font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                                    color: Theme.textPrimary
+                                    font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                                     font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
                                     wrapMode: Text.WordWrap
                                 }
@@ -454,8 +455,8 @@ Item {
 
                         text: languageController.languageCode && languageController.translate("GENERATED TOPOLOGY τ")
 
-                        color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        color: Theme.cyan
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
@@ -467,8 +468,8 @@ Item {
                         visible: subbasisResult.ok === true
 
                         radius: 9
-                        color: Palette.sidebar
-                        border.color: Palette.border
+                        color: Theme.sidebar
+                        border.color: Theme.border
                         border.width: 1
 
                         ColumnLayout {
@@ -486,8 +487,8 @@ Item {
 
                                     Layout.fillWidth: true
                                     text: modelData
-                                    color: Palette.textPrimary
-                                    font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                                    color: Theme.textPrimary
+                                    font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                                     font.pixelSize: Palette.scaled(15, appearanceController.uiScale * languageController.fontScale)
                                     wrapMode: Text.WordWrap
                                 }
@@ -503,7 +504,7 @@ Item {
 
                         text: (subbasisResult.errors || []).map(function(item) { return languageController.translate(item) }).join("\n")
 
-                        color: Palette.warning
+                        color: Theme.warning
                         font.pixelSize: Palette.resultScaled(12, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }

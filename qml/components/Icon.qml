@@ -4,7 +4,7 @@ Item {
     id: root
 
     property string name: "shapes"
-    property int iconSize: 22
+    property int iconSize: 24
     property real iconOpacity: 1.0
 
     implicitWidth: iconSize

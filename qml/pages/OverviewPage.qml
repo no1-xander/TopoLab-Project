@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
+import "../theme"
 import "../components"
 
 Item {
@@ -43,8 +44,8 @@ Item {
                 Layout.fillWidth: true
                 Layout.preferredHeight: root.width > 720 ? 204 : 238
                 padding: 24
-                surfaceColor: Palette.panelSoft
-                outlineColor: "#76503F"
+                surfaceColor: Theme.panelSoft
+                outlineColor: Theme.textSecondary
 
                 RowLayout {
                     Layout.fillWidth: true
@@ -56,16 +57,16 @@ Item {
                         spacing: 10
                         Text {
                             text: languageController.languageCode && languageController.translate("BEGIN WITH A SPACE")
-                            color: Palette.cyan
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                            color: Theme.cyan
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.Bold
                             font.letterSpacing: 1.5
                         }
                         Text {
                             text: languageController.languageCode && languageController.translate("Explore the topology of a set.")
-                            color: Palette.textPrimary
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                            color: Theme.textPrimary
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                             font.pixelSize: Palette.scaled(29, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.DemiBold
                             wrapMode: Text.WordWrap
@@ -73,8 +74,8 @@ Item {
                         }
                         Text {
                             text: languageController.languageCode && languageController.translate("Enter X and a topology τ. Validate the axioms, choose a subset, then see how its interior, closure and boundary relate.")
-                            color: Palette.textSecondary
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                            color: Theme.textSecondary
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true
@@ -93,8 +94,8 @@ Item {
                         Layout.maximumWidth: root.width > 720 ? 164 : 0
                         Layout.preferredHeight: 148
                         radius: 22
-                        color: "#2D1B15"
-                        border.color: "#76503F"
+                        color: Theme.textPrimary
+                        border.color: Theme.textSecondary
                         border.width: 1
                         visible: root.width > 720
 
@@ -106,7 +107,7 @@ Item {
                         }
                         Rectangle {
                             width: 12; height: 12; radius: 6
-                            color: Palette.cyan
+                            color: Theme.cyan
                             anchors.right: parent.right
                             anchors.top: parent.top
                             anchors.rightMargin: 23
@@ -114,7 +115,7 @@ Item {
                         }
                         Rectangle {
                             width: 9; height: 9; radius: 5
-                            color: Palette.terracottaBright
+                            color: Theme.terracottaBright
                             anchors.left: parent.left
                             anchors.bottom: parent.bottom
                             anchors.leftMargin: 28
@@ -129,8 +130,8 @@ Item {
                 spacing: 8
                 Text {
                     text: languageController.languageCode && languageController.translate("QUICK ACTIONS")
-                    color: Palette.textPrimary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    color: Theme.textPrimary
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                     font.weight: Font.Bold
                     font.letterSpacing: 0.8
@@ -138,8 +139,8 @@ Item {
                 Item { Layout.fillWidth: true }
                 Text {
                     text: languageController.languageCode && languageController.translate("Choose a workspace")
-                    color: Palette.textSecondary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    color: Theme.textSecondary
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                 }
             }
@@ -159,8 +160,8 @@ Item {
                         Layout.fillWidth: true
                         Layout.preferredHeight: root.width >= 570 ? 116 : 132
                         radius: Palette.radiusLarge
-                        color: actionMouse.containsMouse ? Palette.panelRaised : Palette.panel
-                        border.color: actionMouse.containsMouse ? "#8A5A45" : Palette.border
+                        color: actionMouse.containsMouse ? Theme.panelRaised : Theme.panel
+                        border.color: actionMouse.containsMouse ? Theme.terracottaBright : Theme.border
                         border.width: 1
 
                         RowLayout {
@@ -172,13 +173,13 @@ Item {
                                 Layout.preferredWidth: 44
                                 Layout.preferredHeight: 44
                                 radius: 13
-                                color: Palette.panelSoft
-                                border.color: Palette.border
+                                color: Theme.panelSoft
+                                border.color: Theme.border
                                 border.width: 1
                                 Icon {
                                     anchors.centerIn: parent
                                     name: actionCard.modelData.icon
-                                    iconSize: 23
+                                    iconSize: 25
                                 }
                             }
 
@@ -187,16 +188,16 @@ Item {
                                 spacing: 4
                                 Text {
                                     text: actionCard.modelData.tag
-                                    color: Palette.cyan
-                                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                    color: Theme.cyan
+                                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                     font.pixelSize: Palette.scaled(9, appearanceController.uiScale * languageController.fontScale)
                                     font.weight: Font.Bold
                                     font.letterSpacing: 1.0
                                 }
                                 Text {
                                     text: actionCard.modelData.title
-                                    color: Palette.textPrimary
-                                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                    color: Theme.textPrimary
+                                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                     font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale)
                                     font.weight: Font.DemiBold
                                     wrapMode: Text.WordWrap
@@ -204,8 +205,8 @@ Item {
                                 }
                                 Text {
                                     text: actionCard.modelData.detail
-                                    color: Palette.textSecondary
-                                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                    color: Theme.textSecondary
+                                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
@@ -241,15 +242,15 @@ Item {
                         spacing: 4
                         Text {
                             text: languageController.languageCode && languageController.translate("A mathematical tool, not just a calculator.")
-                            color: Palette.textPrimary
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                            color: Theme.textPrimary
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                             font.pixelSize: Palette.scaled(19, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.DemiBold
                         }
                         Text {
                             text: languageController.languageCode && languageController.translate("TopoLab is designed to make the structure behind each result visible: the set, the topology, and the definitions that connect them.")
-                            color: Palette.textSecondary
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                            color: Theme.textSecondary
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true

@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Window
 import "theme/Palette.js" as Palette
+import "theme"
 import "components"
 
 ApplicationWindow {
@@ -13,10 +14,33 @@ ApplicationWindow {
     minimumWidth: 980
     minimumHeight: 700
     title: languageController.languageCode && languageController.translate("TopoLab — Interactive Topology Laboratory")
-    color: Palette.canvas
+    color: Theme.canvas
+
+    // Give native Qt Quick Controls the same palette as custom QML components.
+    // Without this, ComboBox, TextArea, dialogs, and menus can fall back to
+    // the platform's stark black/white defaults.
+    palette.window: Theme.canvas
+    palette.windowText: Theme.textPrimary
+    palette.base: Theme.inputSurface
+    palette.alternateBase: Theme.panelRaised
+    palette.text: Theme.inputText
+    palette.button: Theme.panelRaised
+    palette.buttonText: Theme.textPrimary
+    palette.brightText: Theme.textPrimary
+    palette.highlight: Theme.cyan
+    palette.highlightedText: Theme.textDark
+    palette.placeholderText: Theme.inputPlaceholder
+    palette.toolTipBase: Theme.panelRaised
+    palette.toolTipText: Theme.textPrimary
+    palette.mid: Theme.border
+    palette.dark: Theme.sidebar
+    palette.light: Theme.panelSoft
+
     property string creatorName: languageController.isRtl ? "صلاح الدين بورقبة" : "Salah Eddine Bouragba"
     property string appDescription: languageController.languageCode && languageController.translate("An interactive laboratory for learning and exploring topology.")
     property real uiScale: appearanceController.uiScale
+
+    Component.onCompleted: Theme.setLightMode(appearanceController.isLight)
 
     property int activePage: 0
     property var backHistory: []
@@ -87,7 +111,7 @@ ApplicationWindow {
 
     Rectangle {
         anchors.fill: parent
-        color: Palette.canvas
+        color: Theme.canvas
 
         RowLayout {
             anchors.fill: parent
@@ -101,7 +125,7 @@ ApplicationWindow {
                 Layout.minimumWidth: 216
                 Layout.maximumWidth: 252
                 Layout.fillHeight: true
-                color: Palette.sidebar
+                color: Theme.sidebar
                 border.width: 0
 
                 ColumnLayout {
@@ -119,14 +143,14 @@ ApplicationWindow {
                         spacing: 11
                         Rectangle {
                             width: 39; height: 39; radius: 12
-                            color: Palette.terracotta
+                            color: Theme.terracotta
                             border.color: "#D17A58"; border.width: 1
-                            Text { anchors.centerIn: parent; text: "τ"; color: Palette.textPrimary; font.pixelSize: Palette.scaled(27, appearanceController.uiScale * languageController.fontScale); font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont }
+                            Text { anchors.centerIn: parent; text: "τ"; color: Theme.sidebarText; font.pixelSize: Palette.scaled(27, appearanceController.uiScale * languageController.fontScale); font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont }
                         }
                         ColumnLayout {
                             spacing: 1
-                            Text { Layout.fillWidth: true; text: "TopoLab"; color: Palette.textPrimary; font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont; font.pixelSize: Palette.scaled(22, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold; font.letterSpacing: 0.2; elide: Text.ElideRight }
-                            Text { Layout.fillWidth: true; text: languageController.languageCode && languageController.translate("INTERACTIVE TOPOLOGY LAB"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(9, appearanceController.uiScale * languageController.fontScale); font.letterSpacing: 0.8; elide: Text.ElideRight }
+                            Text { Layout.fillWidth: true; text: "TopoLab"; color: Theme.sidebarText; font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont; font.pixelSize: Palette.scaled(22, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold; font.letterSpacing: 0.2; wrapMode: Text.WordWrap }
+                            Text { Layout.fillWidth: true; text: languageController.languageCode && languageController.translate("INTERACTIVE TOPOLOGY LAB"); color: Theme.sidebarMuted; font.pixelSize: Palette.scaled(9, appearanceController.uiScale * languageController.fontScale); font.letterSpacing: 0.8; wrapMode: Text.WordWrap }
                         }
                     }
 
@@ -135,12 +159,12 @@ ApplicationWindow {
                         Layout.topMargin: 21
                         Layout.bottomMargin: 18
                         height: 1
-                        color: Palette.border
+                        color: Theme.sidebarBorder
                     }
 
                     Text {
                         text: languageController.languageCode && languageController.translate("WORKSPACE")
-                        color: "#8F7567"
+                        color: Theme.sidebarMuted
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.5
@@ -152,7 +176,7 @@ ApplicationWindow {
 
                     Text {
                         text: languageController.languageCode && languageController.translate("MATHEMATICAL TOOLS")
-                        color: "#8F7567"
+                        color: Theme.sidebarMuted
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.5
@@ -173,33 +197,34 @@ ApplicationWindow {
                     Rectangle {
                         Layout.fillWidth: true
                         height: 1
-                        color: Palette.border
+                        color: Theme.sidebarBorder
                         Layout.bottomMargin: 13
                     }
 
                     Rectangle {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 76
+                        Layout.preferredHeight: Math.max(76, statusContent.implicitHeight + 22)
                         radius: 12
-                        color: "#2B1A14"
-                        border.color: Palette.border
+                        color: Theme.sidebarPanel
+                        border.color: Theme.sidebarBorder
                         border.width: 1
                         ColumnLayout {
+                            id: statusContent
                             anchors.fill: parent
                             anchors.margins: 11
                             spacing: 4
                             RowLayout {
-                                Text { text: languageController.languageCode && languageController.translate("ENGINE STATUS"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale); font.letterSpacing: 1.1; font.weight: Font.Bold }
+                                Text { text: languageController.languageCode && languageController.translate("ENGINE STATUS"); color: Theme.sidebarMuted; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale); font.letterSpacing: 1.1; font.weight: Font.Bold }
                                 Item { Layout.fillWidth: true }
-                                Rectangle { width: 6; height: 6; radius: 3; color: Palette.success }
+                                Rectangle { width: 6; height: 6; radius: 3; color: Theme.success }
                             }
-                            Text { text: languageController.languageCode && languageController.translate("Interactive math workspace"); color: Palette.textPrimary; font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold }
-                            Text { text: languageController.languageCode && languageController.translate("Finite-space engine: ready"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale) }
+                            Text { text: languageController.languageCode && languageController.translate("Interactive math workspace"); color: Theme.sidebarText; font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale); font.weight: Font.DemiBold }
+                            Text { text: languageController.languageCode && languageController.translate("Finite-space engine: ready"); color: Theme.sidebarMuted; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale) }
                         }
                     }
                     Text {
                         text: languageController.languageCode && languageController.translate("TOPOLAB  ·  VERSION ") + Qt.application.version
-                        color: "#80685C"
+                        color: Theme.sidebarMuted
                         font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                         font.letterSpacing: 0.8
                         Layout.topMargin: 13
@@ -219,11 +244,12 @@ ApplicationWindow {
 
                 Rectangle {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 84
-                    color: "#2D1913"
+                    Layout.preferredHeight: Math.max(84, pageHeaderContent.implicitHeight + 24)
+                    color: Theme.headerSurface
                     border.width: 0
 
                     RowLayout {
+                        id: pageHeaderContent
                         anchors.fill: parent
                         layoutDirection: languageController.isRtl ? Qt.RightToLeft : Qt.LeftToRight
                         anchors.leftMargin: window.width < 1180 ? 18 : 27
@@ -237,17 +263,19 @@ ApplicationWindow {
                             spacing: 3
                             Text {
                                 text: window.pageTitles[window.activePage]
-                                color: Palette.textPrimary
-                                font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                                color: Theme.textPrimary
+                                font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                                 font.pixelSize: Palette.scaled(22, appearanceController.uiScale * languageController.fontScale)
                                 font.weight: Font.DemiBold
-                                elide: Text.ElideRight
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
                             }
                             Text {
                                 text: window.pageSubtitles[window.activePage]
-                                color: Palette.textSecondary
+                                color: Theme.textSecondary
                                 font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
-                                elide: Text.ElideRight
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
                             }
                         }
 
@@ -266,14 +294,14 @@ ApplicationWindow {
                             ToolTip.text: languageController.languageCode && languageController.translate("Go back (Alt+Left / Mouse 4)")
                             background: Rectangle {
                                 radius: 10
-                                color: parent.down ? Palette.panelSoft : (parent.hovered && parent.enabled ? Palette.panelRaised : "transparent")
-                                border.color: parent.hovered && parent.enabled ? Palette.terracottaBright : Palette.border
+                                color: parent.down ? Theme.panelSoft : (parent.hovered && parent.enabled ? Theme.panelRaised : "transparent")
+                                border.color: parent.hovered && parent.enabled ? Theme.terracottaBright : Theme.border
                                 border.width: 1
                                 opacity: parent.enabled ? 1 : 0.42
                             }
                             contentItem: Text {
                                 text: "‹"
-                                color: Palette.textPrimary
+                                color: Theme.textPrimary
                                 font.pixelSize: Palette.scaled(27, appearanceController.uiScale * languageController.fontScale)
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
@@ -289,14 +317,14 @@ ApplicationWindow {
                             ToolTip.text: languageController.languageCode && languageController.translate("Go forward (Alt+Right / Mouse 5)")
                             background: Rectangle {
                                 radius: 10
-                                color: parent.down ? Palette.panelSoft : (parent.hovered && parent.enabled ? Palette.panelRaised : "transparent")
-                                border.color: parent.hovered && parent.enabled ? Palette.terracottaBright : Palette.border
+                                color: parent.down ? Theme.panelSoft : (parent.hovered && parent.enabled ? Theme.panelRaised : "transparent")
+                                border.color: parent.hovered && parent.enabled ? Theme.terracottaBright : Theme.border
                                 border.width: 1
                                 opacity: parent.enabled ? 1 : 0.42
                             }
                             contentItem: Text {
                                 text: "›"
-                                color: Palette.textPrimary
+                                color: Theme.textPrimary
                                 font.pixelSize: Palette.scaled(27, appearanceController.uiScale * languageController.fontScale)
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
@@ -316,7 +344,7 @@ ApplicationWindow {
                             onClicked: settingsPopup.open()
                             contentItem: Text {
                                 text: "⚙"
-                                color: Palette.textPrimary
+                                color: Theme.textPrimary
                                 font.family: "Segoe UI Symbol"
                                 font.pixelSize: 21
                                 horizontalAlignment: Text.AlignHCenter
@@ -328,26 +356,40 @@ ApplicationWindow {
                             Layout.preferredWidth: 174
                             Layout.minimumWidth: 154
                             Layout.maximumWidth: 174
-                            Layout.preferredHeight: 40
+                            Layout.preferredHeight: Math.max(40, appInfoContent.implicitHeight + 18)
                             Layout.minimumHeight: 40
-                            Layout.maximumHeight: 40
                             onClicked: appInfoDialog.open()
                             background: Rectangle {
                                 radius: Palette.radiusMedium
-                                color: parent.down ? Palette.panelSoft : Palette.panelRaised
-                                border.color: parent.hovered ? Palette.terracottaBright : Palette.border
+                                color: parent.down ? Theme.panelSoft : Theme.panelRaised
+                                border.color: parent.hovered ? Theme.terracottaBright : Theme.border
                                 border.width: 1
                                 Behavior on color { ColorAnimation { duration: 140 } }
                             }
                             contentItem: RowLayout {
-                                spacing: 9
-                                Icon { name: "help-circle"; iconSize: 17; iconOpacity: 0.95 }
+                                id: appInfoContent
+                                anchors.fill: parent
+                                anchors.leftMargin: 10
+                                anchors.rightMargin: 10
+                                spacing: 8
+                                Icon {
+                                    name: "help-circle"
+                                    iconSize: 20
+                                    iconOpacity: 0.95
+                                    Layout.alignment: Qt.AlignVCenter
+                                }
                                 Text {
                                     text: languageController.languageCode && languageController.translate("Application info")
-                                    color: Palette.textPrimary
-                                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                    color: Theme.textPrimary
+                                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                                     font.weight: Font.DemiBold
+                                    horizontalAlignment: Text.AlignHCenter
+                                    verticalAlignment: Text.AlignVCenter
+                                    wrapMode: Text.WordWrap
+                                    elide: Text.ElideNone
+                                    Layout.fillWidth: true
+                                    Layout.fillHeight: true
                                 }
                             }
                         }
@@ -357,7 +399,7 @@ ApplicationWindow {
                         anchors.bottom: parent.bottom
                         width: parent.width
                         height: 1
-                        color: Palette.border
+                        color: Theme.border
                     }
                 }
 
@@ -381,7 +423,7 @@ ApplicationWindow {
                     Rectangle {
                         anchors.fill: parent
                         visible: pageLoader.status === Loader.Error
-                        color: Palette.canvas
+                        color: Theme.canvas
 
                         ColumnLayout {
                             anchors.centerIn: parent
@@ -390,8 +432,8 @@ ApplicationWindow {
 
                             Text {
                                 text: languageController.languageCode && languageController.translate("This workspace could not be loaded.")
-                                color: Palette.textPrimary
-                                font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                                color: Theme.textPrimary
+                                font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                                 font.pixelSize: Palette.scaled(24, appearanceController.uiScale * languageController.fontScale)
                                 font.weight: Font.DemiBold
                                 wrapMode: Text.WordWrap
@@ -399,8 +441,8 @@ ApplicationWindow {
                             }
                             Text {
                                 text: languageController.languageCode && languageController.translate("TopoLab is still running. Check the application terminal for the QML error, then return to Overview or try another workspace.")
-                                color: Palette.textSecondary
-                                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                color: Theme.textSecondary
+                                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                 font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                                 wrapMode: Text.WordWrap
                                 Layout.fillWidth: true
@@ -426,27 +468,27 @@ ApplicationWindow {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 29
-                    color: "#21130F"
+                    color: Theme.footerSurface
                     RowLayout {
                         anchors.fill: parent
                         layoutDirection: languageController.isRtl ? Qt.RightToLeft : Qt.LeftToRight
                         anchors.leftMargin: 27
                         anchors.rightMargin: 27
                         Text {
-                            text: pageLoader.status === Loader.Ready ? "PAGE READY"
-                                  : pageLoader.status === Loader.Error ? "PAGE ERROR"
-                                  : pageLoader.status === Loader.Loading ? "LOADING" : "STARTING"
-                            color: pageLoader.status === Loader.Error ? Palette.danger
-                                   : pageLoader.status === Loader.Ready ? Palette.success
-                                   : Palette.warning
+                            text: pageLoader.status === Loader.Ready ? languageController.translate("PAGE READY")
+                                  : pageLoader.status === Loader.Error ? languageController.translate("PAGE ERROR")
+                                  : pageLoader.status === Loader.Loading ? languageController.translate("LOADING") : languageController.translate("STARTING")
+                            color: pageLoader.status === Loader.Error ? Theme.danger
+                                   : pageLoader.status === Loader.Ready ? Theme.success
+                                   : Theme.warning
                             font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.Bold
                             font.letterSpacing: 1
                         }
-                        Text { text: "·"; color: Palette.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale) }
-                        Text { text: languageController.languageCode && languageController.translate("Local session"); color: Palette.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale) }
+                        Text { text: "·"; color: Theme.textSecondary; font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale) }
+                        Text { text: languageController.languageCode && languageController.translate("Local session"); color: Theme.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale) }
                         Item { Layout.fillWidth: true }
-                        Text { text: languageController.languageCode && languageController.translate("COURSE WORKSPACE  /  CHAPTERS 1–3"); color: "#8F7567"; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale); font.letterSpacing: 0.7 }
+                        Text { text: languageController.languageCode && languageController.translate("COURSE WORKSPACE  /  CHAPTERS 1–3"); color: Theme.textSecondary; font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale); font.letterSpacing: 0.7 }
                     }
                 }
             }
@@ -461,9 +503,9 @@ ApplicationWindow {
         width: 318
         padding: 18
         background: Rectangle {
-            color: Palette.panel
+            color: Theme.panel
             radius: Palette.radiusLarge
-            border.color: Palette.border
+            border.color: Theme.border
             border.width: 1
         }
 
@@ -476,15 +518,15 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 Text {
                     text: languageController.languageCode && languageController.translate("Settings")
-                    color: Palette.textPrimary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                    color: Theme.textPrimary
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                     font.pixelSize: Palette.scaled(17, appearanceController.uiScale * languageController.fontScale)
                     font.weight: Font.DemiBold
                 }
                 Item { Layout.fillWidth: true }
                 Text {
                     text: "⚙"
-                    color: Palette.terracottaBright
+                    color: Theme.terracottaBright
                     font.pixelSize: Palette.scaled(17, appearanceController.uiScale * languageController.fontScale)
                 }
             }
@@ -492,13 +534,45 @@ ApplicationWindow {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Palette.border
+                color: Theme.border
+            }
+
+            Text {
+                text: languageController.languageCode && languageController.translate("Appearance")
+                color: Theme.textPrimary
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
+                font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
+                font.weight: Font.DemiBold
+            }
+
+            HoverButton {
+                Layout.fillWidth: true
+                text: languageController.languageCode && languageController.translate(
+                    appearanceController.isLight ? "Switch to dark mode" : "Switch to light mode"
+                )
+                highlighted: appearanceController.isLight
+                onClicked: appearanceController.setLightMode(!appearanceController.isLight)
+            }
+
+            Text {
+                Layout.fillWidth: true
+                text: languageController.languageCode && languageController.translate("Use the light or dark appearance for the workspace.")
+                color: Theme.textSecondary
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
+                font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
+                wrapMode: Text.WordWrap
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                height: 1
+                color: Theme.border
             }
 
             Text {
                 text: languageController.languageCode && languageController.translate("Font size")
-                color: Palette.textPrimary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                color: Theme.textPrimary
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.DemiBold
             }
@@ -507,15 +581,15 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 Text {
                     text: languageController.languageCode && languageController.translate("Interface text size")
-                    color: Palette.textSecondary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    color: Theme.textSecondary
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                 }
                 Item { Layout.fillWidth: true }
                 Text {
                     text: Math.round(window.uiScale * 100) + "%"
-                    color: Palette.cyan
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    color: Theme.cyan
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                     font.weight: Font.Bold
                 }
@@ -535,15 +609,15 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 Text {
                     text: languageController.languageCode && languageController.translate("Compact")
-                    color: Palette.textSecondary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    color: Theme.textSecondary
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 }
                 Item { Layout.fillWidth: true }
                 Text {
                     text: languageController.languageCode && languageController.translate("Large")
-                    color: Palette.textSecondary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    color: Theme.textSecondary
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 }
                 HoverButton {
@@ -551,13 +625,13 @@ ApplicationWindow {
                     onClicked: appearanceController.setUiScale(1.0)
                     background: Rectangle {
                         radius: 7
-                        color: parent.down ? Palette.panelSoft : parent.hovered ? Palette.panelSoft : Palette.panelRaised
-                        border.color: parent.activeFocus ? Palette.cyan : parent.hovered ? Palette.terracottaBright : Palette.border
+                        color: parent.down ? Theme.panelSoft : parent.hovered ? Theme.panelSoft : Theme.panelRaised
+                        border.color: parent.activeFocus ? Theme.cyan : parent.hovered ? Theme.terracottaBright : Theme.border
                     }
                     contentItem: Text {
                         text: parent.text
-                        color: Palette.textPrimary
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        color: Theme.textPrimary
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
@@ -568,13 +642,13 @@ ApplicationWindow {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Palette.border
+                color: Theme.border
             }
 
             Text {
                 text: languageController.languageCode && languageController.translate("Language")
-                color: Palette.textPrimary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                color: Theme.textPrimary
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.DemiBold
             }
@@ -593,8 +667,8 @@ ApplicationWindow {
             Text {
                 Layout.fillWidth: true
                 text: languageController.languageCode && languageController.translate("Your language preference is saved and applied immediately.")
-                color: Palette.textSecondary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                color: Theme.textSecondary
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 wrapMode: Text.WordWrap
             }
@@ -618,6 +692,11 @@ ApplicationWindow {
         function onForwardRequested() { window.goForward() }
     }
 
+    Connections {
+        target: appearanceController
+        function onThemeChanged() { Theme.setLightMode(appearanceController.isLight) }
+    }
+
     Dialog {
         id: appInfoDialog
         parent: Overlay.overlay
@@ -628,9 +707,9 @@ ApplicationWindow {
         padding: 24
 
         background: Rectangle {
-            color: Palette.panel
+            color: Theme.panel
             radius: Palette.radiusLarge
-            border.color: Palette.border
+            border.color: Theme.border
             border.width: 1
         }
 
@@ -647,12 +726,12 @@ ApplicationWindow {
                     Layout.preferredWidth: 48
                     Layout.preferredHeight: 48
                     radius: 14
-                    color: Palette.terracotta
+                    color: Theme.terracotta
                     Text {
                         anchors.centerIn: parent
                         text: "τ"
-                        color: Palette.textPrimary
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                        color: Theme.textPrimary
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                         font.pixelSize: Palette.scaled(31, appearanceController.uiScale * languageController.fontScale)
                     }
                 }
@@ -662,15 +741,15 @@ ApplicationWindow {
                     spacing: 2
                     Text {
                         text: "TopoLab"
-                        color: Palette.textPrimary
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                        color: Theme.textPrimary
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                         font.pixelSize: Palette.scaled(25, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.DemiBold
                     }
                     Text {
                         text: languageController.languageCode && languageController.translate("INTERACTIVE TOPOLOGY LABORATORY")
-                        color: Palette.cyan
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        color: Theme.cyan
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(9, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 1.1
@@ -681,8 +760,8 @@ ApplicationWindow {
             Text {
                 Layout.fillWidth: true
                 text: window.appDescription
-                color: Palette.textSecondary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                color: Theme.textSecondary
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(Palette.bodyLargeSize, appearanceController.uiScale * languageController.fontScale)
                 wrapMode: Text.WordWrap
             }
@@ -690,13 +769,13 @@ ApplicationWindow {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Palette.border
+                color: Theme.border
             }
 
             Text {
                 text: languageController.languageCode && languageController.translate("CREATED BY")
-                color: Palette.cyan
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                color: Theme.cyan
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(Palette.labelSize, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.Bold
                 font.letterSpacing: 1.2
@@ -704,16 +783,16 @@ ApplicationWindow {
 
             Text {
                 text: window.creatorName
-                color: Palette.textPrimary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+                color: Theme.textPrimary
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
                 font.pixelSize: Palette.scaled(21, appearanceController.uiScale * languageController.fontScale)
                 font.weight: Font.DemiBold
             }
 
             Text {
                 text: languageController.languageCode && languageController.translate("Version ") + Qt.application.version + (languageController.languageCode && languageController.translate("  ·  Built with Python, PySide6 and Qt Quick"))
-                color: Palette.textSecondary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                color: Theme.textSecondary
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                 wrapMode: Text.WordWrap
                 Layout.fillWidth: true
@@ -728,14 +807,14 @@ ApplicationWindow {
             delegate: HoverButton {
                 background: Rectangle {
                     radius: 8
-                    color: parent.down ? Palette.terracotta : parent.hovered ? Palette.terracottaBright : Palette.terracotta
-                    border.color: parent.activeFocus ? Palette.cyan : "transparent"
+                    color: parent.down ? Theme.terracotta : parent.hovered ? Theme.terracottaBright : Theme.terracotta
+                    border.color: parent.activeFocus ? Theme.cyan : "transparent"
                     border.width: parent.activeFocus ? 1.4 : 0
                 }
                 contentItem: Text {
                     text: parent.text
-                    color: Palette.textPrimary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    color: Theme.textPrimary
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                     font.weight: Font.DemiBold
                     horizontalAlignment: Text.AlignHCenter

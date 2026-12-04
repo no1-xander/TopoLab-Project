@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
+import "../theme"
 
 ColumnLayout {
     id: root
@@ -11,8 +12,8 @@ ColumnLayout {
 
     Text {
         text: languageController.languageCode && languageController.translate(root.eyebrow).toUpperCase()
-        color: Palette.cyan
-        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+        color: Theme.cyan
+        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
         font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
         font.letterSpacing: languageController.isRtl ? 0 : 1.6
         font.weight: Font.DemiBold
@@ -20,8 +21,8 @@ ColumnLayout {
     }
     Text {
         text: languageController.languageCode && languageController.translate(root.title)
-        color: Palette.textPrimary
-        font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+        color: Theme.textPrimary
+        font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
         font.pixelSize: Palette.scaled(Palette.titleSize, appearanceController.uiScale * languageController.fontScale)
         font.weight: Font.Medium
         lineHeight: languageController.isRtl ? 1.28 : 1.12
@@ -30,8 +31,8 @@ ColumnLayout {
     }
     Text {
         text: languageController.languageCode && languageController.translate(root.description)
-        color: Palette.textSecondary
-        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+        color: Theme.textSecondary
+        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
         font.pixelSize: Palette.scaled(Palette.bodyLargeSize, appearanceController.uiScale * languageController.fontScale)
         lineHeight: languageController.isRtl ? 1.34 : 1.18
         wrapMode: Text.WordWrap

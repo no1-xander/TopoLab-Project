@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
+import "../theme"
 
 Rectangle {
     id: root
@@ -9,14 +10,14 @@ Rectangle {
     property string value: "—"
     property string detail: languageController.languageCode && languageController.translate("Description")
     property string glyph: "◈"
-    property color accent: Palette.cyan
+    property color accent: Theme.cyan
 
     Layout.fillWidth: true
-    Layout.preferredHeight: 128
+    Layout.preferredHeight: Math.max(128, metricContent.implicitHeight + 30)
     radius: 16
-    color: Palette.panel
+    color: Theme.panel
     border.width: 1
-    border.color: Palette.border
+    border.color: Theme.border
 
     Rectangle {
         width: 3
@@ -29,6 +30,7 @@ Rectangle {
     }
 
     ColumnLayout {
+        id: metricContent
         anchors.fill: parent
         anchors.leftMargin: 18
         anchors.rightMargin: 16
@@ -40,8 +42,10 @@ Rectangle {
             Layout.fillWidth: true
             Text {
                 text: root.eyebrow.toUpperCase()
-                color: Palette.textSecondary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+                color: Theme.textSecondary
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 font.letterSpacing: 1.1
                 font.weight: Font.DemiBold
@@ -50,23 +54,25 @@ Rectangle {
             Text {
                 text: root.glyph
                 color: root.accent
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(19, appearanceController.uiScale * languageController.fontScale)
             }
         }
 
         Text {
             text: root.value
-            color: Palette.textPrimary
-            font.family: languageController.isRtl ? "Segoe UI" : Palette.displayFont
+            color: Theme.textPrimary
+            font.family: languageController.isRtl ? "Readex Pro" : Palette.displayFont
             font.pixelSize: Palette.scaled(28, appearanceController.uiScale * languageController.fontScale)
             font.weight: Font.Medium
+            wrapMode: Text.WordWrap
+            Layout.fillWidth: true
         }
 
         Text {
             text: root.detail
-            color: Palette.textSecondary
-            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+            color: Theme.textSecondary
+            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
             font.pixelSize: Palette.resultScaled(13, appearanceController.uiScale * languageController.fontScale)
             wrapMode: Text.WordWrap
             Layout.fillWidth: true

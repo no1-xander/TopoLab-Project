@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../theme/Palette.js" as Palette
+import "../theme"
 import "."
 
 Item {
@@ -217,16 +218,16 @@ Item {
                     spacing: 3
                     Text {
                         text: languageController.translate("TOPOLOGY MAP")
-                        color: Palette.textPrimary
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        color: Theme.textPrimary
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(14, appearanceController.uiScale * languageController.fontScale)
                         font.weight: Font.Bold
                         font.letterSpacing: 0.8
                     }
                     Text {
                         text: languageController.translate("Colored outlines show membership in each visible set.")
-                        color: Palette.textSecondary
-                        font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                        color: Theme.textSecondary
+                        font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         wrapMode: Text.WordWrap
                     }
@@ -234,8 +235,8 @@ Item {
 
                 Text {
                     text: root.layerOptions.length + " " + languageController.translate("set layers")
-                    color: Palette.textSecondary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    color: Theme.textSecondary
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 }
             }
@@ -252,8 +253,8 @@ Item {
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
                     text: languageController.translate("Enter a finite underlying set to populate the map.")
-                    color: Palette.textSecondary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    color: Theme.textSecondary
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(13, appearanceController.uiScale * languageController.fontScale)
                 }
                 Canvas {
@@ -265,7 +266,7 @@ Item {
                 onPaint: {
                     var ctx = getContext("2d")
                     ctx.clearRect(0, 0, width, height)
-                    ctx.fillStyle = "#24150F"
+                    ctx.fillStyle = Theme.diagramSurface
                     ctx.fillRect(0, 0, width, height)
 
                     ctx.strokeStyle = "rgba(219, 194, 176, 0.09)"
@@ -285,7 +286,7 @@ Item {
 
                     var elements = root.parseUniverse()
                     if (!elements.length) {
-                        ctx.fillStyle = "#CBB5A7"
+                        ctx.fillStyle = Theme.diagramMuted
                         ctx.font = "13px sans-serif"
                         ctx.textAlign = "center"
                         return
@@ -300,7 +301,7 @@ Item {
 
                     for (var i = 0; i < elements.length; ++i) {
                         var point = positions[i]
-                        ctx.fillStyle = "#FFF5ED"
+                        ctx.fillStyle = Theme.diagramInk
                         ctx.font = "14px sans-serif"
                         ctx.textAlign = "center"
                         ctx.textBaseline = "middle"
@@ -316,11 +317,11 @@ Item {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 8
-                Rectangle { width: 9; height: 9; radius: 5; color: "#F3E6DC" }
+                Rectangle { width: 9; height: 9; radius: 5; color: Theme.diagramSurfaceSoft }
                 Text {
                     text: languageController.translate("Elements of X")
-                    color: Palette.textSecondary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    color: Theme.textSecondary
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 }
                 Item { Layout.fillWidth: true }
@@ -328,8 +329,8 @@ Item {
                     text: root.parseUniverse().length + languageController.translate(" points · ")
                           + root.layerOptions.filter(function (layer) { return layer.visible }).length
                           + languageController.translate(" sets shown")
-                    color: Palette.textSecondary
-                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                    color: Theme.textSecondary
+                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 }
             }
@@ -338,8 +339,8 @@ Item {
                 Layout.fillWidth: true
                 implicitHeight: visibilityColumn.implicitHeight + 22
                 radius: 12
-                color: Palette.sidebar
-                border.color: Palette.border
+                color: Theme.panelRaised
+                border.color: Theme.border
                 border.width: 1
 
                 ColumnLayout {
@@ -352,8 +353,8 @@ Item {
                         Layout.fillWidth: true
                         Text {
                             text: languageController.translate("SET VISIBILITY")
-                            color: Palette.textPrimary
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                            color: Theme.textPrimary
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                             font.weight: Font.Bold
                             font.letterSpacing: 0.9
@@ -361,8 +362,8 @@ Item {
                         Item { Layout.fillWidth: true }
                         Text {
                             text: languageController.translate("Toggle set outlines")
-                            color: Palette.textSecondary
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                            color: Theme.textSecondary
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                         }
                     }
@@ -378,16 +379,16 @@ Item {
                                 required property int index
                                 required property var modelData
                                 width: Math.min(250, visibilityColumn.width - 12)
-                                height: 38
+                                height: Math.max(38, layerLabelText.implicitHeight + 12)
                                 hoverEnabled: true
                                 checked: modelData.visible
                                 spacing: 7
                                 onToggled: root.setLayerVisible(index, checked)
                                 background: Rectangle {
                                     radius: 8
-                                    color: layerToggle.down ? Palette.panelSoft : layerToggle.hovered ? "#493026" : "transparent"
+                                    color: layerToggle.down ? Theme.panelSoft : layerToggle.hovered ? Theme.selectedSurface : "transparent"
                                     border.width: layerToggle.hovered || layerToggle.activeFocus ? 1 : 0
-                                    border.color: layerToggle.activeFocus ? Palette.cyan : Palette.border
+                                    border.color: layerToggle.activeFocus ? Theme.cyan : Theme.border
                                     Behavior on color { ColorAnimation { duration: 120 } }
                                 }
 
@@ -404,7 +405,7 @@ Item {
                                     Text {
                                         anchors.centerIn: parent
                                         text: "✓"
-                                        color: "#24150F"
+                                        color: Theme.diagramInk
                                         font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                                         font.weight: Font.Bold
                                         visible: layerToggle.checked
@@ -412,13 +413,15 @@ Item {
                                 }
 
                                 contentItem: Text {
+                                    id: layerLabelText
                                     leftPadding: layerToggle.indicator.width + layerToggle.spacing
                                     text: modelData.label
-                                    color: layerToggle.checked ? Palette.textPrimary : Palette.textSecondary
-                                    font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                                    color: layerToggle.checked ? Theme.textPrimary : Theme.textSecondary
+                                    font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                                     verticalAlignment: Text.AlignVCenter
-                                    elide: Text.ElideRight
+                                    wrapMode: Text.WordWrap
+                                    elide: Text.ElideNone
                                 }
                             }
                         }
@@ -426,8 +429,8 @@ Item {
                         Text {
                             visible: root.layerOptions.length === 0
                             text: languageController.translate("No non-empty sets to display. The empty set has no elements to draw.")
-                            color: Palette.textSecondary
-                            font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                            color: Theme.textSecondary
+                            font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                             font.pixelSize: Palette.scaled(11, appearanceController.uiScale * languageController.fontScale)
                         }
                     }
@@ -437,8 +440,8 @@ Item {
             Text {
                 Layout.fillWidth: true
                 text: languageController.translate("Each colored outline wraps only an element that belongs to that set. These badges show membership—not geometric neighborhoods. The empty set is required by every topology but is omitted here because it contains no elements.")
-                color: Palette.textSecondary
-                font.family: languageController.isRtl ? "Segoe UI" : Palette.uiFont
+                color: Theme.textSecondary
+                font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                 font.pixelSize: Palette.scaled(10, appearanceController.uiScale * languageController.fontScale)
                 wrapMode: Text.WordWrap
             }

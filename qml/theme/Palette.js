@@ -4,13 +4,13 @@
 // Typography is intentionally split: a modern UI face and an academic display face.
 
 var canvas = "#2A1712"
-var sidebar = "#1D100C"
+var sidebar = "#10100C"
 var panel = "#352019"
 var panelRaised = "#42271E"
 var panelSoft = "#4A2B20"
 var terracotta = "#AC4B2D"
-var terracottaBright = "#C45B39"
-var terracottaHover = "#D16A47"
+var terracottaBright = "#AC4B2D"
+var terracottaHover = "#C45B39"
 var parchment = "#F4E5D7"
 var parchmentMuted = "#D9C1B1"
 var textPrimary = "#F8EDE4"
@@ -23,7 +23,7 @@ var success = "#82C6A2"
 var warning = "#E1B16D"
 var danger = "#E18B7B"
 
-// Windows includes Segoe UI and Georgia. These are used for interface text;
+// English uses Plus Jakarta Sans and Newsreader; Arabic uses bundled Readex Pro.
 // equations are rendered separately with Matplotlib's bundled STIX math fonts.
 var uiFont = "Plus Jakarta Sans"
 var displayFont = "Newsreader"

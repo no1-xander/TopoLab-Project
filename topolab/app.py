@@ -30,6 +30,7 @@ def load_application_fonts() -> None:
         "Newsreader_14pt-Bold.ttf",
         "PlusJakartaSans-Regular.ttf",
         "PlusJakartaSans-Bold.ttf",
+        "ReadexPro[HEXP,wght].ttf",
     ]
     for filename in font_files:
         font_path = FONT_DIRECTORY / filename
@@ -64,7 +65,7 @@ def main() -> int:
 
     def apply_language_font() -> None:
         """Switch the application fallback font when the interface language changes."""
-        font = QFont("Segoe UI" if language_controller.isRtl else "Plus Jakarta Sans")
+        font = QFont("Readex Pro" if language_controller.isRtl else "Plus Jakarta Sans")
         font.setPointSizeF(11.0 if language_controller.isRtl else 10.5)
         app.setFont(font)
 
