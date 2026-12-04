@@ -231,7 +231,7 @@ Item {
                         font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                         font.pixelSize: Palette.resultScaled(16, appearanceController.uiScale * languageController.fontScale)
                         background: Rectangle {
-                            color: Theme.sidebar
+                            color: Theme.inputSurface
                             radius: 10
                             border.color: Theme.border
                             border.width: 1
@@ -255,7 +255,7 @@ Item {
                 Text {
                     Layout.fillWidth: true
                     text: languageController.languageCode && languageController.translate("Scope note: this workspace currently computes finite sets whose elements are simple labels. It does not enumerate infinite sets, intervals, or symbolic expressions. The power-set and Cartesian-product views include size limits to keep the interface responsive.")
-                    color: Theme.parchmentMuted
+                    color: Theme.textSecondary
                     font.family: languageController.isRtl ? "Readex Pro" : Palette.uiFont
                     font.pixelSize: Palette.scaled(12, appearanceController.uiScale * languageController.fontScale)
                     wrapMode: Text.WordWrap
