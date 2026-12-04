@@ -164,7 +164,7 @@ Item {
                                         color: Theme.textPrimary
                                         selectionColor: Theme.cyan
                                         background: Rectangle {
-                                            color: Theme.sidebar
+                                            color: Theme.inputSurface
                                             radius: 8
                                             border.color: proofDraft.activeFocus ? Theme.cyan : Theme.border
                                             border.width: proofDraft.activeFocus ? 1.5 : 1
