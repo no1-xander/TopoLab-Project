@@ -46,7 +46,7 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: 11
-        color: Theme.sidebar
+        color: Theme.panelRaised
         border.color: Theme.border
         border.width: 1
     }
