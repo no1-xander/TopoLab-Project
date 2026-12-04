@@ -266,7 +266,7 @@ Item {
                 onPaint: {
                     var ctx = getContext("2d")
                     ctx.clearRect(0, 0, width, height)
-                    ctx.fillStyle = Theme.diagramInk
+                    ctx.fillStyle = Theme.diagramSurface
                     ctx.fillRect(0, 0, width, height)
 
                     ctx.strokeStyle = "rgba(219, 194, 176, 0.09)"
@@ -301,7 +301,7 @@ Item {
 
                     for (var i = 0; i < elements.length; ++i) {
                         var point = positions[i]
-                        ctx.fillStyle = Theme.diagramSurface
+                        ctx.fillStyle = Theme.diagramInk
                         ctx.font = "14px sans-serif"
                         ctx.textAlign = "center"
                         ctx.textBaseline = "middle"
@@ -339,7 +339,7 @@ Item {
                 Layout.fillWidth: true
                 implicitHeight: visibilityColumn.implicitHeight + 22
                 radius: 12
-                color: Theme.sidebar
+                color: Theme.panelRaised
                 border.color: Theme.border
                 border.width: 1
 
