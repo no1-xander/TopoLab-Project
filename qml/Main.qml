@@ -21,15 +21,15 @@ ApplicationWindow {
     // the platform's stark black/white defaults.
     palette.window: Theme.canvas
     palette.windowText: Theme.textPrimary
-    palette.base: Theme.panel
+    palette.base: Theme.inputSurface
     palette.alternateBase: Theme.panelRaised
-    palette.text: Theme.textPrimary
+    palette.text: Theme.inputText
     palette.button: Theme.panelRaised
     palette.buttonText: Theme.textPrimary
     palette.brightText: Theme.textPrimary
     palette.highlight: Theme.cyan
     palette.highlightedText: Theme.textDark
-    palette.placeholderText: Theme.textSecondary
+    palette.placeholderText: Theme.inputPlaceholder
     palette.toolTipBase: Theme.panelRaised
     palette.toolTipText: Theme.textPrimary
     palette.mid: Theme.border
